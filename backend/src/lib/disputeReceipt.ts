@@ -201,10 +201,22 @@ export interface BuildInput {
   contract: string;
   resolveTx: string;
   resolution: Resolution;
-  opening?: { tx: string; event: DisputeOpening; reasonFile?: Uint8Array } | null;
+  /** reasonFile (bytes) or reasonSha256 (hex, when the file stays elsewhere). */
+  opening?: { tx: string; event: DisputeOpening; reasonFile?: Uint8Array; reasonSha256?: string } | null;
   rationaleFile?: Uint8Array | null;
+  /** Precomputed hash, used when the rationale file is not at hand (API context). */
+  rationaleSha256?: string | null;
   evidenceFiles?: Uint8Array[];
+  evidenceSha256?: string[];
   issuedAt?: string;
+}
+
+function hexList(values: string[] | undefined, label: string): string[] {
+  return (values ?? []).map((v) => {
+    const hex = String(v).toLowerCase();
+    if (!HEX_64.test(hex)) throw new Error(`${label} must be 64 hex chars`);
+    return hex;
+  });
 }
 
 export function buildDisputeDecisionRecord(input: BuildInput): DisputeDecisionRecord {
@@ -214,7 +226,7 @@ export function buildDisputeDecisionRecord(input: BuildInput): DisputeDecisionRe
 
   let openDispute: DisputeDecisionRecord["openDispute"] = null;
   if (input.opening) {
-    const { tx, event, reasonFile } = input.opening;
+    const { tx, event, reasonFile, reasonSha256 } = input.opening;
     const openTx = tx.toLowerCase();
     if (!TX_HASH.test(openTx)) throw new Error("open dispute tx must be a 64-char hex hash");
     if (event.reservationId !== input.resolution.reservationId) {
@@ -222,8 +234,9 @@ export function buildDisputeDecisionRecord(input: BuildInput): DisputeDecisionRe
         `open_dispute is for reservation ${event.reservationId}, resolve_dispute for ${input.resolution.reservationId}`,
       );
     }
-    const matches = reasonFile ? sha256Hex(reasonFile) === event.reasonSha256 : false;
-    if (reasonFile && !matches) {
+    const given = reasonFile ? sha256Hex(reasonFile) : reasonSha256 ? hexList([reasonSha256], "reasonSha256")[0] : null;
+    const matches = given !== null && given === event.reasonSha256;
+    if (given !== null && !matches) {
       throw new Error("the reason file does not hash to the reason_hash stored by open_dispute");
     }
     openDispute = {
@@ -242,8 +255,15 @@ export function buildDisputeDecisionRecord(input: BuildInput): DisputeDecisionRe
     resolveTx,
     decision: input.resolution,
     openDispute,
-    rationaleSha256: input.rationaleFile ? sha256Hex(input.rationaleFile) : null,
-    evidenceSha256: (input.evidenceFiles ?? []).map((file) => sha256Hex(file)).sort(),
+    rationaleSha256: input.rationaleFile
+      ? sha256Hex(input.rationaleFile)
+      : input.rationaleSha256
+        ? hexList([input.rationaleSha256], "rationaleSha256")[0]
+        : null,
+    evidenceSha256: [
+      ...(input.evidenceFiles ?? []).map((file) => sha256Hex(file)),
+      ...hexList(input.evidenceSha256, "evidenceSha256"),
+    ].sort(),
     issuedAt: input.issuedAt ?? new Date().toISOString(),
   };
 }

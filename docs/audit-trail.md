@@ -102,3 +102,35 @@ Probado el 2-dic-2026 en el mismo contrato de prueba: `validate_cashout` `35d6a3
 ### En mainnet
 
 El contrato de mainnet de `docs/mainnet.md` (`CAWNJUYUPUJHI7ABJ2US7J4B4FLQ7AJLXMNMNC3HC5NWZTY4GVWR3L5T`) responde `version()` = `v0_d1` (consultado el 2-dic-2026), el mismo código con el que se probaron los dos scripts. Con `STELLAR_NETWORK=mainnet NIRIUM_NETWORK=mainnet`, `cashout-receipt.ts --dry-run` sobre su `validate_cashout` del 27-nov (`7184fe9f…97af`) leyó la reserva 0, 0.1000000 USDC, fee 2500 y neto 997500. En mainnet no se firmó ni se ancló nada en esta prueba. `dispute-receipt.ts` sobre su `open_dispute` (`5f56a470…ba50`) se niega, como debe, porque esa tx no resuelve nada. Los dos usan `TIA_RECEIPT_SECRET`: en mainnet es la llave de recibos de producción, la misma que firma las quotes.
+
+## Recibos automáticos de cada paso (`/receipts`)
+
+Los dos scripts de arriba son a mano. Para que **cada remesa** deje sus recibos sin que nadie corra nada, el backend tiene un servicio (`src/services/remittanceReceipts.ts`) que junta las dos mitades de cada paso:
+
+| Paso | Lo que pone la cadena (evento) | Lo que pone TIA (contexto, solo hashes y montos) | Registro |
+| --- | --- | --- | --- |
+| Verificación (`mark_verified`) | `rsv_verified`: reserva y quién verificó | qué revisiones se hicieron (`phone_otp`, `id_document`…) y el sha256 de la evidencia de cada una | `tia-verification-v1` |
+| Cash-out (`validate_cashout` / `settle_with_receipt`) | `rsv_cashed` / `rsv_settled_rcpt` | body de `/v1/quote` (o `rate`), pesos entregados, sha256 del ticket | `tia-cashout-v1` |
+| Disputa (`resolve_dispute`) | `dispute_resolved_*` y su `rsv_disputed` | sha256 del motivo, de la decisión escrita y de la evidencia | `tia-dispute-decision-v1` |
+
+Cómo funciona:
+
+- `GET|POST /receipts/scan` (Bearer `CRON_SECRET` o `TIA_MANUAL_OVERRIDE_SECRET`) lee los eventos nuevos del contrato con `getEvents` desde el último cursor guardado en el KV. Guarda los que importan y emite los recibos que ya tienen contexto.
+- `POST /receipts/context` (Bearer `TIA_MANUAL_OVERRIDE_SECRET` o `BOT_INTERNAL_SECRET`) lo manda el bot o la web de TIA después de cada paso. Guarda el contexto, lee la cadena en ese momento y, si el evento ya está, devuelve el recibo en la misma respuesta (`status: "issued"`). Si no, queda `waiting-for-event` y sale en el siguiente scan. El orden no importa.
+- `GET /receipts/:reservationId` es público: hash, firma, firmante y CID de cada recibo de esa reserva. El registro completo solo se muestra con `REMITTANCE_RECEIPTS_PUBLIC=true`. Si no, se queda en el KV de TIA y se le da a quien lo necesite.
+- Un recibo por reserva y paso: no se vuelve a emitir ni se cambia el contexto después de emitido. Si el anclaje falla, se reintenta en el siguiente scan.
+- Firma con `TIA_RECEIPT_SECRET`, nunca con una llave de Nirium. Nirium solo recibe el hash. El contexto se valida: hashes de 64 hex, nombres de revisión `[a-z0-9_-]` (sin nombres ni datos personales), pesos como `1820` o `1820.50`.
+
+Ejemplo de contexto:
+
+```bash
+curl -X POST https://<backend>/receipts/context \
+  -H "Authorization: Bearer $TIA_MANUAL_OVERRIDE_SECRET" -H "Content-Type: application/json" \
+  -d '{"step":"cashout","reservationId":"3","quote":{...body de /v1/quote...},"mxnDelivered":"1820","proofSha256":["<sha256 del ticket>"]}'
+```
+
+Variables: `REMITTANCE_RECEIPTS=true` lo prende (sin eso todo responde 503). Usa `STELLAR_CONTRACT_ID`, `TIA_RECEIPT_SECRET`, `STELLAR_NETWORK` / `NIRIUM_NETWORK` y el KV de Upstash que ya usa el backend. `REMITTANCE_RECEIPTS_START_LEDGER` (opcional) fija desde qué ledger leer la primera vez; si no, empieza en el más viejo que guarda el RPC (unos 7 días). Para el scan periódico sirve un Vercel Cron diario a `/receipts/scan` (manda `CRON_SECRET` solo) o el mismo programador que hoy llama `/v1/alert/check`. Como `/receipts/context` ya lee la cadena, el cron solo recoge lo que llegó en desorden.
+
+Probado el 2-dic-2026 contra el RPC real de testnet y el contrato de prueba `CAU7HWY5…T2Q4`, con KV en memoria y una llave desechable: el scan leyó 12 eventos, guardó 7 y emitió 5 recibos (2 disputas, 2 verificaciones, 1 cash-out). Tres revisados con `nirium-cli verify --hash`, CID, HASH y firma válidos: verificación `QmV5nzd8m1X39YuvTqVdfvWTJBnXBjhMwGLRWVCdXNPoX5`, cash-out `QmY6R2FCmDvnHToYLmQkwokmzVwdKeN5YATuZ3mXCbrxtN` y disputa `QmdCWxgiqYM8SWL2YD5Ab7qDX9R5oZwgVzouXAJZYJRket`. En mainnet, solo lectura sobre `CAWNJUYU…`: el scan encontró el `mark_verified` y el cash-out de la reserva 0 y la disputa abierta de la reserva 1, y los dejó esperando contexto. No firmó ni ancló nada.
+
+Dos cosas que salieron en la prueba: cada `getEvents` del RPC público revisa unos 10,000 ledgers, así que una página vacía no quiere decir que se acabó (el scan sigue el cursor hasta el último ledger); y el RPC actual ya no manda `inSuccessfulContractCall`, solo devuelve eventos de llamadas exitosas.

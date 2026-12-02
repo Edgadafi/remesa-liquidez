@@ -152,6 +152,8 @@ export interface CashoutInput {
   quote: QuoteRef;
   mxnDelivered: string;
   proofFiles?: Uint8Array[];
+  /** Precomputed hashes, used when the photos are not at hand (API context). */
+  proofSha256?: string[];
   issuedAt?: string;
 }
 
@@ -177,7 +179,14 @@ export function buildCashoutRecord(input: CashoutInput): CashoutRecord {
     mxnDelivered: formatUnits(delivered, 2n),
     mxnDeliveredSource: "merchant-reported-to-tia",
     differenceMxn: formatUnits(delivered - expected, 2n),
-    proofSha256: (input.proofFiles ?? []).map((f) => sha256Hex(f)).sort(),
+    proofSha256: [
+      ...(input.proofFiles ?? []).map((f) => sha256Hex(f)),
+      ...(input.proofSha256 ?? []).map((h) => {
+        const hex = String(h).toLowerCase();
+        if (!/^[0-9a-f]{64}$/.test(hex)) throw new Error("proofSha256 must be 64 hex chars");
+        return hex;
+      }),
+    ].sort(),
     issuedAt: input.issuedAt ?? new Date().toISOString(),
   };
 }
