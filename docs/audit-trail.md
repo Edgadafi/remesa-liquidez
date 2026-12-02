@@ -78,3 +78,22 @@ STELLAR_CONTRACT_ID=C… TIA_RECEIPT_SECRET=S… npx tsx scripts/dispute-receipt
 - No toca la API ni el flujo de la remesa: es un paso manual del admin. Córrelo poco después de cerrar la disputa, porque el RPC público guarda las transacciones unos 7 días.
 
 Probado el 2-dic-2026 en testnet con una copia de `v0_d1` desplegada con llaves desechables (`CAU7HWY5AK4DVRX5LJRCWB7VLFOGVANVSRMDUQ43G2DNDFPKOUJ6T2Q4`): un reembolso (`resolve_dispute` `8ab7b09b…c1cc`) y una liberación al comercio (`a021ac84…0bed`, fee 25000 de 10000000). El de la liberación quedó anclado como `QmNeXFfTBomQbS9Pu1THw2dnwGz8DZJdCZ6HNKPU6ukQbx` (firmado con una llave de prueba, no con la de TIA); `nirium-cli verify` dio CID MATCH y SIGNATURE VALID.
+
+## Recibo de cash-out (`validate_cashout` o `settle_with_receipt`, solo testnet)
+
+La cadena muestra que el escrow le pagó al comercio en USDC (`rsv_cashed` o `rsv_settled_rcpt`). No muestra lo que le importa a la familia que recibe: cuántos pesos le dieron en efectivo, a qué tipo de cambio y contra qué cotización de TIA. El script `backend/scripts/cashout-receipt.ts` (`npm run receipt:cashout`) liga esos datos a la tx exacta del cash-out, firma con `TIA_RECEIPT_SECRET` y ancla solo el hash.
+
+```bash
+cd backend
+STELLAR_CONTRACT_ID=C… TIA_RECEIPT_SECRET=S… npx tsx scripts/cashout-receipt.ts \
+  --cashout-tx <hash del cash-out> \
+  --quote-file quote.json --mxn-delivered 1820 \
+  --proof ticket.jpg --out recibo-cashout.json
+```
+
+- Comercio, monto, fee y neto salen del evento del contrato. Si la tx no trae `rsv_cashed` ni `rsv_settled_rcpt` de `STELLAR_CONTRACT_ID`, se niega. Con `settle_with_receipt` también queda el `receipt_hash` que consumió el contrato.
+- `--quote-file` es el body de `/v1/quote` que vio quien mandó, guardado como JSON. Su sha256 canónico (`quoteBodySha256`) es el mismo `bodySha256` del sobre de auditoría de esa quote, así que el recibo apunta a la cotización anclada. Rechaza un body de `/v1/quote/mock`. Sin quote guardada se puede pasar `--rate`.
+- `expectedMxn` es USDC × tipo de cambio, redondeado a centavos con aritmética entera. `mxnDelivered` es lo que el comercio reportó y el registro lo dice (`mxnDeliveredSource: "merchant-reported-to-tia"`). `differenceMxn` negativo quiere decir que recibieron menos de lo cotizado.
+- La foto del ticket (`--proof`) se hashea en local y no se sube. Sin datos personales.
+
+Probado el 2-dic-2026 en el mismo contrato de prueba: `validate_cashout` `35d6a316…7314` (reserva 3, 100 con fee 2.5). El token de esa copia es el SAC de XLM nativo, también de 7 decimales, así que en la prueba el campo `usdc` muestra XLM. La quote fue un body de ejemplo con tipo de cambio 18.30, no una quote real de TIA. Para que el CLI firmara una sola autorización, receptor y comercio fueron la misma llave. El recibo quedó anclado como `Qmbxy79TVCqjFvwU8j4QD9U2ehmgft7pZSmESCCkv1PjHz` (llave de prueba) y `nirium-cli verify --hash` dio CID, HASH y firma válidos. `settle_with_receipt` está cubierto solo con tests unitarios.

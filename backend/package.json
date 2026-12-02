@@ -16,7 +16,8 @@
     "smoke:v1": "tsx scripts/v1-smoke.ts",
     "smoke:audit": "tsx scripts/audit-smoke.ts",
     "watch:payto": "tsx scripts/payto-watch.ts",
-    "receipt:dispute": "tsx scripts/dispute-receipt.ts"
+    "receipt:dispute": "tsx scripts/dispute-receipt.ts",
+    "receipt:cashout": "tsx scripts/cashout-receipt.ts"
   },
   "dependencies": {
     "@lifi/sdk": "^4.4.0",

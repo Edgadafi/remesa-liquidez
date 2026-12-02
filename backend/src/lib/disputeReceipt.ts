@@ -232,16 +232,21 @@ export function verifyRecordSignature(hex: string, publicKey: string, signature:
 }
 
 /** Anchor only the hash (no record body) on Nirium's testnet node. */
-export async function anchorDecision(
+export async function anchorRecordHash(
   hex: string,
   signer: Keypair,
+  tag: string,
   baseUrl = "https://nirium-agent.fly.dev",
 ): Promise<{ cid: string; anchoredAt: string }> {
   const agent = new Agent({ apiKey: process.env.NIRIUM_API_KEY || "demo", baseUrl });
   const anchor = await agent.anchorAuditRecord({
     hash: `sha-256:${hex}`,
-    tag: "tia-dispute-decision",
+    tag,
     agent: { key: signer.publicKey(), signature: signRecordHash(hex, signer), id: "tia-api" },
   });
   return { cid: anchor.cid, anchoredAt: anchor.anchoredAt };
+}
+
+export function anchorDecision(hex: string, signer: Keypair, baseUrl?: string) {
+  return anchorRecordHash(hex, signer, "tia-dispute-decision", baseUrl);
 }
