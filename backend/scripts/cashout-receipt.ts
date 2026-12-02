@@ -1,5 +1,5 @@
 /**
- * Issue a cash-out receipt after `validate_cashout` or `settle_with_receipt` (testnet only).
+ * Issue a cash-out receipt after `validate_cashout` or `settle_with_receipt` (testnet or mainnet).
  *
  *   npx tsx scripts/cashout-receipt.ts --cashout-tx <hash> \
  *     --quote-file quote.json --mxn-delivered 1830.00 \
@@ -10,14 +10,15 @@
  * Or pass --rate 18.30 when there is no saved quote.
  * --mxn-delivered is the cash the merchant reported handing over.
  *
- * Env: STELLAR_CONTRACT_ID, TIA_RECEIPT_SECRET (unless --dry-run), STELLAR_RPC_URL (optional).
+ * Env: STELLAR_CONTRACT_ID, TIA_RECEIPT_SECRET (unless --dry-run), STELLAR_NETWORK /
+ * NIRIUM_NETWORK (testnet by default; they must agree), STELLAR_RPC_URL (optional).
  * Off unless someone runs it; nothing changes in the API or the remittance flow.
  * Run it soon after the cash-out: public RPC keeps transactions ~7 days.
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { Keypair, rpc } from "@stellar/stellar-sdk";
-import { anchorRecordHash, canonicalJson, decodeContractEvents } from "../src/lib/disputeReceipt.js";
+import { anchorRecordHash, canonicalJson, decodeContractEvents, resolveNetwork } from "../src/lib/disputeReceipt.js";
 import { buildCashoutRecord, cashoutRecordHash, findCashout, quoteFromBody, type QuoteRef } from "../src/lib/cashoutReceipt.js";
 
 function parseArgs(argv: string[]) {
@@ -46,10 +47,7 @@ function parseArgs(argv: string[]) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const nets = [process.env.NIRIUM_NETWORK, process.env.STELLAR_NETWORK].map((v) => v?.trim().toLowerCase());
-  if (nets.some((v) => v === "mainnet" || v === "pubnet")) {
-    throw new Error("testnet only: the mainnet escrow (v0_b2) is not safe for third-party funds");
-  }
+  const net = resolveNetwork();
   if (!args.cashoutTx) throw new Error("--cashout-tx is required");
   if (!args.mxnDelivered) throw new Error("--mxn-delivered is required (pesos the merchant reported handing over)");
   if (!args.quoteFile && args.rate === undefined) throw new Error("--quote-file or --rate is required");
@@ -60,7 +58,7 @@ async function main() {
     ? quoteFromBody(JSON.parse(readFileSync(args.quoteFile, "utf8")))
     : { pair: "USD/MXN", rate: args.rate as number, quotedAt: null, quoteBodySha256: null };
 
-  const server = new rpc.Server(process.env.STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org");
+  const server = new rpc.Server(net.rpcUrl);
   const tx = await server.getTransaction(args.cashoutTx.toLowerCase());
   if (tx.status !== rpc.Api.GetTransactionStatus.SUCCESS) {
     throw new Error(`tx ${args.cashoutTx} is ${tx.status} (not found means older than RPC retention, or wrong network)`);
@@ -68,6 +66,7 @@ async function main() {
   const cashout = findCashout(decodeContractEvents(tx.events.contractEventsXdr.flat()), contract);
 
   const record = buildCashoutRecord({
+    network: net.network,
     contract,
     cashoutTx: args.cashoutTx,
     cashout,
@@ -79,7 +78,7 @@ async function main() {
   const json = `${JSON.stringify(record, null, 2)}\n`;
   if (args.outFile) writeFileSync(args.outFile, json);
   else process.stdout.write(json);
-  console.error(`record sha256: ${hex} (canonical: ${canonicalJson(record).length} bytes)`);
+  console.error(`${net.network} record sha256: ${hex} (canonical: ${canonicalJson(record).length} bytes)`);
   console.error(`quoted ${record.expectedMxn} MXN, delivered ${record.mxnDelivered} MXN, difference ${record.differenceMxn}`);
 
   if (args.dryRun) {
@@ -89,7 +88,7 @@ async function main() {
   const secret = process.env.TIA_RECEIPT_SECRET?.trim();
   if (!secret) throw new Error("TIA_RECEIPT_SECRET is not set (use --dry-run to only build the record)");
   const signer = Keypair.fromSecret(secret);
-  const anchor = await anchorRecordHash(hex, signer, "tia-cashout");
+  const anchor = await anchorRecordHash(hex, signer, "tia-cashout", net.niriumUrl);
   console.error(`anchored: cid ${anchor.cid} at ${anchor.anchoredAt}, signer ${signer.publicKey()}`);
 }
 

@@ -8,6 +8,7 @@ import {
   findDisputeOpening,
   findResolution,
   recordHash,
+  resolveNetwork,
   sha256Hex,
   signRecordHash,
   verifyRecordSignature,
@@ -86,6 +87,7 @@ describe("dispute decision receipt", () => {
     const events = decodeContractEvents([openEvent]);
     const opening = findDisputeOpening(events, CONTRACT);
     const record = buildDisputeDecisionRecord({
+      network: "stellar:testnet",
       contract: CONTRACT,
       resolveTx: RESOLVE_TX,
       resolution: findResolution(decodeContractEvents([refundEvent]), CONTRACT),
@@ -104,7 +106,8 @@ describe("dispute decision receipt", () => {
     assert.throws(
       () =>
         buildDisputeDecisionRecord({
-          contract: CONTRACT,
+          network: "stellar:testnet",
+      contract: CONTRACT,
           resolveTx: RESOLVE_TX,
           resolution: findResolution(decodeContractEvents([refundEvent]), CONTRACT),
           opening: { tx: OPEN_TX, event: opening, reasonFile: Buffer.from("otro motivo") },
@@ -124,7 +127,8 @@ describe("dispute decision receipt", () => {
     assert.throws(
       () =>
         buildDisputeDecisionRecord({
-          contract: CONTRACT,
+          network: "stellar:testnet",
+      contract: CONTRACT,
           resolveTx: RESOLVE_TX,
           resolution: findResolution(decodeContractEvents([refundEvent]), CONTRACT),
           opening: { tx: OPEN_TX, event: opening },
@@ -136,6 +140,7 @@ describe("dispute decision receipt", () => {
   it("signs the canonical hash and any change to the record breaks it", () => {
     const signer = Keypair.random();
     const record = buildDisputeDecisionRecord({
+      network: "stellar:testnet",
       contract: CONTRACT,
       resolveTx: RESOLVE_TX,
       resolution: findResolution(decodeContractEvents([releaseEvent]), CONTRACT),
@@ -152,6 +157,7 @@ describe("dispute decision receipt", () => {
 
   it("keeps no file content in the record, only hashes", () => {
     const record = buildDisputeDecisionRecord({
+      network: "stellar:testnet",
       contract: CONTRACT,
       resolveTx: RESOLVE_TX,
       resolution: findResolution(decodeContractEvents([refundEvent]), CONTRACT),
@@ -160,5 +166,15 @@ describe("dispute decision receipt", () => {
     const json = canonicalJson(record);
     assert.equal(json.includes("Juan"), false);
     assert.equal(json.includes("5512345678"), false);
+  });
+
+  it("picks the network from the env and refuses a mismatch", () => {
+    assert.equal(resolveNetwork({}).network, "stellar:testnet");
+    const main = resolveNetwork({ STELLAR_NETWORK: "pubnet", NIRIUM_NETWORK: "mainnet" });
+    assert.equal(main.network, "stellar:pubnet");
+    assert.equal(main.niriumUrl, "https://nirium-agent-mainnet.fly.dev");
+    assert.equal(resolveNetwork({ NIRIUM_NETWORK: "mainnet" }).rpcUrl, "https://rpc.lightsail.network");
+    assert.equal(resolveNetwork({ STELLAR_NETWORK: "testnet", STELLAR_RPC_URL: "http://x" }).rpcUrl, "http://x");
+    assert.throws(() => resolveNetwork({ STELLAR_NETWORK: "mainnet", NIRIUM_NETWORK: "testnet" }), /disagree/);
   });
 });

@@ -6,7 +6,8 @@
  * evidence that was reviewed, and the document behind the `reason_hash` passed
  * to `open_dispute`. This module builds a record that binds those hashes to the
  * exact transactions, signs it with TIA's receipt key and anchors only the hash
- * in Nirium Audit Trail. Files are hashed locally and never uploaded.
+ * in Nirium Audit Trail (testnet or mainnet node, matching the escrow's network).
+ * Files are hashed locally and never uploaded.
  *
  * No personal data goes in the record: only addresses and amounts that are
  * already public on-chain, plus sha256 hashes.
@@ -21,6 +22,38 @@ const HEX_64 = /^[0-9a-f]{64}$/;
 const TX_HASH = /^[0-9a-f]{64}$/;
 
 export type DisputeOutcome = "release_to_merchant" | "refund_to_sender";
+export type ReceiptNetwork = "stellar:testnet" | "stellar:pubnet";
+
+export interface NetworkConfig {
+  network: ReceiptNetwork;
+  rpcUrl: string;
+  niriumUrl: string;
+}
+
+/**
+ * Network from STELLAR_NETWORK / NIRIUM_NETWORK (testnet by default). Refuses when
+ * the two disagree, the same rule TIA's quote audit trail uses, so a mainnet
+ * cash-out is never anchored on the testnet node or the other way round.
+ */
+export function resolveNetwork(env: Record<string, string | undefined> = process.env): NetworkConfig {
+  const read = (v?: string) => {
+    const t = v?.trim().toLowerCase();
+    if (!t) return null;
+    return t === "mainnet" || t === "pubnet" ? "stellar:pubnet" : "stellar:testnet";
+  };
+  const stellar = read(env.STELLAR_NETWORK);
+  const nirium = read(env.NIRIUM_NETWORK);
+  if (stellar && nirium && stellar !== nirium) {
+    throw new Error(`STELLAR_NETWORK and NIRIUM_NETWORK disagree (${stellar} vs ${nirium})`);
+  }
+  const network: ReceiptNetwork = stellar ?? nirium ?? "stellar:testnet";
+  const mainnet = network === "stellar:pubnet";
+  return {
+    network,
+    rpcUrl: env.STELLAR_RPC_URL?.trim() || (mainnet ? "https://rpc.lightsail.network" : "https://soroban-testnet.stellar.org"),
+    niriumUrl: mainnet ? "https://nirium-agent-mainnet.fly.dev" : "https://nirium-agent.fly.dev",
+  };
+}
 
 export interface DecodedEvent {
   contractId: string | null;
@@ -47,7 +80,7 @@ export interface DisputeOpening {
 
 export interface DisputeDecisionRecord {
   v: "tia-dispute-decision-v1";
-  network: "stellar:testnet";
+  network: ReceiptNetwork;
   contract: string;
   reservationId: string;
   resolveTx: string;
@@ -164,6 +197,7 @@ export function canonicalJson(value: unknown): string {
 }
 
 export interface BuildInput {
+  network: ReceiptNetwork;
   contract: string;
   resolveTx: string;
   resolution: Resolution;
@@ -202,7 +236,7 @@ export function buildDisputeDecisionRecord(input: BuildInput): DisputeDecisionRe
 
   return {
     v: "tia-dispute-decision-v1",
-    network: "stellar:testnet",
+    network: input.network,
     contract: input.contract,
     reservationId: input.resolution.reservationId,
     resolveTx,
@@ -231,12 +265,12 @@ export function verifyRecordSignature(hex: string, publicKey: string, signature:
   );
 }
 
-/** Anchor only the hash (no record body) on Nirium's testnet node. */
+/** Anchor only the hash (no record body) on the Nirium node for the record's network. */
 export async function anchorRecordHash(
   hex: string,
   signer: Keypair,
   tag: string,
-  baseUrl = "https://nirium-agent.fly.dev",
+  baseUrl: string,
 ): Promise<{ cid: string; anchoredAt: string }> {
   const agent = new Agent({ apiKey: process.env.NIRIUM_API_KEY || "demo", baseUrl });
   const anchor = await agent.anchorAuditRecord({
@@ -247,6 +281,6 @@ export async function anchorRecordHash(
   return { cid: anchor.cid, anchoredAt: anchor.anchoredAt };
 }
 
-export function anchorDecision(hex: string, signer: Keypair, baseUrl?: string) {
+export function anchorDecision(hex: string, signer: Keypair, baseUrl: string) {
   return anchorRecordHash(hex, signer, "tia-dispute-decision", baseUrl);
 }

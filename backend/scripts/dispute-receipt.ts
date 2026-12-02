@@ -1,13 +1,15 @@
 /**
- * Issue a decision receipt after `resolve_dispute` (testnet only).
+ * Issue a decision receipt after `resolve_dispute` (testnet or mainnet).
  *
  *   npx tsx scripts/dispute-receipt.ts --resolve-tx <hash> \
  *     [--open-tx <hash> --reason-file motivo.pdf] \
  *     [--rationale-file decision.md] [--evidence foto1.jpg --evidence chat.pdf] \
  *     [--out receipt.json] [--dry-run]
  *
- * Env: STELLAR_CONTRACT_ID (the testnet escrow), TIA_RECEIPT_SECRET (the same key
- * as the quote receipts, needed unless --dry-run), STELLAR_RPC_URL (optional).
+ * Env: STELLAR_CONTRACT_ID (the escrow on that network), TIA_RECEIPT_SECRET (the same
+ * key as the quote receipts, needed unless --dry-run), STELLAR_NETWORK / NIRIUM_NETWORK
+ * (testnet by default; mainnet anchors on Nirium's mainnet node; they must agree),
+ * STELLAR_RPC_URL (optional).
  *
  * It reads both transactions from Soroban RPC, takes the outcome from the
  * contract's own event, hashes the files locally and writes the full record to
@@ -26,6 +28,7 @@ import {
   findDisputeOpening,
   findResolution,
   recordHash,
+  resolveNetwork,
   type DecodedEvent,
 } from "../src/lib/disputeReceipt.js";
 
@@ -53,13 +56,6 @@ function parseArgs(argv: string[]) {
   return out;
 }
 
-function refuseMainnet(): void {
-  const nets = [process.env.NIRIUM_NETWORK, process.env.STELLAR_NETWORK].map((v) => v?.trim().toLowerCase());
-  if (nets.some((v) => v === "mainnet" || v === "pubnet")) {
-    throw new Error("testnet only: the mainnet escrow (v0_b2) has no dispute functions");
-  }
-}
-
 async function contractEvents(server: rpc.Server, hash: string): Promise<DecodedEvent[]> {
   const tx = await server.getTransaction(hash.toLowerCase());
   if (tx.status !== rpc.Api.GetTransactionStatus.SUCCESS) {
@@ -70,13 +66,13 @@ async function contractEvents(server: rpc.Server, hash: string): Promise<Decoded
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  refuseMainnet();
+  const net = resolveNetwork();
   if (!args.resolveTx) throw new Error("--resolve-tx is required");
   if (args.reasonFile && !args.openTx) throw new Error("--reason-file needs --open-tx");
   const contract = process.env.STELLAR_CONTRACT_ID?.trim();
   if (!contract) throw new Error("STELLAR_CONTRACT_ID is not set");
 
-  const server = new rpc.Server(process.env.STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org");
+  const server = new rpc.Server(net.rpcUrl);
   const resolution = findResolution(await contractEvents(server, args.resolveTx), contract);
   const opening = args.openTx
     ? {
@@ -87,6 +83,7 @@ async function main() {
     : null;
 
   const record = buildDisputeDecisionRecord({
+    network: net.network,
     contract,
     resolveTx: args.resolveTx,
     resolution,
@@ -98,7 +95,7 @@ async function main() {
   const json = `${JSON.stringify(record, null, 2)}\n`;
   if (args.outFile) writeFileSync(args.outFile, json);
   else process.stdout.write(json);
-  console.error(`record sha256: ${hex} (canonical: ${canonicalJson(record).length} bytes)`);
+  console.error(`${net.network} record sha256: ${hex} (canonical: ${canonicalJson(record).length} bytes)`);
 
   if (args.dryRun) {
     console.error("dry run: nothing signed or anchored");
@@ -107,7 +104,7 @@ async function main() {
   const secret = process.env.TIA_RECEIPT_SECRET?.trim();
   if (!secret) throw new Error("TIA_RECEIPT_SECRET is not set (use --dry-run to only build the record)");
   const signer = Keypair.fromSecret(secret);
-  const anchor = await anchorDecision(hex, signer);
+  const anchor = await anchorDecision(hex, signer, net.niriumUrl);
   console.error(`anchored: cid ${anchor.cid} at ${anchor.anchoredAt}, signer ${signer.publicKey()}`);
 }
 

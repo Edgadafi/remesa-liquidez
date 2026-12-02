@@ -13,7 +13,7 @@
  */
 
 import { StrKey } from "@stellar/stellar-sdk";
-import { canonicalJson, sha256Hex, type DecodedEvent } from "./disputeReceipt.js";
+import { canonicalJson, sha256Hex, type DecodedEvent, type ReceiptNetwork } from "./disputeReceipt.js";
 
 const TX_HASH = /^[0-9a-f]{64}$/;
 /** USDC SAC on Stellar uses 7 decimals. */
@@ -42,7 +42,7 @@ export interface QuoteRef {
 
 export interface CashoutRecord {
   v: "tia-cashout-v1";
-  network: "stellar:testnet";
+  network: ReceiptNetwork;
   contract: string;
   reservationId: string;
   cashoutTx: string;
@@ -145,6 +145,7 @@ export function quoteFromBody(body: unknown): QuoteRef {
 }
 
 export interface CashoutInput {
+  network: ReceiptNetwork;
   contract: string;
   cashoutTx: string;
   cashout: Cashout;
@@ -165,7 +166,7 @@ export function buildCashoutRecord(input: CashoutInput): CashoutRecord {
 
   return {
     v: "tia-cashout-v1",
-    network: "stellar:testnet",
+    network: input.network,
     contract: input.contract,
     reservationId: input.cashout.reservationId,
     cashoutTx,

@@ -57,7 +57,7 @@ El nodo permite 20 anclajes por minuto por huella anónima (IP + User-Agent + Ac
 
 Los CID que sí se anclan quedan en el documento público del gateway y son permanentes. TIA guarda la relación hash → CID 90 días en Upstash (`audit:cid:<hex>`) para `GET /v1/audit/:hash`.
 
-## Recibo de decisión de una disputa (`resolve_dispute`, solo testnet)
+## Recibo de decisión de una disputa (`resolve_dispute`)
 
 La cadena ya dice a dónde fue el dinero: el evento `dispute_resolved_merchant` o `dispute_resolved_refund`. Lo que no guarda es por qué: el motivo escrito de la decisión, la evidencia que se revisó y el documento detrás del `reason_hash` de `open_dispute`. El script `backend/scripts/dispute-receipt.ts` arma un registro que liga esos hashes a las dos transacciones, lo firma con `TIA_RECEIPT_SECRET` (la misma llave de los recibos de quotes) y ancla en Nirium **solo el hash**.
 
@@ -74,12 +74,13 @@ STELLAR_CONTRACT_ID=C… TIA_RECEIPT_SECRET=S… npx tsx scripts/dispute-receipt
 - Si `--reason-file` no da el mismo sha256 que el `reason_hash` guardado por `open_dispute`, se niega. Si coincide, el registro dice `reasonDocumentMatches: true`.
 - Los archivos se hashean en local y nunca se suben. El registro solo lleva direcciones y montos que ya son públicos en la cadena, más hashes. No pongas nombres, teléfonos ni datos personales en ningún campo.
 - El registro completo queda en `--out`, con TIA. Se le puede dar a las partes de la disputa; cualquiera lo verifica con `npx nirium-cli verify <cid> --hash <sha256 del JSON canónico>`.
-- `--dry-run` arma el registro sin firmar ni anclar. Se niega a correr si `NIRIUM_NETWORK` o `STELLAR_NETWORK` dicen mainnet: el contrato de mainnet (v0_b2) no tiene disputas.
+- `--dry-run` arma el registro sin firmar ni anclar.
+- La red sale de `STELLAR_NETWORK` / `NIRIUM_NETWORK` (testnet si no hay ninguna; `mainnet` o `pubnet` para mainnet). Si las dos no coinciden, se niega, igual que el audit trail de las quotes. En mainnet lee del RPC `https://rpc.lightsail.network` (o `STELLAR_RPC_URL`), ancla en el nodo de mainnet de Nirium y el registro dice `network: "stellar:pubnet"`.
 - No toca la API ni el flujo de la remesa: es un paso manual del admin. Córrelo poco después de cerrar la disputa, porque el RPC público guarda las transacciones unos 7 días.
 
 Probado el 2-dic-2026 en testnet con una copia de `v0_d1` desplegada con llaves desechables (`CAU7HWY5AK4DVRX5LJRCWB7VLFOGVANVSRMDUQ43G2DNDFPKOUJ6T2Q4`): un reembolso (`resolve_dispute` `8ab7b09b…c1cc`) y una liberación al comercio (`a021ac84…0bed`, fee 25000 de 10000000). El de la liberación quedó anclado como `QmNeXFfTBomQbS9Pu1THw2dnwGz8DZJdCZ6HNKPU6ukQbx` (firmado con una llave de prueba, no con la de TIA); `nirium-cli verify` dio CID MATCH y SIGNATURE VALID.
 
-## Recibo de cash-out (`validate_cashout` o `settle_with_receipt`, solo testnet)
+## Recibo de cash-out (`validate_cashout` o `settle_with_receipt`)
 
 La cadena muestra que el escrow le pagó al comercio en USDC (`rsv_cashed` o `rsv_settled_rcpt`). No muestra lo que le importa a la familia que recibe: cuántos pesos le dieron en efectivo, a qué tipo de cambio y contra qué cotización de TIA. El script `backend/scripts/cashout-receipt.ts` (`npm run receipt:cashout`) liga esos datos a la tx exacta del cash-out, firma con `TIA_RECEIPT_SECRET` y ancla solo el hash.
 
@@ -97,3 +98,7 @@ STELLAR_CONTRACT_ID=C… TIA_RECEIPT_SECRET=S… npx tsx scripts/cashout-receipt
 - La foto del ticket (`--proof`) se hashea en local y no se sube. Sin datos personales.
 
 Probado el 2-dic-2026 en el mismo contrato de prueba: `validate_cashout` `35d6a316…7314` (reserva 3, 100 con fee 2.5). El token de esa copia es el SAC de XLM nativo, también de 7 decimales, así que en la prueba el campo `usdc` muestra XLM. La quote fue un body de ejemplo con tipo de cambio 18.30, no una quote real de TIA. Para que el CLI firmara una sola autorización, receptor y comercio fueron la misma llave. El recibo quedó anclado como `Qmbxy79TVCqjFvwU8j4QD9U2ehmgft7pZSmESCCkv1PjHz` (llave de prueba) y `nirium-cli verify --hash` dio CID, HASH y firma válidos. `settle_with_receipt` está cubierto solo con tests unitarios.
+
+### En mainnet
+
+El contrato de mainnet de `docs/mainnet.md` (`CAWNJUYUPUJHI7ABJ2US7J4B4FLQ7AJLXMNMNC3HC5NWZTY4GVWR3L5T`) responde `version()` = `v0_d1` (consultado el 2-dic-2026), el mismo código con el que se probaron los dos scripts. Con `STELLAR_NETWORK=mainnet NIRIUM_NETWORK=mainnet`, `cashout-receipt.ts --dry-run` sobre su `validate_cashout` del 27-nov (`7184fe9f…97af`) leyó la reserva 0, 0.1000000 USDC, fee 2500 y neto 997500. En mainnet no se firmó ni se ancló nada en esta prueba. `dispute-receipt.ts` sobre su `open_dispute` (`5f56a470…ba50`) se niega, como debe, porque esa tx no resuelve nada. Los dos usan `TIA_RECEIPT_SECRET`: en mainnet es la llave de recibos de producción, la misma que firma las quotes.

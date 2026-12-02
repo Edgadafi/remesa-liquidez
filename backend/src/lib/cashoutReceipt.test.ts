@@ -91,6 +91,7 @@ describe("cash-out receipt", () => {
 
   it("records what was quoted, what was delivered and the difference", () => {
     const record = buildCashoutRecord({
+      network: "stellar:testnet",
       contract: CONTRACT,
       cashoutTx: TX,
       cashout: findCashout(decodeContractEvents([cashed]), CONTRACT),
@@ -116,6 +117,7 @@ describe("cash-out receipt", () => {
   it("any change to the delivered pesos breaks the signature", () => {
     const signer = Keypair.random();
     const record = buildCashoutRecord({
+      network: "stellar:testnet",
       contract: CONTRACT,
       cashoutTx: TX,
       cashout: findCashout(decodeContractEvents([cashed]), CONTRACT),
