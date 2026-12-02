@@ -56,3 +56,25 @@ Keypair.fromPublicKey(doc.agent.key).verify(
 El nodo permite 20 anclajes por minuto por huella anónima (IP + User-Agent + Accept-Language + Accept-Encoding). Si se pasa, responde HTTP 429 con `{ "retryAfter": 60 }` (segundos). TIA no reintenta ese 429 en la misma llamada: guarda un backoff y descarta el anclaje. `X-RateLimit-Remaining: 0` también frena el siguiente. Además hay un tope propio, `AUDIT_MAX_PER_MIN` (default 15), por debajo del límite del nodo.
 
 Los CID que sí se anclan quedan en el documento público del gateway y son permanentes. TIA guarda la relación hash → CID 90 días en Upstash (`audit:cid:<hex>`) para `GET /v1/audit/:hash`.
+
+## Recibo de decisión de una disputa (`resolve_dispute`, solo testnet)
+
+La cadena ya dice a dónde fue el dinero: el evento `dispute_resolved_merchant` o `dispute_resolved_refund`. Lo que no guarda es por qué: el motivo escrito de la decisión, la evidencia que se revisó y el documento detrás del `reason_hash` de `open_dispute`. El script `backend/scripts/dispute-receipt.ts` arma un registro que liga esos hashes a las dos transacciones, lo firma con `TIA_RECEIPT_SECRET` (la misma llave de los recibos de quotes) y ancla en Nirium **solo el hash**.
+
+```bash
+cd backend
+STELLAR_CONTRACT_ID=C… TIA_RECEIPT_SECRET=S… npx tsx scripts/dispute-receipt.ts \
+  --resolve-tx <hash de resolve_dispute> \
+  --open-tx <hash de open_dispute> --reason-file motivo.pdf \
+  --rationale-file decision.md --evidence foto1.jpg --evidence chat.pdf \
+  --out recibo-disputa.json
+```
+
+- El resultado (reembolso o liberación, monto, fee, a quién) sale del evento del contrato, no de lo que escriba quien corre el script. Si la tx no trae un `dispute_resolved_*` de `STELLAR_CONTRACT_ID`, se niega.
+- Si `--reason-file` no da el mismo sha256 que el `reason_hash` guardado por `open_dispute`, se niega. Si coincide, el registro dice `reasonDocumentMatches: true`.
+- Los archivos se hashean en local y nunca se suben. El registro solo lleva direcciones y montos que ya son públicos en la cadena, más hashes. No pongas nombres, teléfonos ni datos personales en ningún campo.
+- El registro completo queda en `--out`, con TIA. Se le puede dar a las partes de la disputa; cualquiera lo verifica con `npx nirium-cli verify <cid> --hash <sha256 del JSON canónico>`.
+- `--dry-run` arma el registro sin firmar ni anclar. Se niega a correr si `NIRIUM_NETWORK` o `STELLAR_NETWORK` dicen mainnet: el contrato de mainnet (v0_b2) no tiene disputas.
+- No toca la API ni el flujo de la remesa: es un paso manual del admin. Córrelo poco después de cerrar la disputa, porque el RPC público guarda las transacciones unos 7 días.
+
+Probado el 2-dic-2026 en testnet con una copia de `v0_d1` desplegada con llaves desechables (`CAU7HWY5AK4DVRX5LJRCWB7VLFOGVANVSRMDUQ43G2DNDFPKOUJ6T2Q4`): un reembolso (`resolve_dispute` `8ab7b09b…c1cc`) y una liberación al comercio (`a021ac84…0bed`, fee 25000 de 10000000). El de la liberación quedó anclado como `QmNeXFfTBomQbS9Pu1THw2dnwGz8DZJdCZ6HNKPU6ukQbx` (firmado con una llave de prueba, no con la de TIA); `nirium-cli verify` dio CID MATCH y SIGNATURE VALID.
