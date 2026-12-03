@@ -2493,7 +2493,7 @@ var require_websocket = __commonJS({
     var http4 = require("http");
     var net = require("net");
     var tls = require("tls");
-    var { randomBytes: randomBytes4, createHash: createHash7 } = require("crypto");
+    var { randomBytes: randomBytes4, createHash: createHash8 } = require("crypto");
     var { Duplex, Readable } = require("stream");
     var { URL: URL2 } = require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -3174,7 +3174,7 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        const digest = createHash7("sha1").update(key + GUID).digest("base64");
+        const digest = createHash8("sha1").update(key + GUID).digest("base64");
         if (res.headers["sec-websocket-accept"] !== digest) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
@@ -3543,7 +3543,7 @@ var require_websocket_server = __commonJS({
     var EventEmitter3 = require("events");
     var http4 = require("http");
     var { Duplex } = require("stream");
-    var { createHash: createHash7 } = require("crypto");
+    var { createHash: createHash8 } = require("crypto");
     var extension2 = require_extension();
     var PerMessageDeflate2 = require_permessage_deflate();
     var subprotocol2 = require_subprotocol();
@@ -3850,7 +3850,7 @@ var require_websocket_server = __commonJS({
           );
         }
         if (this._state > RUNNING) return abortHandshake(socket, 503);
-        const digest = createHash7("sha1").update(key + GUID).digest("base64");
+        const digest = createHash8("sha1").update(key + GUID).digest("base64");
         const headers = [
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
@@ -13303,47 +13303,47 @@ var require_curr_generated = __commonJS({
     require_xdr_type();
     require("buffer");
     var config3 = require_config();
-    var types5 = config3.config((xdr2) => {
+    var types5 = config3.config((xdr3) => {
       const SCSYMBOL_LIMIT = 32;
       const SC_SPEC_DOC_LIMIT = 1024;
-      xdr2.typedef("Value", xdr2.varOpaque());
-      xdr2.struct("ScpBallot", [
-        ["counter", xdr2.lookup("Uint32")],
-        ["value", xdr2.lookup("Value")]
+      xdr3.typedef("Value", xdr3.varOpaque());
+      xdr3.struct("ScpBallot", [
+        ["counter", xdr3.lookup("Uint32")],
+        ["value", xdr3.lookup("Value")]
       ]);
-      xdr2.enum("ScpStatementType", {
+      xdr3.enum("ScpStatementType", {
         scpStPrepare: 0,
         scpStConfirm: 1,
         scpStExternalize: 2,
         scpStNominate: 3
       });
-      xdr2.struct("ScpNomination", [
-        ["quorumSetHash", xdr2.lookup("Hash")],
-        ["votes", xdr2.varArray(xdr2.lookup("Value"), 2147483647)],
-        ["accepted", xdr2.varArray(xdr2.lookup("Value"), 2147483647)]
+      xdr3.struct("ScpNomination", [
+        ["quorumSetHash", xdr3.lookup("Hash")],
+        ["votes", xdr3.varArray(xdr3.lookup("Value"), 2147483647)],
+        ["accepted", xdr3.varArray(xdr3.lookup("Value"), 2147483647)]
       ]);
-      xdr2.struct("ScpStatementPrepare", [
-        ["quorumSetHash", xdr2.lookup("Hash")],
-        ["ballot", xdr2.lookup("ScpBallot")],
-        ["prepared", xdr2.option(xdr2.lookup("ScpBallot"))],
-        ["preparedPrime", xdr2.option(xdr2.lookup("ScpBallot"))],
-        ["nC", xdr2.lookup("Uint32")],
-        ["nH", xdr2.lookup("Uint32")]
+      xdr3.struct("ScpStatementPrepare", [
+        ["quorumSetHash", xdr3.lookup("Hash")],
+        ["ballot", xdr3.lookup("ScpBallot")],
+        ["prepared", xdr3.option(xdr3.lookup("ScpBallot"))],
+        ["preparedPrime", xdr3.option(xdr3.lookup("ScpBallot"))],
+        ["nC", xdr3.lookup("Uint32")],
+        ["nH", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ScpStatementConfirm", [
-        ["ballot", xdr2.lookup("ScpBallot")],
-        ["nPrepared", xdr2.lookup("Uint32")],
-        ["nCommit", xdr2.lookup("Uint32")],
-        ["nH", xdr2.lookup("Uint32")],
-        ["quorumSetHash", xdr2.lookup("Hash")]
+      xdr3.struct("ScpStatementConfirm", [
+        ["ballot", xdr3.lookup("ScpBallot")],
+        ["nPrepared", xdr3.lookup("Uint32")],
+        ["nCommit", xdr3.lookup("Uint32")],
+        ["nH", xdr3.lookup("Uint32")],
+        ["quorumSetHash", xdr3.lookup("Hash")]
       ]);
-      xdr2.struct("ScpStatementExternalize", [
-        ["commit", xdr2.lookup("ScpBallot")],
-        ["nH", xdr2.lookup("Uint32")],
-        ["commitQuorumSetHash", xdr2.lookup("Hash")]
+      xdr3.struct("ScpStatementExternalize", [
+        ["commit", xdr3.lookup("ScpBallot")],
+        ["nH", xdr3.lookup("Uint32")],
+        ["commitQuorumSetHash", xdr3.lookup("Hash")]
       ]);
-      xdr2.union("ScpStatementPledges", {
-        switchOn: xdr2.lookup("ScpStatementType"),
+      xdr3.union("ScpStatementPledges", {
+        switchOn: xdr3.lookup("ScpStatementType"),
         switchName: "type",
         switches: [
           ["scpStPrepare", "prepare"],
@@ -13352,87 +13352,87 @@ var require_curr_generated = __commonJS({
           ["scpStNominate", "nominate"]
         ],
         arms: {
-          prepare: xdr2.lookup("ScpStatementPrepare"),
-          confirm: xdr2.lookup("ScpStatementConfirm"),
-          externalize: xdr2.lookup("ScpStatementExternalize"),
-          nominate: xdr2.lookup("ScpNomination")
+          prepare: xdr3.lookup("ScpStatementPrepare"),
+          confirm: xdr3.lookup("ScpStatementConfirm"),
+          externalize: xdr3.lookup("ScpStatementExternalize"),
+          nominate: xdr3.lookup("ScpNomination")
         }
       });
-      xdr2.struct("ScpStatement", [
-        ["nodeId", xdr2.lookup("NodeId")],
-        ["slotIndex", xdr2.lookup("Uint64")],
-        ["pledges", xdr2.lookup("ScpStatementPledges")]
+      xdr3.struct("ScpStatement", [
+        ["nodeId", xdr3.lookup("NodeId")],
+        ["slotIndex", xdr3.lookup("Uint64")],
+        ["pledges", xdr3.lookup("ScpStatementPledges")]
       ]);
-      xdr2.struct("ScpEnvelope", [
-        ["statement", xdr2.lookup("ScpStatement")],
-        ["signature", xdr2.lookup("Signature")]
+      xdr3.struct("ScpEnvelope", [
+        ["statement", xdr3.lookup("ScpStatement")],
+        ["signature", xdr3.lookup("Signature")]
       ]);
-      xdr2.struct("ScpQuorumSet", [
-        ["threshold", xdr2.lookup("Uint32")],
-        ["validators", xdr2.varArray(xdr2.lookup("NodeId"), 2147483647)],
-        ["innerSets", xdr2.varArray(xdr2.lookup("ScpQuorumSet"), 2147483647)]
+      xdr3.struct("ScpQuorumSet", [
+        ["threshold", xdr3.lookup("Uint32")],
+        ["validators", xdr3.varArray(xdr3.lookup("NodeId"), 2147483647)],
+        ["innerSets", xdr3.varArray(xdr3.lookup("ScpQuorumSet"), 2147483647)]
       ]);
-      xdr2.typedef("Thresholds", xdr2.opaque(4));
-      xdr2.typedef("String32", xdr2.string(32));
-      xdr2.typedef("String64", xdr2.string(64));
-      xdr2.typedef("SequenceNumber", xdr2.lookup("Int64"));
-      xdr2.typedef("DataValue", xdr2.varOpaque(64));
-      xdr2.typedef("AssetCode4", xdr2.opaque(4));
-      xdr2.typedef("AssetCode12", xdr2.opaque(12));
-      xdr2.enum("AssetType", {
+      xdr3.typedef("Thresholds", xdr3.opaque(4));
+      xdr3.typedef("String32", xdr3.string(32));
+      xdr3.typedef("String64", xdr3.string(64));
+      xdr3.typedef("SequenceNumber", xdr3.lookup("Int64"));
+      xdr3.typedef("DataValue", xdr3.varOpaque(64));
+      xdr3.typedef("AssetCode4", xdr3.opaque(4));
+      xdr3.typedef("AssetCode12", xdr3.opaque(12));
+      xdr3.enum("AssetType", {
         assetTypeNative: 0,
         assetTypeCreditAlphanum4: 1,
         assetTypeCreditAlphanum12: 2,
         assetTypePoolShare: 3
       });
-      xdr2.union("AssetCode", {
-        switchOn: xdr2.lookup("AssetType"),
+      xdr3.union("AssetCode", {
+        switchOn: xdr3.lookup("AssetType"),
         switchName: "type",
         switches: [
           ["assetTypeCreditAlphanum4", "assetCode4"],
           ["assetTypeCreditAlphanum12", "assetCode12"]
         ],
         arms: {
-          assetCode4: xdr2.lookup("AssetCode4"),
-          assetCode12: xdr2.lookup("AssetCode12")
+          assetCode4: xdr3.lookup("AssetCode4"),
+          assetCode12: xdr3.lookup("AssetCode12")
         }
       });
-      xdr2.struct("AlphaNum4", [
-        ["assetCode", xdr2.lookup("AssetCode4")],
-        ["issuer", xdr2.lookup("AccountId")]
+      xdr3.struct("AlphaNum4", [
+        ["assetCode", xdr3.lookup("AssetCode4")],
+        ["issuer", xdr3.lookup("AccountId")]
       ]);
-      xdr2.struct("AlphaNum12", [
-        ["assetCode", xdr2.lookup("AssetCode12")],
-        ["issuer", xdr2.lookup("AccountId")]
+      xdr3.struct("AlphaNum12", [
+        ["assetCode", xdr3.lookup("AssetCode12")],
+        ["issuer", xdr3.lookup("AccountId")]
       ]);
-      xdr2.union("Asset", {
-        switchOn: xdr2.lookup("AssetType"),
+      xdr3.union("Asset", {
+        switchOn: xdr3.lookup("AssetType"),
         switchName: "type",
         switches: [
-          ["assetTypeNative", xdr2.void()],
+          ["assetTypeNative", xdr3.void()],
           ["assetTypeCreditAlphanum4", "alphaNum4"],
           ["assetTypeCreditAlphanum12", "alphaNum12"]
         ],
         arms: {
-          alphaNum4: xdr2.lookup("AlphaNum4"),
-          alphaNum12: xdr2.lookup("AlphaNum12")
+          alphaNum4: xdr3.lookup("AlphaNum4"),
+          alphaNum12: xdr3.lookup("AlphaNum12")
         }
       });
-      xdr2.struct("Price", [
-        ["n", xdr2.lookup("Int32")],
-        ["d", xdr2.lookup("Int32")]
+      xdr3.struct("Price", [
+        ["n", xdr3.lookup("Int32")],
+        ["d", xdr3.lookup("Int32")]
       ]);
-      xdr2.struct("Liabilities", [
-        ["buying", xdr2.lookup("Int64")],
-        ["selling", xdr2.lookup("Int64")]
+      xdr3.struct("Liabilities", [
+        ["buying", xdr3.lookup("Int64")],
+        ["selling", xdr3.lookup("Int64")]
       ]);
-      xdr2.enum("ThresholdIndices", {
+      xdr3.enum("ThresholdIndices", {
         thresholdMasterWeight: 0,
         thresholdLow: 1,
         thresholdMed: 2,
         thresholdHigh: 3
       });
-      xdr2.enum("LedgerEntryType", {
+      xdr3.enum("LedgerEntryType", {
         account: 0,
         trustline: 1,
         offer: 2,
@@ -13444,189 +13444,189 @@ var require_curr_generated = __commonJS({
         configSetting: 8,
         ttl: 9
       });
-      xdr2.struct("Signer", [
-        ["key", xdr2.lookup("SignerKey")],
-        ["weight", xdr2.lookup("Uint32")]
+      xdr3.struct("Signer", [
+        ["key", xdr3.lookup("SignerKey")],
+        ["weight", xdr3.lookup("Uint32")]
       ]);
-      xdr2.enum("AccountFlags", {
+      xdr3.enum("AccountFlags", {
         authRequiredFlag: 1,
         authRevocableFlag: 2,
         authImmutableFlag: 4,
         authClawbackEnabledFlag: 8
       });
-      xdr2.const("MASK_ACCOUNT_FLAGS", 7);
-      xdr2.const("MASK_ACCOUNT_FLAGS_V17", 15);
-      xdr2.const("MAX_SIGNERS", 20);
-      xdr2.typedef("SponsorshipDescriptor", xdr2.option(xdr2.lookup("AccountId")));
-      xdr2.struct("AccountEntryExtensionV3", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["seqLedger", xdr2.lookup("Uint32")],
-        ["seqTime", xdr2.lookup("TimePoint")]
+      xdr3.const("MASK_ACCOUNT_FLAGS", 7);
+      xdr3.const("MASK_ACCOUNT_FLAGS_V17", 15);
+      xdr3.const("MAX_SIGNERS", 20);
+      xdr3.typedef("SponsorshipDescriptor", xdr3.option(xdr3.lookup("AccountId")));
+      xdr3.struct("AccountEntryExtensionV3", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["seqLedger", xdr3.lookup("Uint32")],
+        ["seqTime", xdr3.lookup("TimePoint")]
       ]);
-      xdr2.union("AccountEntryExtensionV2Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("AccountEntryExtensionV2Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [3, "v3"]
         ],
         arms: {
-          v3: xdr2.lookup("AccountEntryExtensionV3")
+          v3: xdr3.lookup("AccountEntryExtensionV3")
         }
       });
-      xdr2.struct("AccountEntryExtensionV2", [
-        ["numSponsored", xdr2.lookup("Uint32")],
-        ["numSponsoring", xdr2.lookup("Uint32")],
+      xdr3.struct("AccountEntryExtensionV2", [
+        ["numSponsored", xdr3.lookup("Uint32")],
+        ["numSponsoring", xdr3.lookup("Uint32")],
         [
           "signerSponsoringIDs",
-          xdr2.varArray(
-            xdr2.lookup("SponsorshipDescriptor"),
-            xdr2.lookup("MAX_SIGNERS")
+          xdr3.varArray(
+            xdr3.lookup("SponsorshipDescriptor"),
+            xdr3.lookup("MAX_SIGNERS")
           )
         ],
-        ["ext", xdr2.lookup("AccountEntryExtensionV2Ext")]
+        ["ext", xdr3.lookup("AccountEntryExtensionV2Ext")]
       ]);
-      xdr2.union("AccountEntryExtensionV1Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("AccountEntryExtensionV1Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [2, "v2"]
         ],
         arms: {
-          v2: xdr2.lookup("AccountEntryExtensionV2")
+          v2: xdr3.lookup("AccountEntryExtensionV2")
         }
       });
-      xdr2.struct("AccountEntryExtensionV1", [
-        ["liabilities", xdr2.lookup("Liabilities")],
-        ["ext", xdr2.lookup("AccountEntryExtensionV1Ext")]
+      xdr3.struct("AccountEntryExtensionV1", [
+        ["liabilities", xdr3.lookup("Liabilities")],
+        ["ext", xdr3.lookup("AccountEntryExtensionV1Ext")]
       ]);
-      xdr2.union("AccountEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("AccountEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("AccountEntryExtensionV1")
+          v1: xdr3.lookup("AccountEntryExtensionV1")
         }
       });
-      xdr2.struct("AccountEntry", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["balance", xdr2.lookup("Int64")],
-        ["seqNum", xdr2.lookup("SequenceNumber")],
-        ["numSubEntries", xdr2.lookup("Uint32")],
-        ["inflationDest", xdr2.option(xdr2.lookup("AccountId"))],
-        ["flags", xdr2.lookup("Uint32")],
-        ["homeDomain", xdr2.lookup("String32")],
-        ["thresholds", xdr2.lookup("Thresholds")],
-        ["signers", xdr2.varArray(xdr2.lookup("Signer"), xdr2.lookup("MAX_SIGNERS"))],
-        ["ext", xdr2.lookup("AccountEntryExt")]
+      xdr3.struct("AccountEntry", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["balance", xdr3.lookup("Int64")],
+        ["seqNum", xdr3.lookup("SequenceNumber")],
+        ["numSubEntries", xdr3.lookup("Uint32")],
+        ["inflationDest", xdr3.option(xdr3.lookup("AccountId"))],
+        ["flags", xdr3.lookup("Uint32")],
+        ["homeDomain", xdr3.lookup("String32")],
+        ["thresholds", xdr3.lookup("Thresholds")],
+        ["signers", xdr3.varArray(xdr3.lookup("Signer"), xdr3.lookup("MAX_SIGNERS"))],
+        ["ext", xdr3.lookup("AccountEntryExt")]
       ]);
-      xdr2.enum("TrustLineFlags", {
+      xdr3.enum("TrustLineFlags", {
         authorizedFlag: 1,
         authorizedToMaintainLiabilitiesFlag: 2,
         trustlineClawbackEnabledFlag: 4
       });
-      xdr2.const("MASK_TRUSTLINE_FLAGS", 1);
-      xdr2.const("MASK_TRUSTLINE_FLAGS_V13", 3);
-      xdr2.const("MASK_TRUSTLINE_FLAGS_V17", 7);
-      xdr2.enum("LiquidityPoolType", {
+      xdr3.const("MASK_TRUSTLINE_FLAGS", 1);
+      xdr3.const("MASK_TRUSTLINE_FLAGS_V13", 3);
+      xdr3.const("MASK_TRUSTLINE_FLAGS_V17", 7);
+      xdr3.enum("LiquidityPoolType", {
         liquidityPoolConstantProduct: 0
       });
-      xdr2.union("TrustLineAsset", {
-        switchOn: xdr2.lookup("AssetType"),
+      xdr3.union("TrustLineAsset", {
+        switchOn: xdr3.lookup("AssetType"),
         switchName: "type",
         switches: [
-          ["assetTypeNative", xdr2.void()],
+          ["assetTypeNative", xdr3.void()],
           ["assetTypeCreditAlphanum4", "alphaNum4"],
           ["assetTypeCreditAlphanum12", "alphaNum12"],
           ["assetTypePoolShare", "liquidityPoolId"]
         ],
         arms: {
-          alphaNum4: xdr2.lookup("AlphaNum4"),
-          alphaNum12: xdr2.lookup("AlphaNum12"),
-          liquidityPoolId: xdr2.lookup("PoolId")
+          alphaNum4: xdr3.lookup("AlphaNum4"),
+          alphaNum12: xdr3.lookup("AlphaNum12"),
+          liquidityPoolId: xdr3.lookup("PoolId")
         }
       });
-      xdr2.union("TrustLineEntryExtensionV2Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("TrustLineEntryExtensionV2Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("TrustLineEntryExtensionV2", [
-        ["liquidityPoolUseCount", xdr2.lookup("Int32")],
-        ["ext", xdr2.lookup("TrustLineEntryExtensionV2Ext")]
+      xdr3.struct("TrustLineEntryExtensionV2", [
+        ["liquidityPoolUseCount", xdr3.lookup("Int32")],
+        ["ext", xdr3.lookup("TrustLineEntryExtensionV2Ext")]
       ]);
-      xdr2.union("TrustLineEntryV1Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("TrustLineEntryV1Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [2, "v2"]
         ],
         arms: {
-          v2: xdr2.lookup("TrustLineEntryExtensionV2")
+          v2: xdr3.lookup("TrustLineEntryExtensionV2")
         }
       });
-      xdr2.struct("TrustLineEntryV1", [
-        ["liabilities", xdr2.lookup("Liabilities")],
-        ["ext", xdr2.lookup("TrustLineEntryV1Ext")]
+      xdr3.struct("TrustLineEntryV1", [
+        ["liabilities", xdr3.lookup("Liabilities")],
+        ["ext", xdr3.lookup("TrustLineEntryV1Ext")]
       ]);
-      xdr2.union("TrustLineEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("TrustLineEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("TrustLineEntryV1")
+          v1: xdr3.lookup("TrustLineEntryV1")
         }
       });
-      xdr2.struct("TrustLineEntry", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["asset", xdr2.lookup("TrustLineAsset")],
-        ["balance", xdr2.lookup("Int64")],
-        ["limit", xdr2.lookup("Int64")],
-        ["flags", xdr2.lookup("Uint32")],
-        ["ext", xdr2.lookup("TrustLineEntryExt")]
+      xdr3.struct("TrustLineEntry", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["asset", xdr3.lookup("TrustLineAsset")],
+        ["balance", xdr3.lookup("Int64")],
+        ["limit", xdr3.lookup("Int64")],
+        ["flags", xdr3.lookup("Uint32")],
+        ["ext", xdr3.lookup("TrustLineEntryExt")]
       ]);
-      xdr2.enum("OfferEntryFlags", {
+      xdr3.enum("OfferEntryFlags", {
         passiveFlag: 1
       });
-      xdr2.const("MASK_OFFERENTRY_FLAGS", 1);
-      xdr2.union("OfferEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.const("MASK_OFFERENTRY_FLAGS", 1);
+      xdr3.union("OfferEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("OfferEntry", [
-        ["sellerId", xdr2.lookup("AccountId")],
-        ["offerId", xdr2.lookup("Int64")],
-        ["selling", xdr2.lookup("Asset")],
-        ["buying", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")],
-        ["price", xdr2.lookup("Price")],
-        ["flags", xdr2.lookup("Uint32")],
-        ["ext", xdr2.lookup("OfferEntryExt")]
+      xdr3.struct("OfferEntry", [
+        ["sellerId", xdr3.lookup("AccountId")],
+        ["offerId", xdr3.lookup("Int64")],
+        ["selling", xdr3.lookup("Asset")],
+        ["buying", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")],
+        ["price", xdr3.lookup("Price")],
+        ["flags", xdr3.lookup("Uint32")],
+        ["ext", xdr3.lookup("OfferEntryExt")]
       ]);
-      xdr2.union("DataEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("DataEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("DataEntry", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["dataName", xdr2.lookup("String64")],
-        ["dataValue", xdr2.lookup("DataValue")],
-        ["ext", xdr2.lookup("DataEntryExt")]
+      xdr3.struct("DataEntry", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["dataName", xdr3.lookup("String64")],
+        ["dataValue", xdr3.lookup("DataValue")],
+        ["ext", xdr3.lookup("DataEntryExt")]
       ]);
-      xdr2.enum("ClaimPredicateType", {
+      xdr3.enum("ClaimPredicateType", {
         claimPredicateUnconditional: 0,
         claimPredicateAnd: 1,
         claimPredicateOr: 2,
@@ -13634,11 +13634,11 @@ var require_curr_generated = __commonJS({
         claimPredicateBeforeAbsoluteTime: 4,
         claimPredicateBeforeRelativeTime: 5
       });
-      xdr2.union("ClaimPredicate", {
-        switchOn: xdr2.lookup("ClaimPredicateType"),
+      xdr3.union("ClaimPredicate", {
+        switchOn: xdr3.lookup("ClaimPredicateType"),
         switchName: "type",
         switches: [
-          ["claimPredicateUnconditional", xdr2.void()],
+          ["claimPredicateUnconditional", xdr3.void()],
           ["claimPredicateAnd", "andPredicates"],
           ["claimPredicateOr", "orPredicates"],
           ["claimPredicateNot", "notPredicate"],
@@ -13646,144 +13646,144 @@ var require_curr_generated = __commonJS({
           ["claimPredicateBeforeRelativeTime", "relBefore"]
         ],
         arms: {
-          andPredicates: xdr2.varArray(xdr2.lookup("ClaimPredicate"), 2),
-          orPredicates: xdr2.varArray(xdr2.lookup("ClaimPredicate"), 2),
-          notPredicate: xdr2.option(xdr2.lookup("ClaimPredicate")),
-          absBefore: xdr2.lookup("Int64"),
-          relBefore: xdr2.lookup("Int64")
+          andPredicates: xdr3.varArray(xdr3.lookup("ClaimPredicate"), 2),
+          orPredicates: xdr3.varArray(xdr3.lookup("ClaimPredicate"), 2),
+          notPredicate: xdr3.option(xdr3.lookup("ClaimPredicate")),
+          absBefore: xdr3.lookup("Int64"),
+          relBefore: xdr3.lookup("Int64")
         }
       });
-      xdr2.enum("ClaimantType", {
+      xdr3.enum("ClaimantType", {
         claimantTypeV0: 0
       });
-      xdr2.struct("ClaimantV0", [
-        ["destination", xdr2.lookup("AccountId")],
-        ["predicate", xdr2.lookup("ClaimPredicate")]
+      xdr3.struct("ClaimantV0", [
+        ["destination", xdr3.lookup("AccountId")],
+        ["predicate", xdr3.lookup("ClaimPredicate")]
       ]);
-      xdr2.union("Claimant", {
-        switchOn: xdr2.lookup("ClaimantType"),
+      xdr3.union("Claimant", {
+        switchOn: xdr3.lookup("ClaimantType"),
         switchName: "type",
         switches: [["claimantTypeV0", "v0"]],
         arms: {
-          v0: xdr2.lookup("ClaimantV0")
+          v0: xdr3.lookup("ClaimantV0")
         }
       });
-      xdr2.enum("ClaimableBalanceFlags", {
+      xdr3.enum("ClaimableBalanceFlags", {
         claimableBalanceClawbackEnabledFlag: 1
       });
-      xdr2.const("MASK_CLAIMABLE_BALANCE_FLAGS", 1);
-      xdr2.union("ClaimableBalanceEntryExtensionV1Ext", {
-        switchOn: xdr2.int(),
+      xdr3.const("MASK_CLAIMABLE_BALANCE_FLAGS", 1);
+      xdr3.union("ClaimableBalanceEntryExtensionV1Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("ClaimableBalanceEntryExtensionV1", [
-        ["ext", xdr2.lookup("ClaimableBalanceEntryExtensionV1Ext")],
-        ["flags", xdr2.lookup("Uint32")]
+      xdr3.struct("ClaimableBalanceEntryExtensionV1", [
+        ["ext", xdr3.lookup("ClaimableBalanceEntryExtensionV1Ext")],
+        ["flags", xdr3.lookup("Uint32")]
       ]);
-      xdr2.union("ClaimableBalanceEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("ClaimableBalanceEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("ClaimableBalanceEntryExtensionV1")
+          v1: xdr3.lookup("ClaimableBalanceEntryExtensionV1")
         }
       });
-      xdr2.struct("ClaimableBalanceEntry", [
-        ["balanceId", xdr2.lookup("ClaimableBalanceId")],
-        ["claimants", xdr2.varArray(xdr2.lookup("Claimant"), 10)],
-        ["asset", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")],
-        ["ext", xdr2.lookup("ClaimableBalanceEntryExt")]
+      xdr3.struct("ClaimableBalanceEntry", [
+        ["balanceId", xdr3.lookup("ClaimableBalanceId")],
+        ["claimants", xdr3.varArray(xdr3.lookup("Claimant"), 10)],
+        ["asset", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")],
+        ["ext", xdr3.lookup("ClaimableBalanceEntryExt")]
       ]);
-      xdr2.struct("LiquidityPoolConstantProductParameters", [
-        ["assetA", xdr2.lookup("Asset")],
-        ["assetB", xdr2.lookup("Asset")],
-        ["fee", xdr2.lookup("Int32")]
+      xdr3.struct("LiquidityPoolConstantProductParameters", [
+        ["assetA", xdr3.lookup("Asset")],
+        ["assetB", xdr3.lookup("Asset")],
+        ["fee", xdr3.lookup("Int32")]
       ]);
-      xdr2.struct("LiquidityPoolEntryConstantProduct", [
-        ["params", xdr2.lookup("LiquidityPoolConstantProductParameters")],
-        ["reserveA", xdr2.lookup("Int64")],
-        ["reserveB", xdr2.lookup("Int64")],
-        ["totalPoolShares", xdr2.lookup("Int64")],
-        ["poolSharesTrustLineCount", xdr2.lookup("Int64")]
+      xdr3.struct("LiquidityPoolEntryConstantProduct", [
+        ["params", xdr3.lookup("LiquidityPoolConstantProductParameters")],
+        ["reserveA", xdr3.lookup("Int64")],
+        ["reserveB", xdr3.lookup("Int64")],
+        ["totalPoolShares", xdr3.lookup("Int64")],
+        ["poolSharesTrustLineCount", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("LiquidityPoolEntryBody", {
-        switchOn: xdr2.lookup("LiquidityPoolType"),
+      xdr3.union("LiquidityPoolEntryBody", {
+        switchOn: xdr3.lookup("LiquidityPoolType"),
         switchName: "type",
         switches: [["liquidityPoolConstantProduct", "constantProduct"]],
         arms: {
-          constantProduct: xdr2.lookup("LiquidityPoolEntryConstantProduct")
+          constantProduct: xdr3.lookup("LiquidityPoolEntryConstantProduct")
         }
       });
-      xdr2.struct("LiquidityPoolEntry", [
-        ["liquidityPoolId", xdr2.lookup("PoolId")],
-        ["body", xdr2.lookup("LiquidityPoolEntryBody")]
+      xdr3.struct("LiquidityPoolEntry", [
+        ["liquidityPoolId", xdr3.lookup("PoolId")],
+        ["body", xdr3.lookup("LiquidityPoolEntryBody")]
       ]);
-      xdr2.enum("ContractDataDurability", {
+      xdr3.enum("ContractDataDurability", {
         temporary: 0,
         persistent: 1
       });
-      xdr2.struct("ContractDataEntry", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["contract", xdr2.lookup("ScAddress")],
-        ["key", xdr2.lookup("ScVal")],
-        ["durability", xdr2.lookup("ContractDataDurability")],
-        ["val", xdr2.lookup("ScVal")]
+      xdr3.struct("ContractDataEntry", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["contract", xdr3.lookup("ScAddress")],
+        ["key", xdr3.lookup("ScVal")],
+        ["durability", xdr3.lookup("ContractDataDurability")],
+        ["val", xdr3.lookup("ScVal")]
       ]);
-      xdr2.struct("ContractCodeCostInputs", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["nInstructions", xdr2.lookup("Uint32")],
-        ["nFunctions", xdr2.lookup("Uint32")],
-        ["nGlobals", xdr2.lookup("Uint32")],
-        ["nTableEntries", xdr2.lookup("Uint32")],
-        ["nTypes", xdr2.lookup("Uint32")],
-        ["nDataSegments", xdr2.lookup("Uint32")],
-        ["nElemSegments", xdr2.lookup("Uint32")],
-        ["nImports", xdr2.lookup("Uint32")],
-        ["nExports", xdr2.lookup("Uint32")],
-        ["nDataSegmentBytes", xdr2.lookup("Uint32")]
+      xdr3.struct("ContractCodeCostInputs", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["nInstructions", xdr3.lookup("Uint32")],
+        ["nFunctions", xdr3.lookup("Uint32")],
+        ["nGlobals", xdr3.lookup("Uint32")],
+        ["nTableEntries", xdr3.lookup("Uint32")],
+        ["nTypes", xdr3.lookup("Uint32")],
+        ["nDataSegments", xdr3.lookup("Uint32")],
+        ["nElemSegments", xdr3.lookup("Uint32")],
+        ["nImports", xdr3.lookup("Uint32")],
+        ["nExports", xdr3.lookup("Uint32")],
+        ["nDataSegmentBytes", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ContractCodeEntryV1", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["costInputs", xdr2.lookup("ContractCodeCostInputs")]
+      xdr3.struct("ContractCodeEntryV1", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["costInputs", xdr3.lookup("ContractCodeCostInputs")]
       ]);
-      xdr2.union("ContractCodeEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("ContractCodeEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("ContractCodeEntryV1")
+          v1: xdr3.lookup("ContractCodeEntryV1")
         }
       });
-      xdr2.struct("ContractCodeEntry", [
-        ["ext", xdr2.lookup("ContractCodeEntryExt")],
-        ["hash", xdr2.lookup("Hash")],
-        ["code", xdr2.varOpaque()]
+      xdr3.struct("ContractCodeEntry", [
+        ["ext", xdr3.lookup("ContractCodeEntryExt")],
+        ["hash", xdr3.lookup("Hash")],
+        ["code", xdr3.varOpaque()]
       ]);
-      xdr2.struct("TtlEntry", [
-        ["keyHash", xdr2.lookup("Hash")],
-        ["liveUntilLedgerSeq", xdr2.lookup("Uint32")]
+      xdr3.struct("TtlEntry", [
+        ["keyHash", xdr3.lookup("Hash")],
+        ["liveUntilLedgerSeq", xdr3.lookup("Uint32")]
       ]);
-      xdr2.union("LedgerEntryExtensionV1Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerEntryExtensionV1Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("LedgerEntryExtensionV1", [
-        ["sponsoringId", xdr2.lookup("SponsorshipDescriptor")],
-        ["ext", xdr2.lookup("LedgerEntryExtensionV1Ext")]
+      xdr3.struct("LedgerEntryExtensionV1", [
+        ["sponsoringId", xdr3.lookup("SponsorshipDescriptor")],
+        ["ext", xdr3.lookup("LedgerEntryExtensionV1Ext")]
       ]);
-      xdr2.union("LedgerEntryData", {
-        switchOn: xdr2.lookup("LedgerEntryType"),
+      xdr3.union("LedgerEntryData", {
+        switchOn: xdr3.lookup("LedgerEntryType"),
         switchName: "type",
         switches: [
           ["account", "account"],
@@ -13798,65 +13798,65 @@ var require_curr_generated = __commonJS({
           ["ttl", "ttl"]
         ],
         arms: {
-          account: xdr2.lookup("AccountEntry"),
-          trustLine: xdr2.lookup("TrustLineEntry"),
-          offer: xdr2.lookup("OfferEntry"),
-          data: xdr2.lookup("DataEntry"),
-          claimableBalance: xdr2.lookup("ClaimableBalanceEntry"),
-          liquidityPool: xdr2.lookup("LiquidityPoolEntry"),
-          contractData: xdr2.lookup("ContractDataEntry"),
-          contractCode: xdr2.lookup("ContractCodeEntry"),
-          configSetting: xdr2.lookup("ConfigSettingEntry"),
-          ttl: xdr2.lookup("TtlEntry")
+          account: xdr3.lookup("AccountEntry"),
+          trustLine: xdr3.lookup("TrustLineEntry"),
+          offer: xdr3.lookup("OfferEntry"),
+          data: xdr3.lookup("DataEntry"),
+          claimableBalance: xdr3.lookup("ClaimableBalanceEntry"),
+          liquidityPool: xdr3.lookup("LiquidityPoolEntry"),
+          contractData: xdr3.lookup("ContractDataEntry"),
+          contractCode: xdr3.lookup("ContractCodeEntry"),
+          configSetting: xdr3.lookup("ConfigSettingEntry"),
+          ttl: xdr3.lookup("TtlEntry")
         }
       });
-      xdr2.union("LedgerEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("LedgerEntryExtensionV1")
+          v1: xdr3.lookup("LedgerEntryExtensionV1")
         }
       });
-      xdr2.struct("LedgerEntry", [
-        ["lastModifiedLedgerSeq", xdr2.lookup("Uint32")],
-        ["data", xdr2.lookup("LedgerEntryData")],
-        ["ext", xdr2.lookup("LedgerEntryExt")]
+      xdr3.struct("LedgerEntry", [
+        ["lastModifiedLedgerSeq", xdr3.lookup("Uint32")],
+        ["data", xdr3.lookup("LedgerEntryData")],
+        ["ext", xdr3.lookup("LedgerEntryExt")]
       ]);
-      xdr2.struct("LedgerKeyAccount", [["accountId", xdr2.lookup("AccountId")]]);
-      xdr2.struct("LedgerKeyTrustLine", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["asset", xdr2.lookup("TrustLineAsset")]
+      xdr3.struct("LedgerKeyAccount", [["accountId", xdr3.lookup("AccountId")]]);
+      xdr3.struct("LedgerKeyTrustLine", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["asset", xdr3.lookup("TrustLineAsset")]
       ]);
-      xdr2.struct("LedgerKeyOffer", [
-        ["sellerId", xdr2.lookup("AccountId")],
-        ["offerId", xdr2.lookup("Int64")]
+      xdr3.struct("LedgerKeyOffer", [
+        ["sellerId", xdr3.lookup("AccountId")],
+        ["offerId", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("LedgerKeyData", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["dataName", xdr2.lookup("String64")]
+      xdr3.struct("LedgerKeyData", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["dataName", xdr3.lookup("String64")]
       ]);
-      xdr2.struct("LedgerKeyClaimableBalance", [
-        ["balanceId", xdr2.lookup("ClaimableBalanceId")]
+      xdr3.struct("LedgerKeyClaimableBalance", [
+        ["balanceId", xdr3.lookup("ClaimableBalanceId")]
       ]);
-      xdr2.struct("LedgerKeyLiquidityPool", [
-        ["liquidityPoolId", xdr2.lookup("PoolId")]
+      xdr3.struct("LedgerKeyLiquidityPool", [
+        ["liquidityPoolId", xdr3.lookup("PoolId")]
       ]);
-      xdr2.struct("LedgerKeyContractData", [
-        ["contract", xdr2.lookup("ScAddress")],
-        ["key", xdr2.lookup("ScVal")],
-        ["durability", xdr2.lookup("ContractDataDurability")]
+      xdr3.struct("LedgerKeyContractData", [
+        ["contract", xdr3.lookup("ScAddress")],
+        ["key", xdr3.lookup("ScVal")],
+        ["durability", xdr3.lookup("ContractDataDurability")]
       ]);
-      xdr2.struct("LedgerKeyContractCode", [["hash", xdr2.lookup("Hash")]]);
-      xdr2.struct("LedgerKeyConfigSetting", [
-        ["configSettingId", xdr2.lookup("ConfigSettingId")]
+      xdr3.struct("LedgerKeyContractCode", [["hash", xdr3.lookup("Hash")]]);
+      xdr3.struct("LedgerKeyConfigSetting", [
+        ["configSettingId", xdr3.lookup("ConfigSettingId")]
       ]);
-      xdr2.struct("LedgerKeyTtl", [["keyHash", xdr2.lookup("Hash")]]);
-      xdr2.union("LedgerKey", {
-        switchOn: xdr2.lookup("LedgerEntryType"),
+      xdr3.struct("LedgerKeyTtl", [["keyHash", xdr3.lookup("Hash")]]);
+      xdr3.union("LedgerKey", {
+        switchOn: xdr3.lookup("LedgerEntryType"),
         switchName: "type",
         switches: [
           ["account", "account"],
@@ -13871,19 +13871,19 @@ var require_curr_generated = __commonJS({
           ["ttl", "ttl"]
         ],
         arms: {
-          account: xdr2.lookup("LedgerKeyAccount"),
-          trustLine: xdr2.lookup("LedgerKeyTrustLine"),
-          offer: xdr2.lookup("LedgerKeyOffer"),
-          data: xdr2.lookup("LedgerKeyData"),
-          claimableBalance: xdr2.lookup("LedgerKeyClaimableBalance"),
-          liquidityPool: xdr2.lookup("LedgerKeyLiquidityPool"),
-          contractData: xdr2.lookup("LedgerKeyContractData"),
-          contractCode: xdr2.lookup("LedgerKeyContractCode"),
-          configSetting: xdr2.lookup("LedgerKeyConfigSetting"),
-          ttl: xdr2.lookup("LedgerKeyTtl")
+          account: xdr3.lookup("LedgerKeyAccount"),
+          trustLine: xdr3.lookup("LedgerKeyTrustLine"),
+          offer: xdr3.lookup("LedgerKeyOffer"),
+          data: xdr3.lookup("LedgerKeyData"),
+          claimableBalance: xdr3.lookup("LedgerKeyClaimableBalance"),
+          liquidityPool: xdr3.lookup("LedgerKeyLiquidityPool"),
+          contractData: xdr3.lookup("LedgerKeyContractData"),
+          contractCode: xdr3.lookup("LedgerKeyContractCode"),
+          configSetting: xdr3.lookup("LedgerKeyConfigSetting"),
+          ttl: xdr3.lookup("LedgerKeyTtl")
         }
       });
-      xdr2.enum("EnvelopeType", {
+      xdr3.enum("EnvelopeType", {
         envelopeTypeTxV0: 0,
         envelopeTypeScp: 1,
         envelopeTypeTx: 2,
@@ -13896,38 +13896,38 @@ var require_curr_generated = __commonJS({
         envelopeTypeSorobanAuthorization: 9,
         envelopeTypeSorobanAuthorizationWithAddress: 10
       });
-      xdr2.enum("BucketListType", {
+      xdr3.enum("BucketListType", {
         live: 0,
         hotArchive: 1
       });
-      xdr2.enum("BucketEntryType", {
+      xdr3.enum("BucketEntryType", {
         metaentry: -1,
         liveentry: 0,
         deadentry: 1,
         initentry: 2
       });
-      xdr2.enum("HotArchiveBucketEntryType", {
+      xdr3.enum("HotArchiveBucketEntryType", {
         hotArchiveMetaentry: -1,
         hotArchiveArchived: 0,
         hotArchiveLive: 1
       });
-      xdr2.union("BucketMetadataExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("BucketMetadataExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "bucketListType"]
         ],
         arms: {
-          bucketListType: xdr2.lookup("BucketListType")
+          bucketListType: xdr3.lookup("BucketListType")
         }
       });
-      xdr2.struct("BucketMetadata", [
-        ["ledgerVersion", xdr2.lookup("Uint32")],
-        ["ext", xdr2.lookup("BucketMetadataExt")]
+      xdr3.struct("BucketMetadata", [
+        ["ledgerVersion", xdr3.lookup("Uint32")],
+        ["ext", xdr3.lookup("BucketMetadataExt")]
       ]);
-      xdr2.union("BucketEntry", {
-        switchOn: xdr2.lookup("BucketEntryType"),
+      xdr3.union("BucketEntry", {
+        switchOn: xdr3.lookup("BucketEntryType"),
         switchName: "type",
         switches: [
           ["liveentry", "liveEntry"],
@@ -13936,13 +13936,13 @@ var require_curr_generated = __commonJS({
           ["metaentry", "metaEntry"]
         ],
         arms: {
-          liveEntry: xdr2.lookup("LedgerEntry"),
-          deadEntry: xdr2.lookup("LedgerKey"),
-          metaEntry: xdr2.lookup("BucketMetadata")
+          liveEntry: xdr3.lookup("LedgerEntry"),
+          deadEntry: xdr3.lookup("LedgerKey"),
+          metaEntry: xdr3.lookup("BucketMetadata")
         }
       });
-      xdr2.union("HotArchiveBucketEntry", {
-        switchOn: xdr2.lookup("HotArchiveBucketEntryType"),
+      xdr3.union("HotArchiveBucketEntry", {
+        switchOn: xdr3.lookup("HotArchiveBucketEntryType"),
         switchName: "type",
         switches: [
           ["hotArchiveArchived", "archivedEntry"],
@@ -13950,91 +13950,91 @@ var require_curr_generated = __commonJS({
           ["hotArchiveMetaentry", "metaEntry"]
         ],
         arms: {
-          archivedEntry: xdr2.lookup("LedgerEntry"),
-          key: xdr2.lookup("LedgerKey"),
-          metaEntry: xdr2.lookup("BucketMetadata")
+          archivedEntry: xdr3.lookup("LedgerEntry"),
+          key: xdr3.lookup("LedgerKey"),
+          metaEntry: xdr3.lookup("BucketMetadata")
         }
       });
-      xdr2.typedef("UpgradeType", xdr2.varOpaque(128));
-      xdr2.enum("StellarValueType", {
+      xdr3.typedef("UpgradeType", xdr3.varOpaque(128));
+      xdr3.enum("StellarValueType", {
         stellarValueBasic: 0,
         stellarValueSigned: 1,
         stellarValueEmptyTxSet: 2
       });
-      xdr2.struct("LedgerCloseValueSignature", [
-        ["nodeId", xdr2.lookup("NodeId")],
-        ["signature", xdr2.lookup("Signature")]
+      xdr3.struct("LedgerCloseValueSignature", [
+        ["nodeId", xdr3.lookup("NodeId")],
+        ["signature", xdr3.lookup("Signature")]
       ]);
-      xdr2.struct("StellarValueProposedValue", [
-        ["txSetHash", xdr2.lookup("Hash")],
-        ["previousLedgerHash", xdr2.lookup("Hash")],
-        ["previousLedgerVersion", xdr2.lookup("Uint32")],
-        ["lcValueSignature", xdr2.lookup("LedgerCloseValueSignature")]
+      xdr3.struct("StellarValueProposedValue", [
+        ["txSetHash", xdr3.lookup("Hash")],
+        ["previousLedgerHash", xdr3.lookup("Hash")],
+        ["previousLedgerVersion", xdr3.lookup("Uint32")],
+        ["lcValueSignature", xdr3.lookup("LedgerCloseValueSignature")]
       ]);
-      xdr2.union("StellarValueExt", {
-        switchOn: xdr2.lookup("StellarValueType"),
+      xdr3.union("StellarValueExt", {
+        switchOn: xdr3.lookup("StellarValueType"),
         switchName: "v",
         switches: [
-          ["stellarValueBasic", xdr2.void()],
+          ["stellarValueBasic", xdr3.void()],
           ["stellarValueSigned", "lcValueSignature"],
           ["stellarValueEmptyTxSet", "proposedValue"]
         ],
         arms: {
-          lcValueSignature: xdr2.lookup("LedgerCloseValueSignature"),
-          proposedValue: xdr2.lookup("StellarValueProposedValue")
+          lcValueSignature: xdr3.lookup("LedgerCloseValueSignature"),
+          proposedValue: xdr3.lookup("StellarValueProposedValue")
         }
       });
-      xdr2.struct("StellarValue", [
-        ["txSetHash", xdr2.lookup("Hash")],
-        ["closeTime", xdr2.lookup("TimePoint")],
-        ["upgrades", xdr2.varArray(xdr2.lookup("UpgradeType"), 6)],
-        ["ext", xdr2.lookup("StellarValueExt")]
+      xdr3.struct("StellarValue", [
+        ["txSetHash", xdr3.lookup("Hash")],
+        ["closeTime", xdr3.lookup("TimePoint")],
+        ["upgrades", xdr3.varArray(xdr3.lookup("UpgradeType"), 6)],
+        ["ext", xdr3.lookup("StellarValueExt")]
       ]);
-      xdr2.const("MASK_LEDGER_HEADER_FLAGS", 7);
-      xdr2.enum("LedgerHeaderFlags", {
+      xdr3.const("MASK_LEDGER_HEADER_FLAGS", 7);
+      xdr3.enum("LedgerHeaderFlags", {
         disableLiquidityPoolTradingFlag: 1,
         disableLiquidityPoolDepositFlag: 2,
         disableLiquidityPoolWithdrawalFlag: 4
       });
-      xdr2.union("LedgerHeaderExtensionV1Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerHeaderExtensionV1Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("LedgerHeaderExtensionV1", [
-        ["flags", xdr2.lookup("Uint32")],
-        ["ext", xdr2.lookup("LedgerHeaderExtensionV1Ext")]
+      xdr3.struct("LedgerHeaderExtensionV1", [
+        ["flags", xdr3.lookup("Uint32")],
+        ["ext", xdr3.lookup("LedgerHeaderExtensionV1Ext")]
       ]);
-      xdr2.union("LedgerHeaderExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerHeaderExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("LedgerHeaderExtensionV1")
+          v1: xdr3.lookup("LedgerHeaderExtensionV1")
         }
       });
-      xdr2.struct("LedgerHeader", [
-        ["ledgerVersion", xdr2.lookup("Uint32")],
-        ["previousLedgerHash", xdr2.lookup("Hash")],
-        ["scpValue", xdr2.lookup("StellarValue")],
-        ["txSetResultHash", xdr2.lookup("Hash")],
-        ["bucketListHash", xdr2.lookup("Hash")],
-        ["ledgerSeq", xdr2.lookup("Uint32")],
-        ["totalCoins", xdr2.lookup("Int64")],
-        ["feePool", xdr2.lookup("Int64")],
-        ["inflationSeq", xdr2.lookup("Uint32")],
-        ["idPool", xdr2.lookup("Uint64")],
-        ["baseFee", xdr2.lookup("Uint32")],
-        ["baseReserve", xdr2.lookup("Uint32")],
-        ["maxTxSetSize", xdr2.lookup("Uint32")],
-        ["skipList", xdr2.array(xdr2.lookup("Hash"), 4)],
-        ["ext", xdr2.lookup("LedgerHeaderExt")]
+      xdr3.struct("LedgerHeader", [
+        ["ledgerVersion", xdr3.lookup("Uint32")],
+        ["previousLedgerHash", xdr3.lookup("Hash")],
+        ["scpValue", xdr3.lookup("StellarValue")],
+        ["txSetResultHash", xdr3.lookup("Hash")],
+        ["bucketListHash", xdr3.lookup("Hash")],
+        ["ledgerSeq", xdr3.lookup("Uint32")],
+        ["totalCoins", xdr3.lookup("Int64")],
+        ["feePool", xdr3.lookup("Int64")],
+        ["inflationSeq", xdr3.lookup("Uint32")],
+        ["idPool", xdr3.lookup("Uint64")],
+        ["baseFee", xdr3.lookup("Uint32")],
+        ["baseReserve", xdr3.lookup("Uint32")],
+        ["maxTxSetSize", xdr3.lookup("Uint32")],
+        ["skipList", xdr3.array(xdr3.lookup("Hash"), 4)],
+        ["ext", xdr3.lookup("LedgerHeaderExt")]
       ]);
-      xdr2.enum("LedgerUpgradeType", {
+      xdr3.enum("LedgerUpgradeType", {
         ledgerUpgradeVersion: 1,
         ledgerUpgradeBaseFee: 2,
         ledgerUpgradeMaxTxSetSize: 3,
@@ -14043,12 +14043,12 @@ var require_curr_generated = __commonJS({
         ledgerUpgradeConfig: 6,
         ledgerUpgradeMaxSorobanTxSetSize: 7
       });
-      xdr2.struct("ConfigUpgradeSetKey", [
-        ["contractId", xdr2.lookup("ContractId")],
-        ["contentHash", xdr2.lookup("Hash")]
+      xdr3.struct("ConfigUpgradeSetKey", [
+        ["contractId", xdr3.lookup("ContractId")],
+        ["contentHash", xdr3.lookup("Hash")]
       ]);
-      xdr2.union("LedgerUpgrade", {
-        switchOn: xdr2.lookup("LedgerUpgradeType"),
+      xdr3.union("LedgerUpgrade", {
+        switchOn: xdr3.lookup("LedgerUpgradeType"),
         switchName: "type",
         switches: [
           ["ledgerUpgradeVersion", "newLedgerVersion"],
@@ -14060,149 +14060,149 @@ var require_curr_generated = __commonJS({
           ["ledgerUpgradeMaxSorobanTxSetSize", "newMaxSorobanTxSetSize"]
         ],
         arms: {
-          newLedgerVersion: xdr2.lookup("Uint32"),
-          newBaseFee: xdr2.lookup("Uint32"),
-          newMaxTxSetSize: xdr2.lookup("Uint32"),
-          newBaseReserve: xdr2.lookup("Uint32"),
-          newFlags: xdr2.lookup("Uint32"),
-          newConfig: xdr2.lookup("ConfigUpgradeSetKey"),
-          newMaxSorobanTxSetSize: xdr2.lookup("Uint32")
+          newLedgerVersion: xdr3.lookup("Uint32"),
+          newBaseFee: xdr3.lookup("Uint32"),
+          newMaxTxSetSize: xdr3.lookup("Uint32"),
+          newBaseReserve: xdr3.lookup("Uint32"),
+          newFlags: xdr3.lookup("Uint32"),
+          newConfig: xdr3.lookup("ConfigUpgradeSetKey"),
+          newMaxSorobanTxSetSize: xdr3.lookup("Uint32")
         }
       });
-      xdr2.struct("ConfigUpgradeSet", [
+      xdr3.struct("ConfigUpgradeSet", [
         [
           "updatedEntry",
-          xdr2.varArray(xdr2.lookup("ConfigSettingEntry"), 2147483647)
+          xdr3.varArray(xdr3.lookup("ConfigSettingEntry"), 2147483647)
         ]
       ]);
-      xdr2.enum("TxSetComponentType", {
+      xdr3.enum("TxSetComponentType", {
         txsetCompTxsMaybeDiscountedFee: 0
       });
-      xdr2.typedef(
+      xdr3.typedef(
         "DependentTxCluster",
-        xdr2.varArray(xdr2.lookup("TransactionEnvelope"), 2147483647)
+        xdr3.varArray(xdr3.lookup("TransactionEnvelope"), 2147483647)
       );
-      xdr2.typedef(
+      xdr3.typedef(
         "ParallelTxExecutionStage",
-        xdr2.varArray(xdr2.lookup("DependentTxCluster"), 2147483647)
+        xdr3.varArray(xdr3.lookup("DependentTxCluster"), 2147483647)
       );
-      xdr2.struct("ParallelTxsComponent", [
-        ["baseFee", xdr2.option(xdr2.lookup("Int64"))],
+      xdr3.struct("ParallelTxsComponent", [
+        ["baseFee", xdr3.option(xdr3.lookup("Int64"))],
         [
           "executionStages",
-          xdr2.varArray(xdr2.lookup("ParallelTxExecutionStage"), 2147483647)
+          xdr3.varArray(xdr3.lookup("ParallelTxExecutionStage"), 2147483647)
         ]
       ]);
-      xdr2.struct("TxSetComponentTxsMaybeDiscountedFee", [
-        ["baseFee", xdr2.option(xdr2.lookup("Int64"))],
-        ["txes", xdr2.varArray(xdr2.lookup("TransactionEnvelope"), 2147483647)]
+      xdr3.struct("TxSetComponentTxsMaybeDiscountedFee", [
+        ["baseFee", xdr3.option(xdr3.lookup("Int64"))],
+        ["txes", xdr3.varArray(xdr3.lookup("TransactionEnvelope"), 2147483647)]
       ]);
-      xdr2.union("TxSetComponent", {
-        switchOn: xdr2.lookup("TxSetComponentType"),
+      xdr3.union("TxSetComponent", {
+        switchOn: xdr3.lookup("TxSetComponentType"),
         switchName: "type",
         switches: [["txsetCompTxsMaybeDiscountedFee", "txsMaybeDiscountedFee"]],
         arms: {
-          txsMaybeDiscountedFee: xdr2.lookup("TxSetComponentTxsMaybeDiscountedFee")
+          txsMaybeDiscountedFee: xdr3.lookup("TxSetComponentTxsMaybeDiscountedFee")
         }
       });
-      xdr2.union("TransactionPhase", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionPhase", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
           [0, "v0Components"],
           [1, "parallelTxsComponent"]
         ],
         arms: {
-          v0Components: xdr2.varArray(xdr2.lookup("TxSetComponent"), 2147483647),
-          parallelTxsComponent: xdr2.lookup("ParallelTxsComponent")
+          v0Components: xdr3.varArray(xdr3.lookup("TxSetComponent"), 2147483647),
+          parallelTxsComponent: xdr3.lookup("ParallelTxsComponent")
         }
       });
-      xdr2.struct("TransactionSet", [
-        ["previousLedgerHash", xdr2.lookup("Hash")],
-        ["txes", xdr2.varArray(xdr2.lookup("TransactionEnvelope"), 2147483647)]
+      xdr3.struct("TransactionSet", [
+        ["previousLedgerHash", xdr3.lookup("Hash")],
+        ["txes", xdr3.varArray(xdr3.lookup("TransactionEnvelope"), 2147483647)]
       ]);
-      xdr2.struct("TransactionSetV1", [
-        ["previousLedgerHash", xdr2.lookup("Hash")],
-        ["phases", xdr2.varArray(xdr2.lookup("TransactionPhase"), 2147483647)]
+      xdr3.struct("TransactionSetV1", [
+        ["previousLedgerHash", xdr3.lookup("Hash")],
+        ["phases", xdr3.varArray(xdr3.lookup("TransactionPhase"), 2147483647)]
       ]);
-      xdr2.union("GeneralizedTransactionSet", {
-        switchOn: xdr2.int(),
+      xdr3.union("GeneralizedTransactionSet", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [[1, "v1TxSet"]],
         arms: {
-          v1TxSet: xdr2.lookup("TransactionSetV1")
+          v1TxSet: xdr3.lookup("TransactionSetV1")
         }
       });
-      xdr2.struct("TransactionResultPair", [
-        ["transactionHash", xdr2.lookup("Hash")],
-        ["result", xdr2.lookup("TransactionResult")]
+      xdr3.struct("TransactionResultPair", [
+        ["transactionHash", xdr3.lookup("Hash")],
+        ["result", xdr3.lookup("TransactionResult")]
       ]);
-      xdr2.struct("TransactionResultSet", [
-        ["results", xdr2.varArray(xdr2.lookup("TransactionResultPair"), 2147483647)]
+      xdr3.struct("TransactionResultSet", [
+        ["results", xdr3.varArray(xdr3.lookup("TransactionResultPair"), 2147483647)]
       ]);
-      xdr2.union("TransactionHistoryEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionHistoryEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "generalizedTxSet"]
         ],
         arms: {
-          generalizedTxSet: xdr2.lookup("GeneralizedTransactionSet")
+          generalizedTxSet: xdr3.lookup("GeneralizedTransactionSet")
         }
       });
-      xdr2.struct("TransactionHistoryEntry", [
-        ["ledgerSeq", xdr2.lookup("Uint32")],
-        ["txSet", xdr2.lookup("TransactionSet")],
-        ["ext", xdr2.lookup("TransactionHistoryEntryExt")]
+      xdr3.struct("TransactionHistoryEntry", [
+        ["ledgerSeq", xdr3.lookup("Uint32")],
+        ["txSet", xdr3.lookup("TransactionSet")],
+        ["ext", xdr3.lookup("TransactionHistoryEntryExt")]
       ]);
-      xdr2.union("TransactionHistoryResultEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionHistoryResultEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("TransactionHistoryResultEntry", [
-        ["ledgerSeq", xdr2.lookup("Uint32")],
-        ["txResultSet", xdr2.lookup("TransactionResultSet")],
-        ["ext", xdr2.lookup("TransactionHistoryResultEntryExt")]
+      xdr3.struct("TransactionHistoryResultEntry", [
+        ["ledgerSeq", xdr3.lookup("Uint32")],
+        ["txResultSet", xdr3.lookup("TransactionResultSet")],
+        ["ext", xdr3.lookup("TransactionHistoryResultEntryExt")]
       ]);
-      xdr2.union("LedgerHeaderHistoryEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerHeaderHistoryEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("LedgerHeaderHistoryEntry", [
-        ["hash", xdr2.lookup("Hash")],
-        ["header", xdr2.lookup("LedgerHeader")],
-        ["ext", xdr2.lookup("LedgerHeaderHistoryEntryExt")]
+      xdr3.struct("LedgerHeaderHistoryEntry", [
+        ["hash", xdr3.lookup("Hash")],
+        ["header", xdr3.lookup("LedgerHeader")],
+        ["ext", xdr3.lookup("LedgerHeaderHistoryEntryExt")]
       ]);
-      xdr2.struct("LedgerScpMessages", [
-        ["ledgerSeq", xdr2.lookup("Uint32")],
-        ["messages", xdr2.varArray(xdr2.lookup("ScpEnvelope"), 2147483647)]
+      xdr3.struct("LedgerScpMessages", [
+        ["ledgerSeq", xdr3.lookup("Uint32")],
+        ["messages", xdr3.varArray(xdr3.lookup("ScpEnvelope"), 2147483647)]
       ]);
-      xdr2.struct("ScpHistoryEntryV0", [
-        ["quorumSets", xdr2.varArray(xdr2.lookup("ScpQuorumSet"), 2147483647)],
-        ["ledgerMessages", xdr2.lookup("LedgerScpMessages")]
+      xdr3.struct("ScpHistoryEntryV0", [
+        ["quorumSets", xdr3.varArray(xdr3.lookup("ScpQuorumSet"), 2147483647)],
+        ["ledgerMessages", xdr3.lookup("LedgerScpMessages")]
       ]);
-      xdr2.union("ScpHistoryEntry", {
-        switchOn: xdr2.int(),
+      xdr3.union("ScpHistoryEntry", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [[0, "v0"]],
         arms: {
-          v0: xdr2.lookup("ScpHistoryEntryV0")
+          v0: xdr3.lookup("ScpHistoryEntryV0")
         }
       });
-      xdr2.enum("LedgerEntryChangeType", {
+      xdr3.enum("LedgerEntryChangeType", {
         ledgerEntryCreated: 0,
         ledgerEntryUpdated: 1,
         ledgerEntryRemoved: 2,
         ledgerEntryState: 3,
         ledgerEntryRestored: 4
       });
-      xdr2.union("LedgerEntryChange", {
-        switchOn: xdr2.lookup("LedgerEntryChangeType"),
+      xdr3.union("LedgerEntryChange", {
+        switchOn: xdr3.lookup("LedgerEntryChangeType"),
         switchName: "type",
         switches: [
           ["ledgerEntryCreated", "created"],
@@ -14212,123 +14212,123 @@ var require_curr_generated = __commonJS({
           ["ledgerEntryRestored", "restored"]
         ],
         arms: {
-          created: xdr2.lookup("LedgerEntry"),
-          updated: xdr2.lookup("LedgerEntry"),
-          removed: xdr2.lookup("LedgerKey"),
-          state: xdr2.lookup("LedgerEntry"),
-          restored: xdr2.lookup("LedgerEntry")
+          created: xdr3.lookup("LedgerEntry"),
+          updated: xdr3.lookup("LedgerEntry"),
+          removed: xdr3.lookup("LedgerKey"),
+          state: xdr3.lookup("LedgerEntry"),
+          restored: xdr3.lookup("LedgerEntry")
         }
       });
-      xdr2.typedef(
+      xdr3.typedef(
         "LedgerEntryChanges",
-        xdr2.varArray(xdr2.lookup("LedgerEntryChange"), 2147483647)
+        xdr3.varArray(xdr3.lookup("LedgerEntryChange"), 2147483647)
       );
-      xdr2.struct("OperationMeta", [["changes", xdr2.lookup("LedgerEntryChanges")]]);
-      xdr2.struct("TransactionMetaV1", [
-        ["txChanges", xdr2.lookup("LedgerEntryChanges")],
-        ["operations", xdr2.varArray(xdr2.lookup("OperationMeta"), 2147483647)]
+      xdr3.struct("OperationMeta", [["changes", xdr3.lookup("LedgerEntryChanges")]]);
+      xdr3.struct("TransactionMetaV1", [
+        ["txChanges", xdr3.lookup("LedgerEntryChanges")],
+        ["operations", xdr3.varArray(xdr3.lookup("OperationMeta"), 2147483647)]
       ]);
-      xdr2.struct("TransactionMetaV2", [
-        ["txChangesBefore", xdr2.lookup("LedgerEntryChanges")],
-        ["operations", xdr2.varArray(xdr2.lookup("OperationMeta"), 2147483647)],
-        ["txChangesAfter", xdr2.lookup("LedgerEntryChanges")]
+      xdr3.struct("TransactionMetaV2", [
+        ["txChangesBefore", xdr3.lookup("LedgerEntryChanges")],
+        ["operations", xdr3.varArray(xdr3.lookup("OperationMeta"), 2147483647)],
+        ["txChangesAfter", xdr3.lookup("LedgerEntryChanges")]
       ]);
-      xdr2.enum("ContractEventType", {
+      xdr3.enum("ContractEventType", {
         system: 0,
         contract: 1,
         diagnostic: 2
       });
-      xdr2.struct("ContractEventV0", [
-        ["topics", xdr2.varArray(xdr2.lookup("ScVal"), 2147483647)],
-        ["data", xdr2.lookup("ScVal")]
+      xdr3.struct("ContractEventV0", [
+        ["topics", xdr3.varArray(xdr3.lookup("ScVal"), 2147483647)],
+        ["data", xdr3.lookup("ScVal")]
       ]);
-      xdr2.union("ContractEventBody", {
-        switchOn: xdr2.int(),
+      xdr3.union("ContractEventBody", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [[0, "v0"]],
         arms: {
-          v0: xdr2.lookup("ContractEventV0")
+          v0: xdr3.lookup("ContractEventV0")
         }
       });
-      xdr2.struct("ContractEvent", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["contractId", xdr2.option(xdr2.lookup("ContractId"))],
-        ["type", xdr2.lookup("ContractEventType")],
-        ["body", xdr2.lookup("ContractEventBody")]
+      xdr3.struct("ContractEvent", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["contractId", xdr3.option(xdr3.lookup("ContractId"))],
+        ["type", xdr3.lookup("ContractEventType")],
+        ["body", xdr3.lookup("ContractEventBody")]
       ]);
-      xdr2.struct("DiagnosticEvent", [
-        ["inSuccessfulContractCall", xdr2.bool()],
-        ["event", xdr2.lookup("ContractEvent")]
+      xdr3.struct("DiagnosticEvent", [
+        ["inSuccessfulContractCall", xdr3.bool()],
+        ["event", xdr3.lookup("ContractEvent")]
       ]);
-      xdr2.struct("SorobanTransactionMetaExtV1", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["totalNonRefundableResourceFeeCharged", xdr2.lookup("Int64")],
-        ["totalRefundableResourceFeeCharged", xdr2.lookup("Int64")],
-        ["rentFeeCharged", xdr2.lookup("Int64")]
+      xdr3.struct("SorobanTransactionMetaExtV1", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["totalNonRefundableResourceFeeCharged", xdr3.lookup("Int64")],
+        ["totalRefundableResourceFeeCharged", xdr3.lookup("Int64")],
+        ["rentFeeCharged", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("SorobanTransactionMetaExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("SorobanTransactionMetaExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("SorobanTransactionMetaExtV1")
+          v1: xdr3.lookup("SorobanTransactionMetaExtV1")
         }
       });
-      xdr2.struct("SorobanTransactionMeta", [
-        ["ext", xdr2.lookup("SorobanTransactionMetaExt")],
-        ["events", xdr2.varArray(xdr2.lookup("ContractEvent"), 2147483647)],
-        ["returnValue", xdr2.lookup("ScVal")],
+      xdr3.struct("SorobanTransactionMeta", [
+        ["ext", xdr3.lookup("SorobanTransactionMetaExt")],
+        ["events", xdr3.varArray(xdr3.lookup("ContractEvent"), 2147483647)],
+        ["returnValue", xdr3.lookup("ScVal")],
         [
           "diagnosticEvents",
-          xdr2.varArray(xdr2.lookup("DiagnosticEvent"), 2147483647)
+          xdr3.varArray(xdr3.lookup("DiagnosticEvent"), 2147483647)
         ]
       ]);
-      xdr2.struct("TransactionMetaV3", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["txChangesBefore", xdr2.lookup("LedgerEntryChanges")],
-        ["operations", xdr2.varArray(xdr2.lookup("OperationMeta"), 2147483647)],
-        ["txChangesAfter", xdr2.lookup("LedgerEntryChanges")],
-        ["sorobanMeta", xdr2.option(xdr2.lookup("SorobanTransactionMeta"))]
+      xdr3.struct("TransactionMetaV3", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["txChangesBefore", xdr3.lookup("LedgerEntryChanges")],
+        ["operations", xdr3.varArray(xdr3.lookup("OperationMeta"), 2147483647)],
+        ["txChangesAfter", xdr3.lookup("LedgerEntryChanges")],
+        ["sorobanMeta", xdr3.option(xdr3.lookup("SorobanTransactionMeta"))]
       ]);
-      xdr2.struct("OperationMetaV2", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["changes", xdr2.lookup("LedgerEntryChanges")],
-        ["events", xdr2.varArray(xdr2.lookup("ContractEvent"), 2147483647)]
+      xdr3.struct("OperationMetaV2", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["changes", xdr3.lookup("LedgerEntryChanges")],
+        ["events", xdr3.varArray(xdr3.lookup("ContractEvent"), 2147483647)]
       ]);
-      xdr2.struct("SorobanTransactionMetaV2", [
-        ["ext", xdr2.lookup("SorobanTransactionMetaExt")],
-        ["returnValue", xdr2.option(xdr2.lookup("ScVal"))]
+      xdr3.struct("SorobanTransactionMetaV2", [
+        ["ext", xdr3.lookup("SorobanTransactionMetaExt")],
+        ["returnValue", xdr3.option(xdr3.lookup("ScVal"))]
       ]);
-      xdr2.enum("TransactionEventStage", {
+      xdr3.enum("TransactionEventStage", {
         transactionEventStageBeforeAllTxes: 0,
         transactionEventStageAfterTx: 1,
         transactionEventStageAfterAllTxes: 2
       });
-      xdr2.struct("TransactionEvent", [
-        ["stage", xdr2.lookup("TransactionEventStage")],
-        ["event", xdr2.lookup("ContractEvent")]
+      xdr3.struct("TransactionEvent", [
+        ["stage", xdr3.lookup("TransactionEventStage")],
+        ["event", xdr3.lookup("ContractEvent")]
       ]);
-      xdr2.struct("TransactionMetaV4", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["txChangesBefore", xdr2.lookup("LedgerEntryChanges")],
-        ["operations", xdr2.varArray(xdr2.lookup("OperationMetaV2"), 2147483647)],
-        ["txChangesAfter", xdr2.lookup("LedgerEntryChanges")],
-        ["sorobanMeta", xdr2.option(xdr2.lookup("SorobanTransactionMetaV2"))],
-        ["events", xdr2.varArray(xdr2.lookup("TransactionEvent"), 2147483647)],
+      xdr3.struct("TransactionMetaV4", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["txChangesBefore", xdr3.lookup("LedgerEntryChanges")],
+        ["operations", xdr3.varArray(xdr3.lookup("OperationMetaV2"), 2147483647)],
+        ["txChangesAfter", xdr3.lookup("LedgerEntryChanges")],
+        ["sorobanMeta", xdr3.option(xdr3.lookup("SorobanTransactionMetaV2"))],
+        ["events", xdr3.varArray(xdr3.lookup("TransactionEvent"), 2147483647)],
         [
           "diagnosticEvents",
-          xdr2.varArray(xdr2.lookup("DiagnosticEvent"), 2147483647)
+          xdr3.varArray(xdr3.lookup("DiagnosticEvent"), 2147483647)
         ]
       ]);
-      xdr2.struct("InvokeHostFunctionSuccessPreImage", [
-        ["returnValue", xdr2.lookup("ScVal")],
-        ["events", xdr2.varArray(xdr2.lookup("ContractEvent"), 2147483647)]
+      xdr3.struct("InvokeHostFunctionSuccessPreImage", [
+        ["returnValue", xdr3.lookup("ScVal")],
+        ["events", xdr3.varArray(xdr3.lookup("ContractEvent"), 2147483647)]
       ]);
-      xdr2.union("TransactionMeta", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionMeta", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
           [0, "operations"],
@@ -14338,92 +14338,92 @@ var require_curr_generated = __commonJS({
           [4, "v4"]
         ],
         arms: {
-          operations: xdr2.varArray(xdr2.lookup("OperationMeta"), 2147483647),
-          v1: xdr2.lookup("TransactionMetaV1"),
-          v2: xdr2.lookup("TransactionMetaV2"),
-          v3: xdr2.lookup("TransactionMetaV3"),
-          v4: xdr2.lookup("TransactionMetaV4")
+          operations: xdr3.varArray(xdr3.lookup("OperationMeta"), 2147483647),
+          v1: xdr3.lookup("TransactionMetaV1"),
+          v2: xdr3.lookup("TransactionMetaV2"),
+          v3: xdr3.lookup("TransactionMetaV3"),
+          v4: xdr3.lookup("TransactionMetaV4")
         }
       });
-      xdr2.struct("TransactionResultMeta", [
-        ["result", xdr2.lookup("TransactionResultPair")],
-        ["feeProcessing", xdr2.lookup("LedgerEntryChanges")],
-        ["txApplyProcessing", xdr2.lookup("TransactionMeta")]
+      xdr3.struct("TransactionResultMeta", [
+        ["result", xdr3.lookup("TransactionResultPair")],
+        ["feeProcessing", xdr3.lookup("LedgerEntryChanges")],
+        ["txApplyProcessing", xdr3.lookup("TransactionMeta")]
       ]);
-      xdr2.struct("TransactionResultMetaV1", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["result", xdr2.lookup("TransactionResultPair")],
-        ["feeProcessing", xdr2.lookup("LedgerEntryChanges")],
-        ["txApplyProcessing", xdr2.lookup("TransactionMeta")],
-        ["postTxApplyFeeProcessing", xdr2.lookup("LedgerEntryChanges")]
+      xdr3.struct("TransactionResultMetaV1", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["result", xdr3.lookup("TransactionResultPair")],
+        ["feeProcessing", xdr3.lookup("LedgerEntryChanges")],
+        ["txApplyProcessing", xdr3.lookup("TransactionMeta")],
+        ["postTxApplyFeeProcessing", xdr3.lookup("LedgerEntryChanges")]
       ]);
-      xdr2.struct("UpgradeEntryMeta", [
-        ["upgrade", xdr2.lookup("LedgerUpgrade")],
-        ["changes", xdr2.lookup("LedgerEntryChanges")]
+      xdr3.struct("UpgradeEntryMeta", [
+        ["upgrade", xdr3.lookup("LedgerUpgrade")],
+        ["changes", xdr3.lookup("LedgerEntryChanges")]
       ]);
-      xdr2.struct("LedgerCloseMetaV0", [
-        ["ledgerHeader", xdr2.lookup("LedgerHeaderHistoryEntry")],
-        ["txSet", xdr2.lookup("TransactionSet")],
+      xdr3.struct("LedgerCloseMetaV0", [
+        ["ledgerHeader", xdr3.lookup("LedgerHeaderHistoryEntry")],
+        ["txSet", xdr3.lookup("TransactionSet")],
         [
           "txProcessing",
-          xdr2.varArray(xdr2.lookup("TransactionResultMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("TransactionResultMeta"), 2147483647)
         ],
         [
           "upgradesProcessing",
-          xdr2.varArray(xdr2.lookup("UpgradeEntryMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("UpgradeEntryMeta"), 2147483647)
         ],
-        ["scpInfo", xdr2.varArray(xdr2.lookup("ScpHistoryEntry"), 2147483647)]
+        ["scpInfo", xdr3.varArray(xdr3.lookup("ScpHistoryEntry"), 2147483647)]
       ]);
-      xdr2.struct("LedgerCloseMetaExtV1", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["sorobanFeeWrite1Kb", xdr2.lookup("Int64")]
+      xdr3.struct("LedgerCloseMetaExtV1", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["sorobanFeeWrite1Kb", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("LedgerCloseMetaExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerCloseMetaExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("LedgerCloseMetaExtV1")
+          v1: xdr3.lookup("LedgerCloseMetaExtV1")
         }
       });
-      xdr2.struct("LedgerCloseMetaV1", [
-        ["ext", xdr2.lookup("LedgerCloseMetaExt")],
-        ["ledgerHeader", xdr2.lookup("LedgerHeaderHistoryEntry")],
-        ["txSet", xdr2.lookup("GeneralizedTransactionSet")],
+      xdr3.struct("LedgerCloseMetaV1", [
+        ["ext", xdr3.lookup("LedgerCloseMetaExt")],
+        ["ledgerHeader", xdr3.lookup("LedgerHeaderHistoryEntry")],
+        ["txSet", xdr3.lookup("GeneralizedTransactionSet")],
         [
           "txProcessing",
-          xdr2.varArray(xdr2.lookup("TransactionResultMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("TransactionResultMeta"), 2147483647)
         ],
         [
           "upgradesProcessing",
-          xdr2.varArray(xdr2.lookup("UpgradeEntryMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("UpgradeEntryMeta"), 2147483647)
         ],
-        ["scpInfo", xdr2.varArray(xdr2.lookup("ScpHistoryEntry"), 2147483647)],
-        ["totalByteSizeOfLiveSorobanState", xdr2.lookup("Uint64")],
-        ["evictedKeys", xdr2.varArray(xdr2.lookup("LedgerKey"), 2147483647)],
-        ["unused", xdr2.varArray(xdr2.lookup("LedgerEntry"), 2147483647)]
+        ["scpInfo", xdr3.varArray(xdr3.lookup("ScpHistoryEntry"), 2147483647)],
+        ["totalByteSizeOfLiveSorobanState", xdr3.lookup("Uint64")],
+        ["evictedKeys", xdr3.varArray(xdr3.lookup("LedgerKey"), 2147483647)],
+        ["unused", xdr3.varArray(xdr3.lookup("LedgerEntry"), 2147483647)]
       ]);
-      xdr2.struct("LedgerCloseMetaV2", [
-        ["ext", xdr2.lookup("LedgerCloseMetaExt")],
-        ["ledgerHeader", xdr2.lookup("LedgerHeaderHistoryEntry")],
-        ["txSet", xdr2.lookup("GeneralizedTransactionSet")],
+      xdr3.struct("LedgerCloseMetaV2", [
+        ["ext", xdr3.lookup("LedgerCloseMetaExt")],
+        ["ledgerHeader", xdr3.lookup("LedgerHeaderHistoryEntry")],
+        ["txSet", xdr3.lookup("GeneralizedTransactionSet")],
         [
           "txProcessing",
-          xdr2.varArray(xdr2.lookup("TransactionResultMetaV1"), 2147483647)
+          xdr3.varArray(xdr3.lookup("TransactionResultMetaV1"), 2147483647)
         ],
         [
           "upgradesProcessing",
-          xdr2.varArray(xdr2.lookup("UpgradeEntryMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("UpgradeEntryMeta"), 2147483647)
         ],
-        ["scpInfo", xdr2.varArray(xdr2.lookup("ScpHistoryEntry"), 2147483647)],
-        ["totalByteSizeOfLiveSorobanState", xdr2.lookup("Uint64")],
-        ["evictedKeys", xdr2.varArray(xdr2.lookup("LedgerKey"), 2147483647)]
+        ["scpInfo", xdr3.varArray(xdr3.lookup("ScpHistoryEntry"), 2147483647)],
+        ["totalByteSizeOfLiveSorobanState", xdr3.lookup("Uint64")],
+        ["evictedKeys", xdr3.varArray(xdr3.lookup("LedgerKey"), 2147483647)]
       ]);
-      xdr2.union("LedgerCloseMeta", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerCloseMeta", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
           [0, "v0"],
@@ -14431,67 +14431,67 @@ var require_curr_generated = __commonJS({
           [2, "v2"]
         ],
         arms: {
-          v0: xdr2.lookup("LedgerCloseMetaV0"),
-          v1: xdr2.lookup("LedgerCloseMetaV1"),
-          v2: xdr2.lookup("LedgerCloseMetaV2")
+          v0: xdr3.lookup("LedgerCloseMetaV0"),
+          v1: xdr3.lookup("LedgerCloseMetaV1"),
+          v2: xdr3.lookup("LedgerCloseMetaV2")
         }
       });
-      xdr2.enum("ErrorCode", {
+      xdr3.enum("ErrorCode", {
         errMisc: 0,
         errData: 1,
         errConf: 2,
         errAuth: 3,
         errLoad: 4
       });
-      xdr2.struct("Error", [
-        ["code", xdr2.lookup("ErrorCode")],
-        ["msg", xdr2.string(100)]
+      xdr3.struct("Error", [
+        ["code", xdr3.lookup("ErrorCode")],
+        ["msg", xdr3.string(100)]
       ]);
-      xdr2.struct("SendMore", [["numMessages", xdr2.lookup("Uint32")]]);
-      xdr2.struct("SendMoreExtended", [
-        ["numMessages", xdr2.lookup("Uint32")],
-        ["numBytes", xdr2.lookup("Uint32")]
+      xdr3.struct("SendMore", [["numMessages", xdr3.lookup("Uint32")]]);
+      xdr3.struct("SendMoreExtended", [
+        ["numMessages", xdr3.lookup("Uint32")],
+        ["numBytes", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("AuthCert", [
-        ["pubkey", xdr2.lookup("Curve25519Public")],
-        ["expiration", xdr2.lookup("Uint64")],
-        ["sig", xdr2.lookup("Signature")]
+      xdr3.struct("AuthCert", [
+        ["pubkey", xdr3.lookup("Curve25519Public")],
+        ["expiration", xdr3.lookup("Uint64")],
+        ["sig", xdr3.lookup("Signature")]
       ]);
-      xdr2.struct("Hello", [
-        ["ledgerVersion", xdr2.lookup("Uint32")],
-        ["overlayVersion", xdr2.lookup("Uint32")],
-        ["overlayMinVersion", xdr2.lookup("Uint32")],
-        ["networkId", xdr2.lookup("Hash")],
-        ["versionStr", xdr2.string(100)],
-        ["listeningPort", xdr2.int()],
-        ["peerId", xdr2.lookup("NodeId")],
-        ["cert", xdr2.lookup("AuthCert")],
-        ["nonce", xdr2.lookup("Uint256")]
+      xdr3.struct("Hello", [
+        ["ledgerVersion", xdr3.lookup("Uint32")],
+        ["overlayVersion", xdr3.lookup("Uint32")],
+        ["overlayMinVersion", xdr3.lookup("Uint32")],
+        ["networkId", xdr3.lookup("Hash")],
+        ["versionStr", xdr3.string(100)],
+        ["listeningPort", xdr3.int()],
+        ["peerId", xdr3.lookup("NodeId")],
+        ["cert", xdr3.lookup("AuthCert")],
+        ["nonce", xdr3.lookup("Uint256")]
       ]);
-      xdr2.const("AUTH_MSG_FLAG_FLOW_CONTROL_BYTES_REQUESTED", 200);
-      xdr2.struct("Auth", [["flags", xdr2.int()]]);
-      xdr2.enum("IpAddrType", {
+      xdr3.const("AUTH_MSG_FLAG_FLOW_CONTROL_BYTES_REQUESTED", 200);
+      xdr3.struct("Auth", [["flags", xdr3.int()]]);
+      xdr3.enum("IpAddrType", {
         iPv4: 0,
         iPv6: 1
       });
-      xdr2.union("PeerAddressIp", {
-        switchOn: xdr2.lookup("IpAddrType"),
+      xdr3.union("PeerAddressIp", {
+        switchOn: xdr3.lookup("IpAddrType"),
         switchName: "type",
         switches: [
           ["iPv4", "ipv4"],
           ["iPv6", "ipv6"]
         ],
         arms: {
-          ipv4: xdr2.opaque(4),
-          ipv6: xdr2.opaque(16)
+          ipv4: xdr3.opaque(4),
+          ipv6: xdr3.opaque(16)
         }
       });
-      xdr2.struct("PeerAddress", [
-        ["ip", xdr2.lookup("PeerAddressIp")],
-        ["port", xdr2.lookup("Uint32")],
-        ["numFailures", xdr2.lookup("Uint32")]
+      xdr3.struct("PeerAddress", [
+        ["ip", xdr3.lookup("PeerAddressIp")],
+        ["port", xdr3.lookup("Uint32")],
+        ["numFailures", xdr3.lookup("Uint32")]
       ]);
-      xdr2.enum("MessageType", {
+      xdr3.enum("MessageType", {
         errorMsg: 0,
         auth: 2,
         dontHave: 3,
@@ -14514,131 +14514,131 @@ var require_curr_generated = __commonJS({
         timeSlicedSurveyStartCollecting: 23,
         timeSlicedSurveyStopCollecting: 24
       });
-      xdr2.struct("DontHave", [
-        ["type", xdr2.lookup("MessageType")],
-        ["reqHash", xdr2.lookup("Uint256")]
+      xdr3.struct("DontHave", [
+        ["type", xdr3.lookup("MessageType")],
+        ["reqHash", xdr3.lookup("Uint256")]
       ]);
-      xdr2.enum("SurveyMessageCommandType", {
+      xdr3.enum("SurveyMessageCommandType", {
         timeSlicedSurveyTopology: 1
       });
-      xdr2.enum("SurveyMessageResponseType", {
+      xdr3.enum("SurveyMessageResponseType", {
         surveyTopologyResponseV2: 2
       });
-      xdr2.struct("TimeSlicedSurveyStartCollectingMessage", [
-        ["surveyorId", xdr2.lookup("NodeId")],
-        ["nonce", xdr2.lookup("Uint32")],
-        ["ledgerNum", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedSurveyStartCollectingMessage", [
+        ["surveyorId", xdr3.lookup("NodeId")],
+        ["nonce", xdr3.lookup("Uint32")],
+        ["ledgerNum", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("SignedTimeSlicedSurveyStartCollectingMessage", [
-        ["signature", xdr2.lookup("Signature")],
-        ["startCollecting", xdr2.lookup("TimeSlicedSurveyStartCollectingMessage")]
+      xdr3.struct("SignedTimeSlicedSurveyStartCollectingMessage", [
+        ["signature", xdr3.lookup("Signature")],
+        ["startCollecting", xdr3.lookup("TimeSlicedSurveyStartCollectingMessage")]
       ]);
-      xdr2.struct("TimeSlicedSurveyStopCollectingMessage", [
-        ["surveyorId", xdr2.lookup("NodeId")],
-        ["nonce", xdr2.lookup("Uint32")],
-        ["ledgerNum", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedSurveyStopCollectingMessage", [
+        ["surveyorId", xdr3.lookup("NodeId")],
+        ["nonce", xdr3.lookup("Uint32")],
+        ["ledgerNum", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("SignedTimeSlicedSurveyStopCollectingMessage", [
-        ["signature", xdr2.lookup("Signature")],
-        ["stopCollecting", xdr2.lookup("TimeSlicedSurveyStopCollectingMessage")]
+      xdr3.struct("SignedTimeSlicedSurveyStopCollectingMessage", [
+        ["signature", xdr3.lookup("Signature")],
+        ["stopCollecting", xdr3.lookup("TimeSlicedSurveyStopCollectingMessage")]
       ]);
-      xdr2.struct("SurveyRequestMessage", [
-        ["surveyorPeerId", xdr2.lookup("NodeId")],
-        ["surveyedPeerId", xdr2.lookup("NodeId")],
-        ["ledgerNum", xdr2.lookup("Uint32")],
-        ["encryptionKey", xdr2.lookup("Curve25519Public")],
-        ["commandType", xdr2.lookup("SurveyMessageCommandType")]
+      xdr3.struct("SurveyRequestMessage", [
+        ["surveyorPeerId", xdr3.lookup("NodeId")],
+        ["surveyedPeerId", xdr3.lookup("NodeId")],
+        ["ledgerNum", xdr3.lookup("Uint32")],
+        ["encryptionKey", xdr3.lookup("Curve25519Public")],
+        ["commandType", xdr3.lookup("SurveyMessageCommandType")]
       ]);
-      xdr2.struct("TimeSlicedSurveyRequestMessage", [
-        ["request", xdr2.lookup("SurveyRequestMessage")],
-        ["nonce", xdr2.lookup("Uint32")],
-        ["inboundPeersIndex", xdr2.lookup("Uint32")],
-        ["outboundPeersIndex", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedSurveyRequestMessage", [
+        ["request", xdr3.lookup("SurveyRequestMessage")],
+        ["nonce", xdr3.lookup("Uint32")],
+        ["inboundPeersIndex", xdr3.lookup("Uint32")],
+        ["outboundPeersIndex", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("SignedTimeSlicedSurveyRequestMessage", [
-        ["requestSignature", xdr2.lookup("Signature")],
-        ["request", xdr2.lookup("TimeSlicedSurveyRequestMessage")]
+      xdr3.struct("SignedTimeSlicedSurveyRequestMessage", [
+        ["requestSignature", xdr3.lookup("Signature")],
+        ["request", xdr3.lookup("TimeSlicedSurveyRequestMessage")]
       ]);
-      xdr2.typedef("EncryptedBody", xdr2.varOpaque(64e3));
-      xdr2.struct("SurveyResponseMessage", [
-        ["surveyorPeerId", xdr2.lookup("NodeId")],
-        ["surveyedPeerId", xdr2.lookup("NodeId")],
-        ["ledgerNum", xdr2.lookup("Uint32")],
-        ["commandType", xdr2.lookup("SurveyMessageCommandType")],
-        ["encryptedBody", xdr2.lookup("EncryptedBody")]
+      xdr3.typedef("EncryptedBody", xdr3.varOpaque(64e3));
+      xdr3.struct("SurveyResponseMessage", [
+        ["surveyorPeerId", xdr3.lookup("NodeId")],
+        ["surveyedPeerId", xdr3.lookup("NodeId")],
+        ["ledgerNum", xdr3.lookup("Uint32")],
+        ["commandType", xdr3.lookup("SurveyMessageCommandType")],
+        ["encryptedBody", xdr3.lookup("EncryptedBody")]
       ]);
-      xdr2.struct("TimeSlicedSurveyResponseMessage", [
-        ["response", xdr2.lookup("SurveyResponseMessage")],
-        ["nonce", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedSurveyResponseMessage", [
+        ["response", xdr3.lookup("SurveyResponseMessage")],
+        ["nonce", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("SignedTimeSlicedSurveyResponseMessage", [
-        ["responseSignature", xdr2.lookup("Signature")],
-        ["response", xdr2.lookup("TimeSlicedSurveyResponseMessage")]
+      xdr3.struct("SignedTimeSlicedSurveyResponseMessage", [
+        ["responseSignature", xdr3.lookup("Signature")],
+        ["response", xdr3.lookup("TimeSlicedSurveyResponseMessage")]
       ]);
-      xdr2.struct("PeerStats", [
-        ["id", xdr2.lookup("NodeId")],
-        ["versionStr", xdr2.string(100)],
-        ["messagesRead", xdr2.lookup("Uint64")],
-        ["messagesWritten", xdr2.lookup("Uint64")],
-        ["bytesRead", xdr2.lookup("Uint64")],
-        ["bytesWritten", xdr2.lookup("Uint64")],
-        ["secondsConnected", xdr2.lookup("Uint64")],
-        ["uniqueFloodBytesRecv", xdr2.lookup("Uint64")],
-        ["duplicateFloodBytesRecv", xdr2.lookup("Uint64")],
-        ["uniqueFetchBytesRecv", xdr2.lookup("Uint64")],
-        ["duplicateFetchBytesRecv", xdr2.lookup("Uint64")],
-        ["uniqueFloodMessageRecv", xdr2.lookup("Uint64")],
-        ["duplicateFloodMessageRecv", xdr2.lookup("Uint64")],
-        ["uniqueFetchMessageRecv", xdr2.lookup("Uint64")],
-        ["duplicateFetchMessageRecv", xdr2.lookup("Uint64")]
+      xdr3.struct("PeerStats", [
+        ["id", xdr3.lookup("NodeId")],
+        ["versionStr", xdr3.string(100)],
+        ["messagesRead", xdr3.lookup("Uint64")],
+        ["messagesWritten", xdr3.lookup("Uint64")],
+        ["bytesRead", xdr3.lookup("Uint64")],
+        ["bytesWritten", xdr3.lookup("Uint64")],
+        ["secondsConnected", xdr3.lookup("Uint64")],
+        ["uniqueFloodBytesRecv", xdr3.lookup("Uint64")],
+        ["duplicateFloodBytesRecv", xdr3.lookup("Uint64")],
+        ["uniqueFetchBytesRecv", xdr3.lookup("Uint64")],
+        ["duplicateFetchBytesRecv", xdr3.lookup("Uint64")],
+        ["uniqueFloodMessageRecv", xdr3.lookup("Uint64")],
+        ["duplicateFloodMessageRecv", xdr3.lookup("Uint64")],
+        ["uniqueFetchMessageRecv", xdr3.lookup("Uint64")],
+        ["duplicateFetchMessageRecv", xdr3.lookup("Uint64")]
       ]);
-      xdr2.struct("TimeSlicedNodeData", [
-        ["addedAuthenticatedPeers", xdr2.lookup("Uint32")],
-        ["droppedAuthenticatedPeers", xdr2.lookup("Uint32")],
-        ["totalInboundPeerCount", xdr2.lookup("Uint32")],
-        ["totalOutboundPeerCount", xdr2.lookup("Uint32")],
-        ["p75ScpFirstToSelfLatencyMs", xdr2.lookup("Uint32")],
-        ["p75ScpSelfToOtherLatencyMs", xdr2.lookup("Uint32")],
-        ["lostSyncCount", xdr2.lookup("Uint32")],
-        ["isValidator", xdr2.bool()],
-        ["maxInboundPeerCount", xdr2.lookup("Uint32")],
-        ["maxOutboundPeerCount", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedNodeData", [
+        ["addedAuthenticatedPeers", xdr3.lookup("Uint32")],
+        ["droppedAuthenticatedPeers", xdr3.lookup("Uint32")],
+        ["totalInboundPeerCount", xdr3.lookup("Uint32")],
+        ["totalOutboundPeerCount", xdr3.lookup("Uint32")],
+        ["p75ScpFirstToSelfLatencyMs", xdr3.lookup("Uint32")],
+        ["p75ScpSelfToOtherLatencyMs", xdr3.lookup("Uint32")],
+        ["lostSyncCount", xdr3.lookup("Uint32")],
+        ["isValidator", xdr3.bool()],
+        ["maxInboundPeerCount", xdr3.lookup("Uint32")],
+        ["maxOutboundPeerCount", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("TimeSlicedPeerData", [
-        ["peerStats", xdr2.lookup("PeerStats")],
-        ["averageLatencyMs", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedPeerData", [
+        ["peerStats", xdr3.lookup("PeerStats")],
+        ["averageLatencyMs", xdr3.lookup("Uint32")]
       ]);
-      xdr2.typedef(
+      xdr3.typedef(
         "TimeSlicedPeerDataList",
-        xdr2.varArray(xdr2.lookup("TimeSlicedPeerData"), 25)
+        xdr3.varArray(xdr3.lookup("TimeSlicedPeerData"), 25)
       );
-      xdr2.struct("TopologyResponseBodyV2", [
-        ["inboundPeers", xdr2.lookup("TimeSlicedPeerDataList")],
-        ["outboundPeers", xdr2.lookup("TimeSlicedPeerDataList")],
-        ["nodeData", xdr2.lookup("TimeSlicedNodeData")]
+      xdr3.struct("TopologyResponseBodyV2", [
+        ["inboundPeers", xdr3.lookup("TimeSlicedPeerDataList")],
+        ["outboundPeers", xdr3.lookup("TimeSlicedPeerDataList")],
+        ["nodeData", xdr3.lookup("TimeSlicedNodeData")]
       ]);
-      xdr2.union("SurveyResponseBody", {
-        switchOn: xdr2.lookup("SurveyMessageResponseType"),
+      xdr3.union("SurveyResponseBody", {
+        switchOn: xdr3.lookup("SurveyMessageResponseType"),
         switchName: "type",
         switches: [["surveyTopologyResponseV2", "topologyResponseBodyV2"]],
         arms: {
-          topologyResponseBodyV2: xdr2.lookup("TopologyResponseBodyV2")
+          topologyResponseBodyV2: xdr3.lookup("TopologyResponseBodyV2")
         }
       });
-      xdr2.const("TX_ADVERT_VECTOR_MAX_SIZE", 1e3);
-      xdr2.typedef(
+      xdr3.const("TX_ADVERT_VECTOR_MAX_SIZE", 1e3);
+      xdr3.typedef(
         "TxAdvertVector",
-        xdr2.varArray(xdr2.lookup("Hash"), xdr2.lookup("TX_ADVERT_VECTOR_MAX_SIZE"))
+        xdr3.varArray(xdr3.lookup("Hash"), xdr3.lookup("TX_ADVERT_VECTOR_MAX_SIZE"))
       );
-      xdr2.struct("FloodAdvert", [["txHashes", xdr2.lookup("TxAdvertVector")]]);
-      xdr2.const("TX_DEMAND_VECTOR_MAX_SIZE", 1e3);
-      xdr2.typedef(
+      xdr3.struct("FloodAdvert", [["txHashes", xdr3.lookup("TxAdvertVector")]]);
+      xdr3.const("TX_DEMAND_VECTOR_MAX_SIZE", 1e3);
+      xdr3.typedef(
         "TxDemandVector",
-        xdr2.varArray(xdr2.lookup("Hash"), xdr2.lookup("TX_DEMAND_VECTOR_MAX_SIZE"))
+        xdr3.varArray(xdr3.lookup("Hash"), xdr3.lookup("TX_DEMAND_VECTOR_MAX_SIZE"))
       );
-      xdr2.struct("FloodDemand", [["txHashes", xdr2.lookup("TxDemandVector")]]);
-      xdr2.union("StellarMessage", {
-        switchOn: xdr2.lookup("MessageType"),
+      xdr3.struct("FloodDemand", [["txHashes", xdr3.lookup("TxDemandVector")]]);
+      xdr3.union("StellarMessage", {
+        switchOn: xdr3.lookup("MessageType"),
         switchName: "type",
         switches: [
           ["errorMsg", "error"],
@@ -14670,80 +14670,80 @@ var require_curr_generated = __commonJS({
           ["floodDemand", "floodDemand"]
         ],
         arms: {
-          error: xdr2.lookup("Error"),
-          hello: xdr2.lookup("Hello"),
-          auth: xdr2.lookup("Auth"),
-          dontHave: xdr2.lookup("DontHave"),
-          peers: xdr2.varArray(xdr2.lookup("PeerAddress"), 100),
-          txSetHash: xdr2.lookup("Uint256"),
-          txSet: xdr2.lookup("TransactionSet"),
-          generalizedTxSet: xdr2.lookup("GeneralizedTransactionSet"),
-          transaction: xdr2.lookup("TransactionEnvelope"),
-          signedTimeSlicedSurveyRequestMessage: xdr2.lookup(
+          error: xdr3.lookup("Error"),
+          hello: xdr3.lookup("Hello"),
+          auth: xdr3.lookup("Auth"),
+          dontHave: xdr3.lookup("DontHave"),
+          peers: xdr3.varArray(xdr3.lookup("PeerAddress"), 100),
+          txSetHash: xdr3.lookup("Uint256"),
+          txSet: xdr3.lookup("TransactionSet"),
+          generalizedTxSet: xdr3.lookup("GeneralizedTransactionSet"),
+          transaction: xdr3.lookup("TransactionEnvelope"),
+          signedTimeSlicedSurveyRequestMessage: xdr3.lookup(
             "SignedTimeSlicedSurveyRequestMessage"
           ),
-          signedTimeSlicedSurveyResponseMessage: xdr2.lookup(
+          signedTimeSlicedSurveyResponseMessage: xdr3.lookup(
             "SignedTimeSlicedSurveyResponseMessage"
           ),
-          signedTimeSlicedSurveyStartCollectingMessage: xdr2.lookup(
+          signedTimeSlicedSurveyStartCollectingMessage: xdr3.lookup(
             "SignedTimeSlicedSurveyStartCollectingMessage"
           ),
-          signedTimeSlicedSurveyStopCollectingMessage: xdr2.lookup(
+          signedTimeSlicedSurveyStopCollectingMessage: xdr3.lookup(
             "SignedTimeSlicedSurveyStopCollectingMessage"
           ),
-          qSetHash: xdr2.lookup("Uint256"),
-          qSet: xdr2.lookup("ScpQuorumSet"),
-          envelope: xdr2.lookup("ScpEnvelope"),
-          getScpLedgerSeq: xdr2.lookup("Uint32"),
-          sendMoreMessage: xdr2.lookup("SendMore"),
-          sendMoreExtendedMessage: xdr2.lookup("SendMoreExtended"),
-          floodAdvert: xdr2.lookup("FloodAdvert"),
-          floodDemand: xdr2.lookup("FloodDemand")
+          qSetHash: xdr3.lookup("Uint256"),
+          qSet: xdr3.lookup("ScpQuorumSet"),
+          envelope: xdr3.lookup("ScpEnvelope"),
+          getScpLedgerSeq: xdr3.lookup("Uint32"),
+          sendMoreMessage: xdr3.lookup("SendMore"),
+          sendMoreExtendedMessage: xdr3.lookup("SendMoreExtended"),
+          floodAdvert: xdr3.lookup("FloodAdvert"),
+          floodDemand: xdr3.lookup("FloodDemand")
         }
       });
-      xdr2.struct("AuthenticatedMessageV0", [
-        ["sequence", xdr2.lookup("Uint64")],
-        ["message", xdr2.lookup("StellarMessage")],
-        ["mac", xdr2.lookup("HmacSha256Mac")]
+      xdr3.struct("AuthenticatedMessageV0", [
+        ["sequence", xdr3.lookup("Uint64")],
+        ["message", xdr3.lookup("StellarMessage")],
+        ["mac", xdr3.lookup("HmacSha256Mac")]
       ]);
-      xdr2.union("AuthenticatedMessage", {
-        switchOn: xdr2.lookup("Uint32"),
+      xdr3.union("AuthenticatedMessage", {
+        switchOn: xdr3.lookup("Uint32"),
         switchName: "v",
         switches: [[0, "v0"]],
         arms: {
-          v0: xdr2.lookup("AuthenticatedMessageV0")
+          v0: xdr3.lookup("AuthenticatedMessageV0")
         }
       });
-      xdr2.const("MAX_OPS_PER_TX", 100);
-      xdr2.union("LiquidityPoolParameters", {
-        switchOn: xdr2.lookup("LiquidityPoolType"),
+      xdr3.const("MAX_OPS_PER_TX", 100);
+      xdr3.union("LiquidityPoolParameters", {
+        switchOn: xdr3.lookup("LiquidityPoolType"),
         switchName: "type",
         switches: [["liquidityPoolConstantProduct", "constantProduct"]],
         arms: {
-          constantProduct: xdr2.lookup("LiquidityPoolConstantProductParameters")
+          constantProduct: xdr3.lookup("LiquidityPoolConstantProductParameters")
         }
       });
-      xdr2.struct("MuxedAccountMed25519", [
-        ["id", xdr2.lookup("Uint64")],
-        ["ed25519", xdr2.lookup("Uint256")]
+      xdr3.struct("MuxedAccountMed25519", [
+        ["id", xdr3.lookup("Uint64")],
+        ["ed25519", xdr3.lookup("Uint256")]
       ]);
-      xdr2.union("MuxedAccount", {
-        switchOn: xdr2.lookup("CryptoKeyType"),
+      xdr3.union("MuxedAccount", {
+        switchOn: xdr3.lookup("CryptoKeyType"),
         switchName: "type",
         switches: [
           ["keyTypeEd25519", "ed25519"],
           ["keyTypeMuxedEd25519", "med25519"]
         ],
         arms: {
-          ed25519: xdr2.lookup("Uint256"),
-          med25519: xdr2.lookup("MuxedAccountMed25519")
+          ed25519: xdr3.lookup("Uint256"),
+          med25519: xdr3.lookup("MuxedAccountMed25519")
         }
       });
-      xdr2.struct("DecoratedSignature", [
-        ["hint", xdr2.lookup("SignatureHint")],
-        ["signature", xdr2.lookup("Signature")]
+      xdr3.struct("DecoratedSignature", [
+        ["hint", xdr3.lookup("SignatureHint")],
+        ["signature", xdr3.lookup("Signature")]
       ]);
-      xdr2.enum("OperationType", {
+      xdr3.enum("OperationType", {
         createAccount: 0,
         payment: 1,
         pathPaymentStrictReceive: 2,
@@ -14772,192 +14772,192 @@ var require_curr_generated = __commonJS({
         extendFootprintTtl: 25,
         restoreFootprint: 26
       });
-      xdr2.struct("CreateAccountOp", [
-        ["destination", xdr2.lookup("AccountId")],
-        ["startingBalance", xdr2.lookup("Int64")]
+      xdr3.struct("CreateAccountOp", [
+        ["destination", xdr3.lookup("AccountId")],
+        ["startingBalance", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("PaymentOp", [
-        ["destination", xdr2.lookup("MuxedAccount")],
-        ["asset", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")]
+      xdr3.struct("PaymentOp", [
+        ["destination", xdr3.lookup("MuxedAccount")],
+        ["asset", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("PathPaymentStrictReceiveOp", [
-        ["sendAsset", xdr2.lookup("Asset")],
-        ["sendMax", xdr2.lookup("Int64")],
-        ["destination", xdr2.lookup("MuxedAccount")],
-        ["destAsset", xdr2.lookup("Asset")],
-        ["destAmount", xdr2.lookup("Int64")],
-        ["path", xdr2.varArray(xdr2.lookup("Asset"), 5)]
+      xdr3.struct("PathPaymentStrictReceiveOp", [
+        ["sendAsset", xdr3.lookup("Asset")],
+        ["sendMax", xdr3.lookup("Int64")],
+        ["destination", xdr3.lookup("MuxedAccount")],
+        ["destAsset", xdr3.lookup("Asset")],
+        ["destAmount", xdr3.lookup("Int64")],
+        ["path", xdr3.varArray(xdr3.lookup("Asset"), 5)]
       ]);
-      xdr2.struct("PathPaymentStrictSendOp", [
-        ["sendAsset", xdr2.lookup("Asset")],
-        ["sendAmount", xdr2.lookup("Int64")],
-        ["destination", xdr2.lookup("MuxedAccount")],
-        ["destAsset", xdr2.lookup("Asset")],
-        ["destMin", xdr2.lookup("Int64")],
-        ["path", xdr2.varArray(xdr2.lookup("Asset"), 5)]
+      xdr3.struct("PathPaymentStrictSendOp", [
+        ["sendAsset", xdr3.lookup("Asset")],
+        ["sendAmount", xdr3.lookup("Int64")],
+        ["destination", xdr3.lookup("MuxedAccount")],
+        ["destAsset", xdr3.lookup("Asset")],
+        ["destMin", xdr3.lookup("Int64")],
+        ["path", xdr3.varArray(xdr3.lookup("Asset"), 5)]
       ]);
-      xdr2.struct("ManageSellOfferOp", [
-        ["selling", xdr2.lookup("Asset")],
-        ["buying", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")],
-        ["price", xdr2.lookup("Price")],
-        ["offerId", xdr2.lookup("Int64")]
+      xdr3.struct("ManageSellOfferOp", [
+        ["selling", xdr3.lookup("Asset")],
+        ["buying", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")],
+        ["price", xdr3.lookup("Price")],
+        ["offerId", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ManageBuyOfferOp", [
-        ["selling", xdr2.lookup("Asset")],
-        ["buying", xdr2.lookup("Asset")],
-        ["buyAmount", xdr2.lookup("Int64")],
-        ["price", xdr2.lookup("Price")],
-        ["offerId", xdr2.lookup("Int64")]
+      xdr3.struct("ManageBuyOfferOp", [
+        ["selling", xdr3.lookup("Asset")],
+        ["buying", xdr3.lookup("Asset")],
+        ["buyAmount", xdr3.lookup("Int64")],
+        ["price", xdr3.lookup("Price")],
+        ["offerId", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("CreatePassiveSellOfferOp", [
-        ["selling", xdr2.lookup("Asset")],
-        ["buying", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")],
-        ["price", xdr2.lookup("Price")]
+      xdr3.struct("CreatePassiveSellOfferOp", [
+        ["selling", xdr3.lookup("Asset")],
+        ["buying", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")],
+        ["price", xdr3.lookup("Price")]
       ]);
-      xdr2.struct("SetOptionsOp", [
-        ["inflationDest", xdr2.option(xdr2.lookup("AccountId"))],
-        ["clearFlags", xdr2.option(xdr2.lookup("Uint32"))],
-        ["setFlags", xdr2.option(xdr2.lookup("Uint32"))],
-        ["masterWeight", xdr2.option(xdr2.lookup("Uint32"))],
-        ["lowThreshold", xdr2.option(xdr2.lookup("Uint32"))],
-        ["medThreshold", xdr2.option(xdr2.lookup("Uint32"))],
-        ["highThreshold", xdr2.option(xdr2.lookup("Uint32"))],
-        ["homeDomain", xdr2.option(xdr2.lookup("String32"))],
-        ["signer", xdr2.option(xdr2.lookup("Signer"))]
+      xdr3.struct("SetOptionsOp", [
+        ["inflationDest", xdr3.option(xdr3.lookup("AccountId"))],
+        ["clearFlags", xdr3.option(xdr3.lookup("Uint32"))],
+        ["setFlags", xdr3.option(xdr3.lookup("Uint32"))],
+        ["masterWeight", xdr3.option(xdr3.lookup("Uint32"))],
+        ["lowThreshold", xdr3.option(xdr3.lookup("Uint32"))],
+        ["medThreshold", xdr3.option(xdr3.lookup("Uint32"))],
+        ["highThreshold", xdr3.option(xdr3.lookup("Uint32"))],
+        ["homeDomain", xdr3.option(xdr3.lookup("String32"))],
+        ["signer", xdr3.option(xdr3.lookup("Signer"))]
       ]);
-      xdr2.union("ChangeTrustAsset", {
-        switchOn: xdr2.lookup("AssetType"),
+      xdr3.union("ChangeTrustAsset", {
+        switchOn: xdr3.lookup("AssetType"),
         switchName: "type",
         switches: [
-          ["assetTypeNative", xdr2.void()],
+          ["assetTypeNative", xdr3.void()],
           ["assetTypeCreditAlphanum4", "alphaNum4"],
           ["assetTypeCreditAlphanum12", "alphaNum12"],
           ["assetTypePoolShare", "liquidityPool"]
         ],
         arms: {
-          alphaNum4: xdr2.lookup("AlphaNum4"),
-          alphaNum12: xdr2.lookup("AlphaNum12"),
-          liquidityPool: xdr2.lookup("LiquidityPoolParameters")
+          alphaNum4: xdr3.lookup("AlphaNum4"),
+          alphaNum12: xdr3.lookup("AlphaNum12"),
+          liquidityPool: xdr3.lookup("LiquidityPoolParameters")
         }
       });
-      xdr2.struct("ChangeTrustOp", [
-        ["line", xdr2.lookup("ChangeTrustAsset")],
-        ["limit", xdr2.lookup("Int64")]
+      xdr3.struct("ChangeTrustOp", [
+        ["line", xdr3.lookup("ChangeTrustAsset")],
+        ["limit", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("AllowTrustOp", [
-        ["trustor", xdr2.lookup("AccountId")],
-        ["asset", xdr2.lookup("AssetCode")],
-        ["authorize", xdr2.lookup("Uint32")]
+      xdr3.struct("AllowTrustOp", [
+        ["trustor", xdr3.lookup("AccountId")],
+        ["asset", xdr3.lookup("AssetCode")],
+        ["authorize", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ManageDataOp", [
-        ["dataName", xdr2.lookup("String64")],
-        ["dataValue", xdr2.option(xdr2.lookup("DataValue"))]
+      xdr3.struct("ManageDataOp", [
+        ["dataName", xdr3.lookup("String64")],
+        ["dataValue", xdr3.option(xdr3.lookup("DataValue"))]
       ]);
-      xdr2.struct("BumpSequenceOp", [["bumpTo", xdr2.lookup("SequenceNumber")]]);
-      xdr2.struct("CreateClaimableBalanceOp", [
-        ["asset", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")],
-        ["claimants", xdr2.varArray(xdr2.lookup("Claimant"), 10)]
+      xdr3.struct("BumpSequenceOp", [["bumpTo", xdr3.lookup("SequenceNumber")]]);
+      xdr3.struct("CreateClaimableBalanceOp", [
+        ["asset", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")],
+        ["claimants", xdr3.varArray(xdr3.lookup("Claimant"), 10)]
       ]);
-      xdr2.struct("ClaimClaimableBalanceOp", [
-        ["balanceId", xdr2.lookup("ClaimableBalanceId")]
+      xdr3.struct("ClaimClaimableBalanceOp", [
+        ["balanceId", xdr3.lookup("ClaimableBalanceId")]
       ]);
-      xdr2.struct("BeginSponsoringFutureReservesOp", [
-        ["sponsoredId", xdr2.lookup("AccountId")]
+      xdr3.struct("BeginSponsoringFutureReservesOp", [
+        ["sponsoredId", xdr3.lookup("AccountId")]
       ]);
-      xdr2.enum("RevokeSponsorshipType", {
+      xdr3.enum("RevokeSponsorshipType", {
         revokeSponsorshipLedgerEntry: 0,
         revokeSponsorshipSigner: 1
       });
-      xdr2.struct("RevokeSponsorshipOpSigner", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["signerKey", xdr2.lookup("SignerKey")]
+      xdr3.struct("RevokeSponsorshipOpSigner", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["signerKey", xdr3.lookup("SignerKey")]
       ]);
-      xdr2.union("RevokeSponsorshipOp", {
-        switchOn: xdr2.lookup("RevokeSponsorshipType"),
+      xdr3.union("RevokeSponsorshipOp", {
+        switchOn: xdr3.lookup("RevokeSponsorshipType"),
         switchName: "type",
         switches: [
           ["revokeSponsorshipLedgerEntry", "ledgerKey"],
           ["revokeSponsorshipSigner", "signer"]
         ],
         arms: {
-          ledgerKey: xdr2.lookup("LedgerKey"),
-          signer: xdr2.lookup("RevokeSponsorshipOpSigner")
+          ledgerKey: xdr3.lookup("LedgerKey"),
+          signer: xdr3.lookup("RevokeSponsorshipOpSigner")
         }
       });
-      xdr2.struct("ClawbackOp", [
-        ["asset", xdr2.lookup("Asset")],
-        ["from", xdr2.lookup("MuxedAccount")],
-        ["amount", xdr2.lookup("Int64")]
+      xdr3.struct("ClawbackOp", [
+        ["asset", xdr3.lookup("Asset")],
+        ["from", xdr3.lookup("MuxedAccount")],
+        ["amount", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ClawbackClaimableBalanceOp", [
-        ["balanceId", xdr2.lookup("ClaimableBalanceId")]
+      xdr3.struct("ClawbackClaimableBalanceOp", [
+        ["balanceId", xdr3.lookup("ClaimableBalanceId")]
       ]);
-      xdr2.struct("SetTrustLineFlagsOp", [
-        ["trustor", xdr2.lookup("AccountId")],
-        ["asset", xdr2.lookup("Asset")],
-        ["clearFlags", xdr2.lookup("Uint32")],
-        ["setFlags", xdr2.lookup("Uint32")]
+      xdr3.struct("SetTrustLineFlagsOp", [
+        ["trustor", xdr3.lookup("AccountId")],
+        ["asset", xdr3.lookup("Asset")],
+        ["clearFlags", xdr3.lookup("Uint32")],
+        ["setFlags", xdr3.lookup("Uint32")]
       ]);
-      xdr2.const("LIQUIDITY_POOL_FEE_V18", 30);
-      xdr2.struct("LiquidityPoolDepositOp", [
-        ["liquidityPoolId", xdr2.lookup("PoolId")],
-        ["maxAmountA", xdr2.lookup("Int64")],
-        ["maxAmountB", xdr2.lookup("Int64")],
-        ["minPrice", xdr2.lookup("Price")],
-        ["maxPrice", xdr2.lookup("Price")]
+      xdr3.const("LIQUIDITY_POOL_FEE_V18", 30);
+      xdr3.struct("LiquidityPoolDepositOp", [
+        ["liquidityPoolId", xdr3.lookup("PoolId")],
+        ["maxAmountA", xdr3.lookup("Int64")],
+        ["maxAmountB", xdr3.lookup("Int64")],
+        ["minPrice", xdr3.lookup("Price")],
+        ["maxPrice", xdr3.lookup("Price")]
       ]);
-      xdr2.struct("LiquidityPoolWithdrawOp", [
-        ["liquidityPoolId", xdr2.lookup("PoolId")],
-        ["amount", xdr2.lookup("Int64")],
-        ["minAmountA", xdr2.lookup("Int64")],
-        ["minAmountB", xdr2.lookup("Int64")]
+      xdr3.struct("LiquidityPoolWithdrawOp", [
+        ["liquidityPoolId", xdr3.lookup("PoolId")],
+        ["amount", xdr3.lookup("Int64")],
+        ["minAmountA", xdr3.lookup("Int64")],
+        ["minAmountB", xdr3.lookup("Int64")]
       ]);
-      xdr2.enum("HostFunctionType", {
+      xdr3.enum("HostFunctionType", {
         hostFunctionTypeInvokeContract: 0,
         hostFunctionTypeCreateContract: 1,
         hostFunctionTypeUploadContractWasm: 2,
         hostFunctionTypeCreateContractV2: 3
       });
-      xdr2.enum("ContractIdPreimageType", {
+      xdr3.enum("ContractIdPreimageType", {
         contractIdPreimageFromAddress: 0,
         contractIdPreimageFromAsset: 1
       });
-      xdr2.struct("ContractIdPreimageFromAddress", [
-        ["address", xdr2.lookup("ScAddress")],
-        ["salt", xdr2.lookup("Uint256")]
+      xdr3.struct("ContractIdPreimageFromAddress", [
+        ["address", xdr3.lookup("ScAddress")],
+        ["salt", xdr3.lookup("Uint256")]
       ]);
-      xdr2.union("ContractIdPreimage", {
-        switchOn: xdr2.lookup("ContractIdPreimageType"),
+      xdr3.union("ContractIdPreimage", {
+        switchOn: xdr3.lookup("ContractIdPreimageType"),
         switchName: "type",
         switches: [
           ["contractIdPreimageFromAddress", "fromAddress"],
           ["contractIdPreimageFromAsset", "fromAsset"]
         ],
         arms: {
-          fromAddress: xdr2.lookup("ContractIdPreimageFromAddress"),
-          fromAsset: xdr2.lookup("Asset")
+          fromAddress: xdr3.lookup("ContractIdPreimageFromAddress"),
+          fromAsset: xdr3.lookup("Asset")
         }
       });
-      xdr2.struct("CreateContractArgs", [
-        ["contractIdPreimage", xdr2.lookup("ContractIdPreimage")],
-        ["executable", xdr2.lookup("ContractExecutable")]
+      xdr3.struct("CreateContractArgs", [
+        ["contractIdPreimage", xdr3.lookup("ContractIdPreimage")],
+        ["executable", xdr3.lookup("ContractExecutable")]
       ]);
-      xdr2.struct("CreateContractArgsV2", [
-        ["contractIdPreimage", xdr2.lookup("ContractIdPreimage")],
-        ["executable", xdr2.lookup("ContractExecutable")],
-        ["constructorArgs", xdr2.varArray(xdr2.lookup("ScVal"), 2147483647)]
+      xdr3.struct("CreateContractArgsV2", [
+        ["contractIdPreimage", xdr3.lookup("ContractIdPreimage")],
+        ["executable", xdr3.lookup("ContractExecutable")],
+        ["constructorArgs", xdr3.varArray(xdr3.lookup("ScVal"), 2147483647)]
       ]);
-      xdr2.struct("InvokeContractArgs", [
-        ["contractAddress", xdr2.lookup("ScAddress")],
-        ["functionName", xdr2.lookup("ScSymbol")],
-        ["args", xdr2.varArray(xdr2.lookup("ScVal"), 2147483647)]
+      xdr3.struct("InvokeContractArgs", [
+        ["contractAddress", xdr3.lookup("ScAddress")],
+        ["functionName", xdr3.lookup("ScSymbol")],
+        ["args", xdr3.varArray(xdr3.lookup("ScVal"), 2147483647)]
       ]);
-      xdr2.union("HostFunction", {
-        switchOn: xdr2.lookup("HostFunctionType"),
+      xdr3.union("HostFunction", {
+        switchOn: xdr3.lookup("HostFunctionType"),
         switchName: "type",
         switches: [
           ["hostFunctionTypeInvokeContract", "invokeContract"],
@@ -14966,19 +14966,19 @@ var require_curr_generated = __commonJS({
           ["hostFunctionTypeCreateContractV2", "createContractV2"]
         ],
         arms: {
-          invokeContract: xdr2.lookup("InvokeContractArgs"),
-          createContract: xdr2.lookup("CreateContractArgs"),
-          wasm: xdr2.varOpaque(),
-          createContractV2: xdr2.lookup("CreateContractArgsV2")
+          invokeContract: xdr3.lookup("InvokeContractArgs"),
+          createContract: xdr3.lookup("CreateContractArgs"),
+          wasm: xdr3.varOpaque(),
+          createContractV2: xdr3.lookup("CreateContractArgsV2")
         }
       });
-      xdr2.enum("SorobanAuthorizedFunctionType", {
+      xdr3.enum("SorobanAuthorizedFunctionType", {
         sorobanAuthorizedFunctionTypeContractFn: 0,
         sorobanAuthorizedFunctionTypeCreateContractHostFn: 1,
         sorobanAuthorizedFunctionTypeCreateContractV2HostFn: 2
       });
-      xdr2.union("SorobanAuthorizedFunction", {
-        switchOn: xdr2.lookup("SorobanAuthorizedFunctionType"),
+      xdr3.union("SorobanAuthorizedFunction", {
+        switchOn: xdr3.lookup("SorobanAuthorizedFunctionType"),
         switchName: "type",
         switches: [
           ["sorobanAuthorizedFunctionTypeContractFn", "contractFn"],
@@ -14992,81 +14992,81 @@ var require_curr_generated = __commonJS({
           ]
         ],
         arms: {
-          contractFn: xdr2.lookup("InvokeContractArgs"),
-          createContractHostFn: xdr2.lookup("CreateContractArgs"),
-          createContractV2HostFn: xdr2.lookup("CreateContractArgsV2")
+          contractFn: xdr3.lookup("InvokeContractArgs"),
+          createContractHostFn: xdr3.lookup("CreateContractArgs"),
+          createContractV2HostFn: xdr3.lookup("CreateContractArgsV2")
         }
       });
-      xdr2.struct("SorobanAuthorizedInvocation", [
-        ["function", xdr2.lookup("SorobanAuthorizedFunction")],
+      xdr3.struct("SorobanAuthorizedInvocation", [
+        ["function", xdr3.lookup("SorobanAuthorizedFunction")],
         [
           "subInvocations",
-          xdr2.varArray(xdr2.lookup("SorobanAuthorizedInvocation"), 2147483647)
+          xdr3.varArray(xdr3.lookup("SorobanAuthorizedInvocation"), 2147483647)
         ]
       ]);
-      xdr2.struct("SorobanAddressCredentials", [
-        ["address", xdr2.lookup("ScAddress")],
-        ["nonce", xdr2.lookup("Int64")],
-        ["signatureExpirationLedger", xdr2.lookup("Uint32")],
-        ["signature", xdr2.lookup("ScVal")]
+      xdr3.struct("SorobanAddressCredentials", [
+        ["address", xdr3.lookup("ScAddress")],
+        ["nonce", xdr3.lookup("Int64")],
+        ["signatureExpirationLedger", xdr3.lookup("Uint32")],
+        ["signature", xdr3.lookup("ScVal")]
       ]);
-      xdr2.struct("SorobanDelegateSignature", [
-        ["address", xdr2.lookup("ScAddress")],
-        ["signature", xdr2.lookup("ScVal")],
+      xdr3.struct("SorobanDelegateSignature", [
+        ["address", xdr3.lookup("ScAddress")],
+        ["signature", xdr3.lookup("ScVal")],
         [
           "nestedDelegates",
-          xdr2.varArray(xdr2.lookup("SorobanDelegateSignature"), 2147483647)
+          xdr3.varArray(xdr3.lookup("SorobanDelegateSignature"), 2147483647)
         ]
       ]);
-      xdr2.struct("SorobanAddressCredentialsWithDelegates", [
-        ["addressCredentials", xdr2.lookup("SorobanAddressCredentials")],
+      xdr3.struct("SorobanAddressCredentialsWithDelegates", [
+        ["addressCredentials", xdr3.lookup("SorobanAddressCredentials")],
         [
           "delegates",
-          xdr2.varArray(xdr2.lookup("SorobanDelegateSignature"), 2147483647)
+          xdr3.varArray(xdr3.lookup("SorobanDelegateSignature"), 2147483647)
         ]
       ]);
-      xdr2.enum("SorobanCredentialsType", {
+      xdr3.enum("SorobanCredentialsType", {
         sorobanCredentialsSourceAccount: 0,
         sorobanCredentialsAddress: 1,
         sorobanCredentialsAddressV2: 2,
         sorobanCredentialsAddressWithDelegates: 3
       });
-      xdr2.union("SorobanCredentials", {
-        switchOn: xdr2.lookup("SorobanCredentialsType"),
+      xdr3.union("SorobanCredentials", {
+        switchOn: xdr3.lookup("SorobanCredentialsType"),
         switchName: "type",
         switches: [
-          ["sorobanCredentialsSourceAccount", xdr2.void()],
+          ["sorobanCredentialsSourceAccount", xdr3.void()],
           ["sorobanCredentialsAddress", "address"],
           ["sorobanCredentialsAddressV2", "addressV2"],
           ["sorobanCredentialsAddressWithDelegates", "addressWithDelegates"]
         ],
         arms: {
-          address: xdr2.lookup("SorobanAddressCredentials"),
-          addressV2: xdr2.lookup("SorobanAddressCredentials"),
-          addressWithDelegates: xdr2.lookup(
+          address: xdr3.lookup("SorobanAddressCredentials"),
+          addressV2: xdr3.lookup("SorobanAddressCredentials"),
+          addressWithDelegates: xdr3.lookup(
             "SorobanAddressCredentialsWithDelegates"
           )
         }
       });
-      xdr2.struct("SorobanAuthorizationEntry", [
-        ["credentials", xdr2.lookup("SorobanCredentials")],
-        ["rootInvocation", xdr2.lookup("SorobanAuthorizedInvocation")]
+      xdr3.struct("SorobanAuthorizationEntry", [
+        ["credentials", xdr3.lookup("SorobanCredentials")],
+        ["rootInvocation", xdr3.lookup("SorobanAuthorizedInvocation")]
       ]);
-      xdr2.typedef(
+      xdr3.typedef(
         "SorobanAuthorizationEntries",
-        xdr2.varArray(xdr2.lookup("SorobanAuthorizationEntry"), 2147483647)
+        xdr3.varArray(xdr3.lookup("SorobanAuthorizationEntry"), 2147483647)
       );
-      xdr2.struct("InvokeHostFunctionOp", [
-        ["hostFunction", xdr2.lookup("HostFunction")],
-        ["auth", xdr2.varArray(xdr2.lookup("SorobanAuthorizationEntry"), 2147483647)]
+      xdr3.struct("InvokeHostFunctionOp", [
+        ["hostFunction", xdr3.lookup("HostFunction")],
+        ["auth", xdr3.varArray(xdr3.lookup("SorobanAuthorizationEntry"), 2147483647)]
       ]);
-      xdr2.struct("ExtendFootprintTtlOp", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["extendTo", xdr2.lookup("Uint32")]
+      xdr3.struct("ExtendFootprintTtlOp", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["extendTo", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("RestoreFootprintOp", [["ext", xdr2.lookup("ExtensionPoint")]]);
-      xdr2.union("OperationBody", {
-        switchOn: xdr2.lookup("OperationType"),
+      xdr3.struct("RestoreFootprintOp", [["ext", xdr3.lookup("ExtensionPoint")]]);
+      xdr3.union("OperationBody", {
+        switchOn: xdr3.lookup("OperationType"),
         switchName: "type",
         switches: [
           ["createAccount", "createAccountOp"],
@@ -15078,7 +15078,7 @@ var require_curr_generated = __commonJS({
           ["changeTrust", "changeTrustOp"],
           ["allowTrust", "allowTrustOp"],
           ["accountMerge", "destination"],
-          ["inflation", xdr2.void()],
+          ["inflation", xdr3.void()],
           ["manageData", "manageDataOp"],
           ["bumpSequence", "bumpSequenceOp"],
           ["manageBuyOffer", "manageBuyOfferOp"],
@@ -15086,7 +15086,7 @@ var require_curr_generated = __commonJS({
           ["createClaimableBalance", "createClaimableBalanceOp"],
           ["claimClaimableBalance", "claimClaimableBalanceOp"],
           ["beginSponsoringFutureReserves", "beginSponsoringFutureReservesOp"],
-          ["endSponsoringFutureReserves", xdr2.void()],
+          ["endSponsoringFutureReserves", xdr3.void()],
           ["revokeSponsorship", "revokeSponsorshipOp"],
           ["clawback", "clawbackOp"],
           ["clawbackClaimableBalance", "clawbackClaimableBalanceOp"],
@@ -15098,70 +15098,70 @@ var require_curr_generated = __commonJS({
           ["restoreFootprint", "restoreFootprintOp"]
         ],
         arms: {
-          createAccountOp: xdr2.lookup("CreateAccountOp"),
-          paymentOp: xdr2.lookup("PaymentOp"),
-          pathPaymentStrictReceiveOp: xdr2.lookup("PathPaymentStrictReceiveOp"),
-          manageSellOfferOp: xdr2.lookup("ManageSellOfferOp"),
-          createPassiveSellOfferOp: xdr2.lookup("CreatePassiveSellOfferOp"),
-          setOptionsOp: xdr2.lookup("SetOptionsOp"),
-          changeTrustOp: xdr2.lookup("ChangeTrustOp"),
-          allowTrustOp: xdr2.lookup("AllowTrustOp"),
-          destination: xdr2.lookup("MuxedAccount"),
-          manageDataOp: xdr2.lookup("ManageDataOp"),
-          bumpSequenceOp: xdr2.lookup("BumpSequenceOp"),
-          manageBuyOfferOp: xdr2.lookup("ManageBuyOfferOp"),
-          pathPaymentStrictSendOp: xdr2.lookup("PathPaymentStrictSendOp"),
-          createClaimableBalanceOp: xdr2.lookup("CreateClaimableBalanceOp"),
-          claimClaimableBalanceOp: xdr2.lookup("ClaimClaimableBalanceOp"),
-          beginSponsoringFutureReservesOp: xdr2.lookup(
+          createAccountOp: xdr3.lookup("CreateAccountOp"),
+          paymentOp: xdr3.lookup("PaymentOp"),
+          pathPaymentStrictReceiveOp: xdr3.lookup("PathPaymentStrictReceiveOp"),
+          manageSellOfferOp: xdr3.lookup("ManageSellOfferOp"),
+          createPassiveSellOfferOp: xdr3.lookup("CreatePassiveSellOfferOp"),
+          setOptionsOp: xdr3.lookup("SetOptionsOp"),
+          changeTrustOp: xdr3.lookup("ChangeTrustOp"),
+          allowTrustOp: xdr3.lookup("AllowTrustOp"),
+          destination: xdr3.lookup("MuxedAccount"),
+          manageDataOp: xdr3.lookup("ManageDataOp"),
+          bumpSequenceOp: xdr3.lookup("BumpSequenceOp"),
+          manageBuyOfferOp: xdr3.lookup("ManageBuyOfferOp"),
+          pathPaymentStrictSendOp: xdr3.lookup("PathPaymentStrictSendOp"),
+          createClaimableBalanceOp: xdr3.lookup("CreateClaimableBalanceOp"),
+          claimClaimableBalanceOp: xdr3.lookup("ClaimClaimableBalanceOp"),
+          beginSponsoringFutureReservesOp: xdr3.lookup(
             "BeginSponsoringFutureReservesOp"
           ),
-          revokeSponsorshipOp: xdr2.lookup("RevokeSponsorshipOp"),
-          clawbackOp: xdr2.lookup("ClawbackOp"),
-          clawbackClaimableBalanceOp: xdr2.lookup("ClawbackClaimableBalanceOp"),
-          setTrustLineFlagsOp: xdr2.lookup("SetTrustLineFlagsOp"),
-          liquidityPoolDepositOp: xdr2.lookup("LiquidityPoolDepositOp"),
-          liquidityPoolWithdrawOp: xdr2.lookup("LiquidityPoolWithdrawOp"),
-          invokeHostFunctionOp: xdr2.lookup("InvokeHostFunctionOp"),
-          extendFootprintTtlOp: xdr2.lookup("ExtendFootprintTtlOp"),
-          restoreFootprintOp: xdr2.lookup("RestoreFootprintOp")
+          revokeSponsorshipOp: xdr3.lookup("RevokeSponsorshipOp"),
+          clawbackOp: xdr3.lookup("ClawbackOp"),
+          clawbackClaimableBalanceOp: xdr3.lookup("ClawbackClaimableBalanceOp"),
+          setTrustLineFlagsOp: xdr3.lookup("SetTrustLineFlagsOp"),
+          liquidityPoolDepositOp: xdr3.lookup("LiquidityPoolDepositOp"),
+          liquidityPoolWithdrawOp: xdr3.lookup("LiquidityPoolWithdrawOp"),
+          invokeHostFunctionOp: xdr3.lookup("InvokeHostFunctionOp"),
+          extendFootprintTtlOp: xdr3.lookup("ExtendFootprintTtlOp"),
+          restoreFootprintOp: xdr3.lookup("RestoreFootprintOp")
         }
       });
-      xdr2.struct("Operation", [
-        ["sourceAccount", xdr2.option(xdr2.lookup("MuxedAccount"))],
-        ["body", xdr2.lookup("OperationBody")]
+      xdr3.struct("Operation", [
+        ["sourceAccount", xdr3.option(xdr3.lookup("MuxedAccount"))],
+        ["body", xdr3.lookup("OperationBody")]
       ]);
-      xdr2.struct("HashIdPreimageOperationId", [
-        ["sourceAccount", xdr2.lookup("AccountId")],
-        ["seqNum", xdr2.lookup("SequenceNumber")],
-        ["opNum", xdr2.lookup("Uint32")]
+      xdr3.struct("HashIdPreimageOperationId", [
+        ["sourceAccount", xdr3.lookup("AccountId")],
+        ["seqNum", xdr3.lookup("SequenceNumber")],
+        ["opNum", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("HashIdPreimageRevokeId", [
-        ["sourceAccount", xdr2.lookup("AccountId")],
-        ["seqNum", xdr2.lookup("SequenceNumber")],
-        ["opNum", xdr2.lookup("Uint32")],
-        ["liquidityPoolId", xdr2.lookup("PoolId")],
-        ["asset", xdr2.lookup("Asset")]
+      xdr3.struct("HashIdPreimageRevokeId", [
+        ["sourceAccount", xdr3.lookup("AccountId")],
+        ["seqNum", xdr3.lookup("SequenceNumber")],
+        ["opNum", xdr3.lookup("Uint32")],
+        ["liquidityPoolId", xdr3.lookup("PoolId")],
+        ["asset", xdr3.lookup("Asset")]
       ]);
-      xdr2.struct("HashIdPreimageContractId", [
-        ["networkId", xdr2.lookup("Hash")],
-        ["contractIdPreimage", xdr2.lookup("ContractIdPreimage")]
+      xdr3.struct("HashIdPreimageContractId", [
+        ["networkId", xdr3.lookup("Hash")],
+        ["contractIdPreimage", xdr3.lookup("ContractIdPreimage")]
       ]);
-      xdr2.struct("HashIdPreimageSorobanAuthorization", [
-        ["networkId", xdr2.lookup("Hash")],
-        ["nonce", xdr2.lookup("Int64")],
-        ["signatureExpirationLedger", xdr2.lookup("Uint32")],
-        ["invocation", xdr2.lookup("SorobanAuthorizedInvocation")]
+      xdr3.struct("HashIdPreimageSorobanAuthorization", [
+        ["networkId", xdr3.lookup("Hash")],
+        ["nonce", xdr3.lookup("Int64")],
+        ["signatureExpirationLedger", xdr3.lookup("Uint32")],
+        ["invocation", xdr3.lookup("SorobanAuthorizedInvocation")]
       ]);
-      xdr2.struct("HashIdPreimageSorobanAuthorizationWithAddress", [
-        ["networkId", xdr2.lookup("Hash")],
-        ["nonce", xdr2.lookup("Int64")],
-        ["signatureExpirationLedger", xdr2.lookup("Uint32")],
-        ["address", xdr2.lookup("ScAddress")],
-        ["invocation", xdr2.lookup("SorobanAuthorizedInvocation")]
+      xdr3.struct("HashIdPreimageSorobanAuthorizationWithAddress", [
+        ["networkId", xdr3.lookup("Hash")],
+        ["nonce", xdr3.lookup("Int64")],
+        ["signatureExpirationLedger", xdr3.lookup("Uint32")],
+        ["address", xdr3.lookup("ScAddress")],
+        ["invocation", xdr3.lookup("SorobanAuthorizedInvocation")]
       ]);
-      xdr2.union("HashIdPreimage", {
-        switchOn: xdr2.lookup("EnvelopeType"),
+      xdr3.union("HashIdPreimage", {
+        switchOn: xdr3.lookup("EnvelopeType"),
         switchName: "type",
         switches: [
           ["envelopeTypeOpId", "operationId"],
@@ -15174,177 +15174,177 @@ var require_curr_generated = __commonJS({
           ]
         ],
         arms: {
-          operationId: xdr2.lookup("HashIdPreimageOperationId"),
-          revokeId: xdr2.lookup("HashIdPreimageRevokeId"),
-          contractId: xdr2.lookup("HashIdPreimageContractId"),
-          sorobanAuthorization: xdr2.lookup("HashIdPreimageSorobanAuthorization"),
-          sorobanAuthorizationWithAddress: xdr2.lookup(
+          operationId: xdr3.lookup("HashIdPreimageOperationId"),
+          revokeId: xdr3.lookup("HashIdPreimageRevokeId"),
+          contractId: xdr3.lookup("HashIdPreimageContractId"),
+          sorobanAuthorization: xdr3.lookup("HashIdPreimageSorobanAuthorization"),
+          sorobanAuthorizationWithAddress: xdr3.lookup(
             "HashIdPreimageSorobanAuthorizationWithAddress"
           )
         }
       });
-      xdr2.enum("MemoType", {
+      xdr3.enum("MemoType", {
         memoNone: 0,
         memoText: 1,
         memoId: 2,
         memoHash: 3,
         memoReturn: 4
       });
-      xdr2.union("Memo", {
-        switchOn: xdr2.lookup("MemoType"),
+      xdr3.union("Memo", {
+        switchOn: xdr3.lookup("MemoType"),
         switchName: "type",
         switches: [
-          ["memoNone", xdr2.void()],
+          ["memoNone", xdr3.void()],
           ["memoText", "text"],
           ["memoId", "id"],
           ["memoHash", "hash"],
           ["memoReturn", "retHash"]
         ],
         arms: {
-          text: xdr2.string(28),
-          id: xdr2.lookup("Uint64"),
-          hash: xdr2.lookup("Hash"),
-          retHash: xdr2.lookup("Hash")
+          text: xdr3.string(28),
+          id: xdr3.lookup("Uint64"),
+          hash: xdr3.lookup("Hash"),
+          retHash: xdr3.lookup("Hash")
         }
       });
-      xdr2.struct("TimeBounds", [
-        ["minTime", xdr2.lookup("TimePoint")],
-        ["maxTime", xdr2.lookup("TimePoint")]
+      xdr3.struct("TimeBounds", [
+        ["minTime", xdr3.lookup("TimePoint")],
+        ["maxTime", xdr3.lookup("TimePoint")]
       ]);
-      xdr2.struct("LedgerBounds", [
-        ["minLedger", xdr2.lookup("Uint32")],
-        ["maxLedger", xdr2.lookup("Uint32")]
+      xdr3.struct("LedgerBounds", [
+        ["minLedger", xdr3.lookup("Uint32")],
+        ["maxLedger", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("PreconditionsV2", [
-        ["timeBounds", xdr2.option(xdr2.lookup("TimeBounds"))],
-        ["ledgerBounds", xdr2.option(xdr2.lookup("LedgerBounds"))],
-        ["minSeqNum", xdr2.option(xdr2.lookup("SequenceNumber"))],
-        ["minSeqAge", xdr2.lookup("Duration")],
-        ["minSeqLedgerGap", xdr2.lookup("Uint32")],
-        ["extraSigners", xdr2.varArray(xdr2.lookup("SignerKey"), 2)]
+      xdr3.struct("PreconditionsV2", [
+        ["timeBounds", xdr3.option(xdr3.lookup("TimeBounds"))],
+        ["ledgerBounds", xdr3.option(xdr3.lookup("LedgerBounds"))],
+        ["minSeqNum", xdr3.option(xdr3.lookup("SequenceNumber"))],
+        ["minSeqAge", xdr3.lookup("Duration")],
+        ["minSeqLedgerGap", xdr3.lookup("Uint32")],
+        ["extraSigners", xdr3.varArray(xdr3.lookup("SignerKey"), 2)]
       ]);
-      xdr2.enum("PreconditionType", {
+      xdr3.enum("PreconditionType", {
         precondNone: 0,
         precondTime: 1,
         precondV2: 2
       });
-      xdr2.union("Preconditions", {
-        switchOn: xdr2.lookup("PreconditionType"),
+      xdr3.union("Preconditions", {
+        switchOn: xdr3.lookup("PreconditionType"),
         switchName: "type",
         switches: [
-          ["precondNone", xdr2.void()],
+          ["precondNone", xdr3.void()],
           ["precondTime", "timeBounds"],
           ["precondV2", "v2"]
         ],
         arms: {
-          timeBounds: xdr2.lookup("TimeBounds"),
-          v2: xdr2.lookup("PreconditionsV2")
+          timeBounds: xdr3.lookup("TimeBounds"),
+          v2: xdr3.lookup("PreconditionsV2")
         }
       });
-      xdr2.struct("LedgerFootprint", [
-        ["readOnly", xdr2.varArray(xdr2.lookup("LedgerKey"), 2147483647)],
-        ["readWrite", xdr2.varArray(xdr2.lookup("LedgerKey"), 2147483647)]
+      xdr3.struct("LedgerFootprint", [
+        ["readOnly", xdr3.varArray(xdr3.lookup("LedgerKey"), 2147483647)],
+        ["readWrite", xdr3.varArray(xdr3.lookup("LedgerKey"), 2147483647)]
       ]);
-      xdr2.struct("SorobanResources", [
-        ["footprint", xdr2.lookup("LedgerFootprint")],
-        ["instructions", xdr2.lookup("Uint32")],
-        ["diskReadBytes", xdr2.lookup("Uint32")],
-        ["writeBytes", xdr2.lookup("Uint32")]
+      xdr3.struct("SorobanResources", [
+        ["footprint", xdr3.lookup("LedgerFootprint")],
+        ["instructions", xdr3.lookup("Uint32")],
+        ["diskReadBytes", xdr3.lookup("Uint32")],
+        ["writeBytes", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("SorobanResourcesExtV0", [
-        ["archivedSorobanEntries", xdr2.varArray(xdr2.lookup("Uint32"), 2147483647)]
+      xdr3.struct("SorobanResourcesExtV0", [
+        ["archivedSorobanEntries", xdr3.varArray(xdr3.lookup("Uint32"), 2147483647)]
       ]);
-      xdr2.union("SorobanTransactionDataExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("SorobanTransactionDataExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "resourceExt"]
         ],
         arms: {
-          resourceExt: xdr2.lookup("SorobanResourcesExtV0")
+          resourceExt: xdr3.lookup("SorobanResourcesExtV0")
         }
       });
-      xdr2.struct("SorobanTransactionData", [
-        ["ext", xdr2.lookup("SorobanTransactionDataExt")],
-        ["resources", xdr2.lookup("SorobanResources")],
-        ["resourceFee", xdr2.lookup("Int64")]
+      xdr3.struct("SorobanTransactionData", [
+        ["ext", xdr3.lookup("SorobanTransactionDataExt")],
+        ["resources", xdr3.lookup("SorobanResources")],
+        ["resourceFee", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("TransactionV0Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionV0Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("TransactionV0", [
-        ["sourceAccountEd25519", xdr2.lookup("Uint256")],
-        ["fee", xdr2.lookup("Uint32")],
-        ["seqNum", xdr2.lookup("SequenceNumber")],
-        ["timeBounds", xdr2.option(xdr2.lookup("TimeBounds"))],
-        ["memo", xdr2.lookup("Memo")],
+      xdr3.struct("TransactionV0", [
+        ["sourceAccountEd25519", xdr3.lookup("Uint256")],
+        ["fee", xdr3.lookup("Uint32")],
+        ["seqNum", xdr3.lookup("SequenceNumber")],
+        ["timeBounds", xdr3.option(xdr3.lookup("TimeBounds"))],
+        ["memo", xdr3.lookup("Memo")],
         [
           "operations",
-          xdr2.varArray(xdr2.lookup("Operation"), xdr2.lookup("MAX_OPS_PER_TX"))
+          xdr3.varArray(xdr3.lookup("Operation"), xdr3.lookup("MAX_OPS_PER_TX"))
         ],
-        ["ext", xdr2.lookup("TransactionV0Ext")]
+        ["ext", xdr3.lookup("TransactionV0Ext")]
       ]);
-      xdr2.struct("TransactionV0Envelope", [
-        ["tx", xdr2.lookup("TransactionV0")],
-        ["signatures", xdr2.varArray(xdr2.lookup("DecoratedSignature"), 20)]
+      xdr3.struct("TransactionV0Envelope", [
+        ["tx", xdr3.lookup("TransactionV0")],
+        ["signatures", xdr3.varArray(xdr3.lookup("DecoratedSignature"), 20)]
       ]);
-      xdr2.union("TransactionExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "sorobanData"]
         ],
         arms: {
-          sorobanData: xdr2.lookup("SorobanTransactionData")
+          sorobanData: xdr3.lookup("SorobanTransactionData")
         }
       });
-      xdr2.struct("Transaction", [
-        ["sourceAccount", xdr2.lookup("MuxedAccount")],
-        ["fee", xdr2.lookup("Uint32")],
-        ["seqNum", xdr2.lookup("SequenceNumber")],
-        ["cond", xdr2.lookup("Preconditions")],
-        ["memo", xdr2.lookup("Memo")],
+      xdr3.struct("Transaction", [
+        ["sourceAccount", xdr3.lookup("MuxedAccount")],
+        ["fee", xdr3.lookup("Uint32")],
+        ["seqNum", xdr3.lookup("SequenceNumber")],
+        ["cond", xdr3.lookup("Preconditions")],
+        ["memo", xdr3.lookup("Memo")],
         [
           "operations",
-          xdr2.varArray(xdr2.lookup("Operation"), xdr2.lookup("MAX_OPS_PER_TX"))
+          xdr3.varArray(xdr3.lookup("Operation"), xdr3.lookup("MAX_OPS_PER_TX"))
         ],
-        ["ext", xdr2.lookup("TransactionExt")]
+        ["ext", xdr3.lookup("TransactionExt")]
       ]);
-      xdr2.struct("TransactionV1Envelope", [
-        ["tx", xdr2.lookup("Transaction")],
-        ["signatures", xdr2.varArray(xdr2.lookup("DecoratedSignature"), 20)]
+      xdr3.struct("TransactionV1Envelope", [
+        ["tx", xdr3.lookup("Transaction")],
+        ["signatures", xdr3.varArray(xdr3.lookup("DecoratedSignature"), 20)]
       ]);
-      xdr2.union("FeeBumpTransactionInnerTx", {
-        switchOn: xdr2.lookup("EnvelopeType"),
+      xdr3.union("FeeBumpTransactionInnerTx", {
+        switchOn: xdr3.lookup("EnvelopeType"),
         switchName: "type",
         switches: [["envelopeTypeTx", "v1"]],
         arms: {
-          v1: xdr2.lookup("TransactionV1Envelope")
+          v1: xdr3.lookup("TransactionV1Envelope")
         }
       });
-      xdr2.union("FeeBumpTransactionExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("FeeBumpTransactionExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("FeeBumpTransaction", [
-        ["feeSource", xdr2.lookup("MuxedAccount")],
-        ["fee", xdr2.lookup("Int64")],
-        ["innerTx", xdr2.lookup("FeeBumpTransactionInnerTx")],
-        ["ext", xdr2.lookup("FeeBumpTransactionExt")]
+      xdr3.struct("FeeBumpTransaction", [
+        ["feeSource", xdr3.lookup("MuxedAccount")],
+        ["fee", xdr3.lookup("Int64")],
+        ["innerTx", xdr3.lookup("FeeBumpTransactionInnerTx")],
+        ["ext", xdr3.lookup("FeeBumpTransactionExt")]
       ]);
-      xdr2.struct("FeeBumpTransactionEnvelope", [
-        ["tx", xdr2.lookup("FeeBumpTransaction")],
-        ["signatures", xdr2.varArray(xdr2.lookup("DecoratedSignature"), 20)]
+      xdr3.struct("FeeBumpTransactionEnvelope", [
+        ["tx", xdr3.lookup("FeeBumpTransaction")],
+        ["signatures", xdr3.varArray(xdr3.lookup("DecoratedSignature"), 20)]
       ]);
-      xdr2.union("TransactionEnvelope", {
-        switchOn: xdr2.lookup("EnvelopeType"),
+      xdr3.union("TransactionEnvelope", {
+        switchOn: xdr3.lookup("EnvelopeType"),
         switchName: "type",
         switches: [
           ["envelopeTypeTxV0", "v0"],
@@ -15352,60 +15352,60 @@ var require_curr_generated = __commonJS({
           ["envelopeTypeTxFeeBump", "feeBump"]
         ],
         arms: {
-          v0: xdr2.lookup("TransactionV0Envelope"),
-          v1: xdr2.lookup("TransactionV1Envelope"),
-          feeBump: xdr2.lookup("FeeBumpTransactionEnvelope")
+          v0: xdr3.lookup("TransactionV0Envelope"),
+          v1: xdr3.lookup("TransactionV1Envelope"),
+          feeBump: xdr3.lookup("FeeBumpTransactionEnvelope")
         }
       });
-      xdr2.union("TransactionSignaturePayloadTaggedTransaction", {
-        switchOn: xdr2.lookup("EnvelopeType"),
+      xdr3.union("TransactionSignaturePayloadTaggedTransaction", {
+        switchOn: xdr3.lookup("EnvelopeType"),
         switchName: "type",
         switches: [
           ["envelopeTypeTx", "tx"],
           ["envelopeTypeTxFeeBump", "feeBump"]
         ],
         arms: {
-          tx: xdr2.lookup("Transaction"),
-          feeBump: xdr2.lookup("FeeBumpTransaction")
+          tx: xdr3.lookup("Transaction"),
+          feeBump: xdr3.lookup("FeeBumpTransaction")
         }
       });
-      xdr2.struct("TransactionSignaturePayload", [
-        ["networkId", xdr2.lookup("Hash")],
+      xdr3.struct("TransactionSignaturePayload", [
+        ["networkId", xdr3.lookup("Hash")],
         [
           "taggedTransaction",
-          xdr2.lookup("TransactionSignaturePayloadTaggedTransaction")
+          xdr3.lookup("TransactionSignaturePayloadTaggedTransaction")
         ]
       ]);
-      xdr2.enum("ClaimAtomType", {
+      xdr3.enum("ClaimAtomType", {
         claimAtomTypeV0: 0,
         claimAtomTypeOrderBook: 1,
         claimAtomTypeLiquidityPool: 2
       });
-      xdr2.struct("ClaimOfferAtomV0", [
-        ["sellerEd25519", xdr2.lookup("Uint256")],
-        ["offerId", xdr2.lookup("Int64")],
-        ["assetSold", xdr2.lookup("Asset")],
-        ["amountSold", xdr2.lookup("Int64")],
-        ["assetBought", xdr2.lookup("Asset")],
-        ["amountBought", xdr2.lookup("Int64")]
+      xdr3.struct("ClaimOfferAtomV0", [
+        ["sellerEd25519", xdr3.lookup("Uint256")],
+        ["offerId", xdr3.lookup("Int64")],
+        ["assetSold", xdr3.lookup("Asset")],
+        ["amountSold", xdr3.lookup("Int64")],
+        ["assetBought", xdr3.lookup("Asset")],
+        ["amountBought", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ClaimOfferAtom", [
-        ["sellerId", xdr2.lookup("AccountId")],
-        ["offerId", xdr2.lookup("Int64")],
-        ["assetSold", xdr2.lookup("Asset")],
-        ["amountSold", xdr2.lookup("Int64")],
-        ["assetBought", xdr2.lookup("Asset")],
-        ["amountBought", xdr2.lookup("Int64")]
+      xdr3.struct("ClaimOfferAtom", [
+        ["sellerId", xdr3.lookup("AccountId")],
+        ["offerId", xdr3.lookup("Int64")],
+        ["assetSold", xdr3.lookup("Asset")],
+        ["amountSold", xdr3.lookup("Int64")],
+        ["assetBought", xdr3.lookup("Asset")],
+        ["amountBought", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ClaimLiquidityAtom", [
-        ["liquidityPoolId", xdr2.lookup("PoolId")],
-        ["assetSold", xdr2.lookup("Asset")],
-        ["amountSold", xdr2.lookup("Int64")],
-        ["assetBought", xdr2.lookup("Asset")],
-        ["amountBought", xdr2.lookup("Int64")]
+      xdr3.struct("ClaimLiquidityAtom", [
+        ["liquidityPoolId", xdr3.lookup("PoolId")],
+        ["assetSold", xdr3.lookup("Asset")],
+        ["amountSold", xdr3.lookup("Int64")],
+        ["assetBought", xdr3.lookup("Asset")],
+        ["amountBought", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("ClaimAtom", {
-        switchOn: xdr2.lookup("ClaimAtomType"),
+      xdr3.union("ClaimAtom", {
+        switchOn: xdr3.lookup("ClaimAtomType"),
         switchName: "type",
         switches: [
           ["claimAtomTypeV0", "v0"],
@@ -15413,31 +15413,31 @@ var require_curr_generated = __commonJS({
           ["claimAtomTypeLiquidityPool", "liquidityPool"]
         ],
         arms: {
-          v0: xdr2.lookup("ClaimOfferAtomV0"),
-          orderBook: xdr2.lookup("ClaimOfferAtom"),
-          liquidityPool: xdr2.lookup("ClaimLiquidityAtom")
+          v0: xdr3.lookup("ClaimOfferAtomV0"),
+          orderBook: xdr3.lookup("ClaimOfferAtom"),
+          liquidityPool: xdr3.lookup("ClaimLiquidityAtom")
         }
       });
-      xdr2.enum("CreateAccountResultCode", {
+      xdr3.enum("CreateAccountResultCode", {
         createAccountSuccess: 0,
         createAccountMalformed: -1,
         createAccountUnderfunded: -2,
         createAccountLowReserve: -3,
         createAccountAlreadyExist: -4
       });
-      xdr2.union("CreateAccountResult", {
-        switchOn: xdr2.lookup("CreateAccountResultCode"),
+      xdr3.union("CreateAccountResult", {
+        switchOn: xdr3.lookup("CreateAccountResultCode"),
         switchName: "code",
         switches: [
-          ["createAccountSuccess", xdr2.void()],
-          ["createAccountMalformed", xdr2.void()],
-          ["createAccountUnderfunded", xdr2.void()],
-          ["createAccountLowReserve", xdr2.void()],
-          ["createAccountAlreadyExist", xdr2.void()]
+          ["createAccountSuccess", xdr3.void()],
+          ["createAccountMalformed", xdr3.void()],
+          ["createAccountUnderfunded", xdr3.void()],
+          ["createAccountLowReserve", xdr3.void()],
+          ["createAccountAlreadyExist", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("PaymentResultCode", {
+      xdr3.enum("PaymentResultCode", {
         paymentSuccess: 0,
         paymentMalformed: -1,
         paymentUnderfunded: -2,
@@ -15449,24 +15449,24 @@ var require_curr_generated = __commonJS({
         paymentLineFull: -8,
         paymentNoIssuer: -9
       });
-      xdr2.union("PaymentResult", {
-        switchOn: xdr2.lookup("PaymentResultCode"),
+      xdr3.union("PaymentResult", {
+        switchOn: xdr3.lookup("PaymentResultCode"),
         switchName: "code",
         switches: [
-          ["paymentSuccess", xdr2.void()],
-          ["paymentMalformed", xdr2.void()],
-          ["paymentUnderfunded", xdr2.void()],
-          ["paymentSrcNoTrust", xdr2.void()],
-          ["paymentSrcNotAuthorized", xdr2.void()],
-          ["paymentNoDestination", xdr2.void()],
-          ["paymentNoTrust", xdr2.void()],
-          ["paymentNotAuthorized", xdr2.void()],
-          ["paymentLineFull", xdr2.void()],
-          ["paymentNoIssuer", xdr2.void()]
+          ["paymentSuccess", xdr3.void()],
+          ["paymentMalformed", xdr3.void()],
+          ["paymentUnderfunded", xdr3.void()],
+          ["paymentSrcNoTrust", xdr3.void()],
+          ["paymentSrcNotAuthorized", xdr3.void()],
+          ["paymentNoDestination", xdr3.void()],
+          ["paymentNoTrust", xdr3.void()],
+          ["paymentNotAuthorized", xdr3.void()],
+          ["paymentLineFull", xdr3.void()],
+          ["paymentNoIssuer", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("PathPaymentStrictReceiveResultCode", {
+      xdr3.enum("PathPaymentStrictReceiveResultCode", {
         pathPaymentStrictReceiveSuccess: 0,
         pathPaymentStrictReceiveMalformed: -1,
         pathPaymentStrictReceiveUnderfunded: -2,
@@ -15481,39 +15481,39 @@ var require_curr_generated = __commonJS({
         pathPaymentStrictReceiveOfferCrossSelf: -11,
         pathPaymentStrictReceiveOverSendmax: -12
       });
-      xdr2.struct("SimplePaymentResult", [
-        ["destination", xdr2.lookup("AccountId")],
-        ["asset", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")]
+      xdr3.struct("SimplePaymentResult", [
+        ["destination", xdr3.lookup("AccountId")],
+        ["asset", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("PathPaymentStrictReceiveResultSuccess", [
-        ["offers", xdr2.varArray(xdr2.lookup("ClaimAtom"), 2147483647)],
-        ["last", xdr2.lookup("SimplePaymentResult")]
+      xdr3.struct("PathPaymentStrictReceiveResultSuccess", [
+        ["offers", xdr3.varArray(xdr3.lookup("ClaimAtom"), 2147483647)],
+        ["last", xdr3.lookup("SimplePaymentResult")]
       ]);
-      xdr2.union("PathPaymentStrictReceiveResult", {
-        switchOn: xdr2.lookup("PathPaymentStrictReceiveResultCode"),
+      xdr3.union("PathPaymentStrictReceiveResult", {
+        switchOn: xdr3.lookup("PathPaymentStrictReceiveResultCode"),
         switchName: "code",
         switches: [
           ["pathPaymentStrictReceiveSuccess", "success"],
-          ["pathPaymentStrictReceiveMalformed", xdr2.void()],
-          ["pathPaymentStrictReceiveUnderfunded", xdr2.void()],
-          ["pathPaymentStrictReceiveSrcNoTrust", xdr2.void()],
-          ["pathPaymentStrictReceiveSrcNotAuthorized", xdr2.void()],
-          ["pathPaymentStrictReceiveNoDestination", xdr2.void()],
-          ["pathPaymentStrictReceiveNoTrust", xdr2.void()],
-          ["pathPaymentStrictReceiveNotAuthorized", xdr2.void()],
-          ["pathPaymentStrictReceiveLineFull", xdr2.void()],
+          ["pathPaymentStrictReceiveMalformed", xdr3.void()],
+          ["pathPaymentStrictReceiveUnderfunded", xdr3.void()],
+          ["pathPaymentStrictReceiveSrcNoTrust", xdr3.void()],
+          ["pathPaymentStrictReceiveSrcNotAuthorized", xdr3.void()],
+          ["pathPaymentStrictReceiveNoDestination", xdr3.void()],
+          ["pathPaymentStrictReceiveNoTrust", xdr3.void()],
+          ["pathPaymentStrictReceiveNotAuthorized", xdr3.void()],
+          ["pathPaymentStrictReceiveLineFull", xdr3.void()],
           ["pathPaymentStrictReceiveNoIssuer", "noIssuer"],
-          ["pathPaymentStrictReceiveTooFewOffers", xdr2.void()],
-          ["pathPaymentStrictReceiveOfferCrossSelf", xdr2.void()],
-          ["pathPaymentStrictReceiveOverSendmax", xdr2.void()]
+          ["pathPaymentStrictReceiveTooFewOffers", xdr3.void()],
+          ["pathPaymentStrictReceiveOfferCrossSelf", xdr3.void()],
+          ["pathPaymentStrictReceiveOverSendmax", xdr3.void()]
         ],
         arms: {
-          success: xdr2.lookup("PathPaymentStrictReceiveResultSuccess"),
-          noIssuer: xdr2.lookup("Asset")
+          success: xdr3.lookup("PathPaymentStrictReceiveResultSuccess"),
+          noIssuer: xdr3.lookup("Asset")
         }
       });
-      xdr2.enum("PathPaymentStrictSendResultCode", {
+      xdr3.enum("PathPaymentStrictSendResultCode", {
         pathPaymentStrictSendSuccess: 0,
         pathPaymentStrictSendMalformed: -1,
         pathPaymentStrictSendUnderfunded: -2,
@@ -15528,34 +15528,34 @@ var require_curr_generated = __commonJS({
         pathPaymentStrictSendOfferCrossSelf: -11,
         pathPaymentStrictSendUnderDestmin: -12
       });
-      xdr2.struct("PathPaymentStrictSendResultSuccess", [
-        ["offers", xdr2.varArray(xdr2.lookup("ClaimAtom"), 2147483647)],
-        ["last", xdr2.lookup("SimplePaymentResult")]
+      xdr3.struct("PathPaymentStrictSendResultSuccess", [
+        ["offers", xdr3.varArray(xdr3.lookup("ClaimAtom"), 2147483647)],
+        ["last", xdr3.lookup("SimplePaymentResult")]
       ]);
-      xdr2.union("PathPaymentStrictSendResult", {
-        switchOn: xdr2.lookup("PathPaymentStrictSendResultCode"),
+      xdr3.union("PathPaymentStrictSendResult", {
+        switchOn: xdr3.lookup("PathPaymentStrictSendResultCode"),
         switchName: "code",
         switches: [
           ["pathPaymentStrictSendSuccess", "success"],
-          ["pathPaymentStrictSendMalformed", xdr2.void()],
-          ["pathPaymentStrictSendUnderfunded", xdr2.void()],
-          ["pathPaymentStrictSendSrcNoTrust", xdr2.void()],
-          ["pathPaymentStrictSendSrcNotAuthorized", xdr2.void()],
-          ["pathPaymentStrictSendNoDestination", xdr2.void()],
-          ["pathPaymentStrictSendNoTrust", xdr2.void()],
-          ["pathPaymentStrictSendNotAuthorized", xdr2.void()],
-          ["pathPaymentStrictSendLineFull", xdr2.void()],
+          ["pathPaymentStrictSendMalformed", xdr3.void()],
+          ["pathPaymentStrictSendUnderfunded", xdr3.void()],
+          ["pathPaymentStrictSendSrcNoTrust", xdr3.void()],
+          ["pathPaymentStrictSendSrcNotAuthorized", xdr3.void()],
+          ["pathPaymentStrictSendNoDestination", xdr3.void()],
+          ["pathPaymentStrictSendNoTrust", xdr3.void()],
+          ["pathPaymentStrictSendNotAuthorized", xdr3.void()],
+          ["pathPaymentStrictSendLineFull", xdr3.void()],
           ["pathPaymentStrictSendNoIssuer", "noIssuer"],
-          ["pathPaymentStrictSendTooFewOffers", xdr2.void()],
-          ["pathPaymentStrictSendOfferCrossSelf", xdr2.void()],
-          ["pathPaymentStrictSendUnderDestmin", xdr2.void()]
+          ["pathPaymentStrictSendTooFewOffers", xdr3.void()],
+          ["pathPaymentStrictSendOfferCrossSelf", xdr3.void()],
+          ["pathPaymentStrictSendUnderDestmin", xdr3.void()]
         ],
         arms: {
-          success: xdr2.lookup("PathPaymentStrictSendResultSuccess"),
-          noIssuer: xdr2.lookup("Asset")
+          success: xdr3.lookup("PathPaymentStrictSendResultSuccess"),
+          noIssuer: xdr3.lookup("Asset")
         }
       });
-      xdr2.enum("ManageSellOfferResultCode", {
+      xdr3.enum("ManageSellOfferResultCode", {
         manageSellOfferSuccess: 0,
         manageSellOfferMalformed: -1,
         manageSellOfferSellNoTrust: -2,
@@ -15570,50 +15570,50 @@ var require_curr_generated = __commonJS({
         manageSellOfferNotFound: -11,
         manageSellOfferLowReserve: -12
       });
-      xdr2.enum("ManageOfferEffect", {
+      xdr3.enum("ManageOfferEffect", {
         manageOfferCreated: 0,
         manageOfferUpdated: 1,
         manageOfferDeleted: 2
       });
-      xdr2.union("ManageOfferSuccessResultOffer", {
-        switchOn: xdr2.lookup("ManageOfferEffect"),
+      xdr3.union("ManageOfferSuccessResultOffer", {
+        switchOn: xdr3.lookup("ManageOfferEffect"),
         switchName: "effect",
         switches: [
           ["manageOfferCreated", "offer"],
           ["manageOfferUpdated", "offer"],
-          ["manageOfferDeleted", xdr2.void()]
+          ["manageOfferDeleted", xdr3.void()]
         ],
         arms: {
-          offer: xdr2.lookup("OfferEntry")
+          offer: xdr3.lookup("OfferEntry")
         }
       });
-      xdr2.struct("ManageOfferSuccessResult", [
-        ["offersClaimed", xdr2.varArray(xdr2.lookup("ClaimAtom"), 2147483647)],
-        ["offer", xdr2.lookup("ManageOfferSuccessResultOffer")]
+      xdr3.struct("ManageOfferSuccessResult", [
+        ["offersClaimed", xdr3.varArray(xdr3.lookup("ClaimAtom"), 2147483647)],
+        ["offer", xdr3.lookup("ManageOfferSuccessResultOffer")]
       ]);
-      xdr2.union("ManageSellOfferResult", {
-        switchOn: xdr2.lookup("ManageSellOfferResultCode"),
+      xdr3.union("ManageSellOfferResult", {
+        switchOn: xdr3.lookup("ManageSellOfferResultCode"),
         switchName: "code",
         switches: [
           ["manageSellOfferSuccess", "success"],
-          ["manageSellOfferMalformed", xdr2.void()],
-          ["manageSellOfferSellNoTrust", xdr2.void()],
-          ["manageSellOfferBuyNoTrust", xdr2.void()],
-          ["manageSellOfferSellNotAuthorized", xdr2.void()],
-          ["manageSellOfferBuyNotAuthorized", xdr2.void()],
-          ["manageSellOfferLineFull", xdr2.void()],
-          ["manageSellOfferUnderfunded", xdr2.void()],
-          ["manageSellOfferCrossSelf", xdr2.void()],
-          ["manageSellOfferSellNoIssuer", xdr2.void()],
-          ["manageSellOfferBuyNoIssuer", xdr2.void()],
-          ["manageSellOfferNotFound", xdr2.void()],
-          ["manageSellOfferLowReserve", xdr2.void()]
+          ["manageSellOfferMalformed", xdr3.void()],
+          ["manageSellOfferSellNoTrust", xdr3.void()],
+          ["manageSellOfferBuyNoTrust", xdr3.void()],
+          ["manageSellOfferSellNotAuthorized", xdr3.void()],
+          ["manageSellOfferBuyNotAuthorized", xdr3.void()],
+          ["manageSellOfferLineFull", xdr3.void()],
+          ["manageSellOfferUnderfunded", xdr3.void()],
+          ["manageSellOfferCrossSelf", xdr3.void()],
+          ["manageSellOfferSellNoIssuer", xdr3.void()],
+          ["manageSellOfferBuyNoIssuer", xdr3.void()],
+          ["manageSellOfferNotFound", xdr3.void()],
+          ["manageSellOfferLowReserve", xdr3.void()]
         ],
         arms: {
-          success: xdr2.lookup("ManageOfferSuccessResult")
+          success: xdr3.lookup("ManageOfferSuccessResult")
         }
       });
-      xdr2.enum("ManageBuyOfferResultCode", {
+      xdr3.enum("ManageBuyOfferResultCode", {
         manageBuyOfferSuccess: 0,
         manageBuyOfferMalformed: -1,
         manageBuyOfferSellNoTrust: -2,
@@ -15628,29 +15628,29 @@ var require_curr_generated = __commonJS({
         manageBuyOfferNotFound: -11,
         manageBuyOfferLowReserve: -12
       });
-      xdr2.union("ManageBuyOfferResult", {
-        switchOn: xdr2.lookup("ManageBuyOfferResultCode"),
+      xdr3.union("ManageBuyOfferResult", {
+        switchOn: xdr3.lookup("ManageBuyOfferResultCode"),
         switchName: "code",
         switches: [
           ["manageBuyOfferSuccess", "success"],
-          ["manageBuyOfferMalformed", xdr2.void()],
-          ["manageBuyOfferSellNoTrust", xdr2.void()],
-          ["manageBuyOfferBuyNoTrust", xdr2.void()],
-          ["manageBuyOfferSellNotAuthorized", xdr2.void()],
-          ["manageBuyOfferBuyNotAuthorized", xdr2.void()],
-          ["manageBuyOfferLineFull", xdr2.void()],
-          ["manageBuyOfferUnderfunded", xdr2.void()],
-          ["manageBuyOfferCrossSelf", xdr2.void()],
-          ["manageBuyOfferSellNoIssuer", xdr2.void()],
-          ["manageBuyOfferBuyNoIssuer", xdr2.void()],
-          ["manageBuyOfferNotFound", xdr2.void()],
-          ["manageBuyOfferLowReserve", xdr2.void()]
+          ["manageBuyOfferMalformed", xdr3.void()],
+          ["manageBuyOfferSellNoTrust", xdr3.void()],
+          ["manageBuyOfferBuyNoTrust", xdr3.void()],
+          ["manageBuyOfferSellNotAuthorized", xdr3.void()],
+          ["manageBuyOfferBuyNotAuthorized", xdr3.void()],
+          ["manageBuyOfferLineFull", xdr3.void()],
+          ["manageBuyOfferUnderfunded", xdr3.void()],
+          ["manageBuyOfferCrossSelf", xdr3.void()],
+          ["manageBuyOfferSellNoIssuer", xdr3.void()],
+          ["manageBuyOfferBuyNoIssuer", xdr3.void()],
+          ["manageBuyOfferNotFound", xdr3.void()],
+          ["manageBuyOfferLowReserve", xdr3.void()]
         ],
         arms: {
-          success: xdr2.lookup("ManageOfferSuccessResult")
+          success: xdr3.lookup("ManageOfferSuccessResult")
         }
       });
-      xdr2.enum("SetOptionsResultCode", {
+      xdr3.enum("SetOptionsResultCode", {
         setOptionsSuccess: 0,
         setOptionsLowReserve: -1,
         setOptionsTooManySigners: -2,
@@ -15663,25 +15663,25 @@ var require_curr_generated = __commonJS({
         setOptionsInvalidHomeDomain: -9,
         setOptionsAuthRevocableRequired: -10
       });
-      xdr2.union("SetOptionsResult", {
-        switchOn: xdr2.lookup("SetOptionsResultCode"),
+      xdr3.union("SetOptionsResult", {
+        switchOn: xdr3.lookup("SetOptionsResultCode"),
         switchName: "code",
         switches: [
-          ["setOptionsSuccess", xdr2.void()],
-          ["setOptionsLowReserve", xdr2.void()],
-          ["setOptionsTooManySigners", xdr2.void()],
-          ["setOptionsBadFlags", xdr2.void()],
-          ["setOptionsInvalidInflation", xdr2.void()],
-          ["setOptionsCantChange", xdr2.void()],
-          ["setOptionsUnknownFlag", xdr2.void()],
-          ["setOptionsThresholdOutOfRange", xdr2.void()],
-          ["setOptionsBadSigner", xdr2.void()],
-          ["setOptionsInvalidHomeDomain", xdr2.void()],
-          ["setOptionsAuthRevocableRequired", xdr2.void()]
+          ["setOptionsSuccess", xdr3.void()],
+          ["setOptionsLowReserve", xdr3.void()],
+          ["setOptionsTooManySigners", xdr3.void()],
+          ["setOptionsBadFlags", xdr3.void()],
+          ["setOptionsInvalidInflation", xdr3.void()],
+          ["setOptionsCantChange", xdr3.void()],
+          ["setOptionsUnknownFlag", xdr3.void()],
+          ["setOptionsThresholdOutOfRange", xdr3.void()],
+          ["setOptionsBadSigner", xdr3.void()],
+          ["setOptionsInvalidHomeDomain", xdr3.void()],
+          ["setOptionsAuthRevocableRequired", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("ChangeTrustResultCode", {
+      xdr3.enum("ChangeTrustResultCode", {
         changeTrustSuccess: 0,
         changeTrustMalformed: -1,
         changeTrustNoIssuer: -2,
@@ -15692,23 +15692,23 @@ var require_curr_generated = __commonJS({
         changeTrustCannotDelete: -7,
         changeTrustNotAuthMaintainLiabilities: -8
       });
-      xdr2.union("ChangeTrustResult", {
-        switchOn: xdr2.lookup("ChangeTrustResultCode"),
+      xdr3.union("ChangeTrustResult", {
+        switchOn: xdr3.lookup("ChangeTrustResultCode"),
         switchName: "code",
         switches: [
-          ["changeTrustSuccess", xdr2.void()],
-          ["changeTrustMalformed", xdr2.void()],
-          ["changeTrustNoIssuer", xdr2.void()],
-          ["changeTrustInvalidLimit", xdr2.void()],
-          ["changeTrustLowReserve", xdr2.void()],
-          ["changeTrustSelfNotAllowed", xdr2.void()],
-          ["changeTrustTrustLineMissing", xdr2.void()],
-          ["changeTrustCannotDelete", xdr2.void()],
-          ["changeTrustNotAuthMaintainLiabilities", xdr2.void()]
+          ["changeTrustSuccess", xdr3.void()],
+          ["changeTrustMalformed", xdr3.void()],
+          ["changeTrustNoIssuer", xdr3.void()],
+          ["changeTrustInvalidLimit", xdr3.void()],
+          ["changeTrustLowReserve", xdr3.void()],
+          ["changeTrustSelfNotAllowed", xdr3.void()],
+          ["changeTrustTrustLineMissing", xdr3.void()],
+          ["changeTrustCannotDelete", xdr3.void()],
+          ["changeTrustNotAuthMaintainLiabilities", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("AllowTrustResultCode", {
+      xdr3.enum("AllowTrustResultCode", {
         allowTrustSuccess: 0,
         allowTrustMalformed: -1,
         allowTrustNoTrustLine: -2,
@@ -15717,21 +15717,21 @@ var require_curr_generated = __commonJS({
         allowTrustSelfNotAllowed: -5,
         allowTrustLowReserve: -6
       });
-      xdr2.union("AllowTrustResult", {
-        switchOn: xdr2.lookup("AllowTrustResultCode"),
+      xdr3.union("AllowTrustResult", {
+        switchOn: xdr3.lookup("AllowTrustResultCode"),
         switchName: "code",
         switches: [
-          ["allowTrustSuccess", xdr2.void()],
-          ["allowTrustMalformed", xdr2.void()],
-          ["allowTrustNoTrustLine", xdr2.void()],
-          ["allowTrustTrustNotRequired", xdr2.void()],
-          ["allowTrustCantRevoke", xdr2.void()],
-          ["allowTrustSelfNotAllowed", xdr2.void()],
-          ["allowTrustLowReserve", xdr2.void()]
+          ["allowTrustSuccess", xdr3.void()],
+          ["allowTrustMalformed", xdr3.void()],
+          ["allowTrustNoTrustLine", xdr3.void()],
+          ["allowTrustTrustNotRequired", xdr3.void()],
+          ["allowTrustCantRevoke", xdr3.void()],
+          ["allowTrustSelfNotAllowed", xdr3.void()],
+          ["allowTrustLowReserve", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("AccountMergeResultCode", {
+      xdr3.enum("AccountMergeResultCode", {
         accountMergeSuccess: 0,
         accountMergeMalformed: -1,
         accountMergeNoAccount: -2,
@@ -15741,75 +15741,75 @@ var require_curr_generated = __commonJS({
         accountMergeDestFull: -6,
         accountMergeIsSponsor: -7
       });
-      xdr2.union("AccountMergeResult", {
-        switchOn: xdr2.lookup("AccountMergeResultCode"),
+      xdr3.union("AccountMergeResult", {
+        switchOn: xdr3.lookup("AccountMergeResultCode"),
         switchName: "code",
         switches: [
           ["accountMergeSuccess", "sourceAccountBalance"],
-          ["accountMergeMalformed", xdr2.void()],
-          ["accountMergeNoAccount", xdr2.void()],
-          ["accountMergeImmutableSet", xdr2.void()],
-          ["accountMergeHasSubEntries", xdr2.void()],
-          ["accountMergeSeqnumTooFar", xdr2.void()],
-          ["accountMergeDestFull", xdr2.void()],
-          ["accountMergeIsSponsor", xdr2.void()]
+          ["accountMergeMalformed", xdr3.void()],
+          ["accountMergeNoAccount", xdr3.void()],
+          ["accountMergeImmutableSet", xdr3.void()],
+          ["accountMergeHasSubEntries", xdr3.void()],
+          ["accountMergeSeqnumTooFar", xdr3.void()],
+          ["accountMergeDestFull", xdr3.void()],
+          ["accountMergeIsSponsor", xdr3.void()]
         ],
         arms: {
-          sourceAccountBalance: xdr2.lookup("Int64")
+          sourceAccountBalance: xdr3.lookup("Int64")
         }
       });
-      xdr2.enum("InflationResultCode", {
+      xdr3.enum("InflationResultCode", {
         inflationSuccess: 0,
         inflationNotTime: -1
       });
-      xdr2.struct("InflationPayout", [
-        ["destination", xdr2.lookup("AccountId")],
-        ["amount", xdr2.lookup("Int64")]
+      xdr3.struct("InflationPayout", [
+        ["destination", xdr3.lookup("AccountId")],
+        ["amount", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("InflationResult", {
-        switchOn: xdr2.lookup("InflationResultCode"),
+      xdr3.union("InflationResult", {
+        switchOn: xdr3.lookup("InflationResultCode"),
         switchName: "code",
         switches: [
           ["inflationSuccess", "payouts"],
-          ["inflationNotTime", xdr2.void()]
+          ["inflationNotTime", xdr3.void()]
         ],
         arms: {
-          payouts: xdr2.varArray(xdr2.lookup("InflationPayout"), 2147483647)
+          payouts: xdr3.varArray(xdr3.lookup("InflationPayout"), 2147483647)
         }
       });
-      xdr2.enum("ManageDataResultCode", {
+      xdr3.enum("ManageDataResultCode", {
         manageDataSuccess: 0,
         manageDataNotSupportedYet: -1,
         manageDataNameNotFound: -2,
         manageDataLowReserve: -3,
         manageDataInvalidName: -4
       });
-      xdr2.union("ManageDataResult", {
-        switchOn: xdr2.lookup("ManageDataResultCode"),
+      xdr3.union("ManageDataResult", {
+        switchOn: xdr3.lookup("ManageDataResultCode"),
         switchName: "code",
         switches: [
-          ["manageDataSuccess", xdr2.void()],
-          ["manageDataNotSupportedYet", xdr2.void()],
-          ["manageDataNameNotFound", xdr2.void()],
-          ["manageDataLowReserve", xdr2.void()],
-          ["manageDataInvalidName", xdr2.void()]
+          ["manageDataSuccess", xdr3.void()],
+          ["manageDataNotSupportedYet", xdr3.void()],
+          ["manageDataNameNotFound", xdr3.void()],
+          ["manageDataLowReserve", xdr3.void()],
+          ["manageDataInvalidName", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("BumpSequenceResultCode", {
+      xdr3.enum("BumpSequenceResultCode", {
         bumpSequenceSuccess: 0,
         bumpSequenceBadSeq: -1
       });
-      xdr2.union("BumpSequenceResult", {
-        switchOn: xdr2.lookup("BumpSequenceResultCode"),
+      xdr3.union("BumpSequenceResult", {
+        switchOn: xdr3.lookup("BumpSequenceResultCode"),
         switchName: "code",
         switches: [
-          ["bumpSequenceSuccess", xdr2.void()],
-          ["bumpSequenceBadSeq", xdr2.void()]
+          ["bumpSequenceSuccess", xdr3.void()],
+          ["bumpSequenceBadSeq", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("CreateClaimableBalanceResultCode", {
+      xdr3.enum("CreateClaimableBalanceResultCode", {
         createClaimableBalanceSuccess: 0,
         createClaimableBalanceMalformed: -1,
         createClaimableBalanceLowReserve: -2,
@@ -15817,22 +15817,22 @@ var require_curr_generated = __commonJS({
         createClaimableBalanceNotAuthorized: -4,
         createClaimableBalanceUnderfunded: -5
       });
-      xdr2.union("CreateClaimableBalanceResult", {
-        switchOn: xdr2.lookup("CreateClaimableBalanceResultCode"),
+      xdr3.union("CreateClaimableBalanceResult", {
+        switchOn: xdr3.lookup("CreateClaimableBalanceResultCode"),
         switchName: "code",
         switches: [
           ["createClaimableBalanceSuccess", "balanceId"],
-          ["createClaimableBalanceMalformed", xdr2.void()],
-          ["createClaimableBalanceLowReserve", xdr2.void()],
-          ["createClaimableBalanceNoTrust", xdr2.void()],
-          ["createClaimableBalanceNotAuthorized", xdr2.void()],
-          ["createClaimableBalanceUnderfunded", xdr2.void()]
+          ["createClaimableBalanceMalformed", xdr3.void()],
+          ["createClaimableBalanceLowReserve", xdr3.void()],
+          ["createClaimableBalanceNoTrust", xdr3.void()],
+          ["createClaimableBalanceNotAuthorized", xdr3.void()],
+          ["createClaimableBalanceUnderfunded", xdr3.void()]
         ],
         arms: {
-          balanceId: xdr2.lookup("ClaimableBalanceId")
+          balanceId: xdr3.lookup("ClaimableBalanceId")
         }
       });
-      xdr2.enum("ClaimClaimableBalanceResultCode", {
+      xdr3.enum("ClaimClaimableBalanceResultCode", {
         claimClaimableBalanceSuccess: 0,
         claimClaimableBalanceDoesNotExist: -1,
         claimClaimableBalanceCannotClaim: -2,
@@ -15841,51 +15841,51 @@ var require_curr_generated = __commonJS({
         claimClaimableBalanceNotAuthorized: -5,
         claimClaimableBalanceTrustlineFrozen: -6
       });
-      xdr2.union("ClaimClaimableBalanceResult", {
-        switchOn: xdr2.lookup("ClaimClaimableBalanceResultCode"),
+      xdr3.union("ClaimClaimableBalanceResult", {
+        switchOn: xdr3.lookup("ClaimClaimableBalanceResultCode"),
         switchName: "code",
         switches: [
-          ["claimClaimableBalanceSuccess", xdr2.void()],
-          ["claimClaimableBalanceDoesNotExist", xdr2.void()],
-          ["claimClaimableBalanceCannotClaim", xdr2.void()],
-          ["claimClaimableBalanceLineFull", xdr2.void()],
-          ["claimClaimableBalanceNoTrust", xdr2.void()],
-          ["claimClaimableBalanceNotAuthorized", xdr2.void()],
-          ["claimClaimableBalanceTrustlineFrozen", xdr2.void()]
+          ["claimClaimableBalanceSuccess", xdr3.void()],
+          ["claimClaimableBalanceDoesNotExist", xdr3.void()],
+          ["claimClaimableBalanceCannotClaim", xdr3.void()],
+          ["claimClaimableBalanceLineFull", xdr3.void()],
+          ["claimClaimableBalanceNoTrust", xdr3.void()],
+          ["claimClaimableBalanceNotAuthorized", xdr3.void()],
+          ["claimClaimableBalanceTrustlineFrozen", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("BeginSponsoringFutureReservesResultCode", {
+      xdr3.enum("BeginSponsoringFutureReservesResultCode", {
         beginSponsoringFutureReservesSuccess: 0,
         beginSponsoringFutureReservesMalformed: -1,
         beginSponsoringFutureReservesAlreadySponsored: -2,
         beginSponsoringFutureReservesRecursive: -3
       });
-      xdr2.union("BeginSponsoringFutureReservesResult", {
-        switchOn: xdr2.lookup("BeginSponsoringFutureReservesResultCode"),
+      xdr3.union("BeginSponsoringFutureReservesResult", {
+        switchOn: xdr3.lookup("BeginSponsoringFutureReservesResultCode"),
         switchName: "code",
         switches: [
-          ["beginSponsoringFutureReservesSuccess", xdr2.void()],
-          ["beginSponsoringFutureReservesMalformed", xdr2.void()],
-          ["beginSponsoringFutureReservesAlreadySponsored", xdr2.void()],
-          ["beginSponsoringFutureReservesRecursive", xdr2.void()]
+          ["beginSponsoringFutureReservesSuccess", xdr3.void()],
+          ["beginSponsoringFutureReservesMalformed", xdr3.void()],
+          ["beginSponsoringFutureReservesAlreadySponsored", xdr3.void()],
+          ["beginSponsoringFutureReservesRecursive", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("EndSponsoringFutureReservesResultCode", {
+      xdr3.enum("EndSponsoringFutureReservesResultCode", {
         endSponsoringFutureReservesSuccess: 0,
         endSponsoringFutureReservesNotSponsored: -1
       });
-      xdr2.union("EndSponsoringFutureReservesResult", {
-        switchOn: xdr2.lookup("EndSponsoringFutureReservesResultCode"),
+      xdr3.union("EndSponsoringFutureReservesResult", {
+        switchOn: xdr3.lookup("EndSponsoringFutureReservesResultCode"),
         switchName: "code",
         switches: [
-          ["endSponsoringFutureReservesSuccess", xdr2.void()],
-          ["endSponsoringFutureReservesNotSponsored", xdr2.void()]
+          ["endSponsoringFutureReservesSuccess", xdr3.void()],
+          ["endSponsoringFutureReservesNotSponsored", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("RevokeSponsorshipResultCode", {
+      xdr3.enum("RevokeSponsorshipResultCode", {
         revokeSponsorshipSuccess: 0,
         revokeSponsorshipDoesNotExist: -1,
         revokeSponsorshipNotSponsor: -2,
@@ -15893,56 +15893,56 @@ var require_curr_generated = __commonJS({
         revokeSponsorshipOnlyTransferable: -4,
         revokeSponsorshipMalformed: -5
       });
-      xdr2.union("RevokeSponsorshipResult", {
-        switchOn: xdr2.lookup("RevokeSponsorshipResultCode"),
+      xdr3.union("RevokeSponsorshipResult", {
+        switchOn: xdr3.lookup("RevokeSponsorshipResultCode"),
         switchName: "code",
         switches: [
-          ["revokeSponsorshipSuccess", xdr2.void()],
-          ["revokeSponsorshipDoesNotExist", xdr2.void()],
-          ["revokeSponsorshipNotSponsor", xdr2.void()],
-          ["revokeSponsorshipLowReserve", xdr2.void()],
-          ["revokeSponsorshipOnlyTransferable", xdr2.void()],
-          ["revokeSponsorshipMalformed", xdr2.void()]
+          ["revokeSponsorshipSuccess", xdr3.void()],
+          ["revokeSponsorshipDoesNotExist", xdr3.void()],
+          ["revokeSponsorshipNotSponsor", xdr3.void()],
+          ["revokeSponsorshipLowReserve", xdr3.void()],
+          ["revokeSponsorshipOnlyTransferable", xdr3.void()],
+          ["revokeSponsorshipMalformed", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("ClawbackResultCode", {
+      xdr3.enum("ClawbackResultCode", {
         clawbackSuccess: 0,
         clawbackMalformed: -1,
         clawbackNotClawbackEnabled: -2,
         clawbackNoTrust: -3,
         clawbackUnderfunded: -4
       });
-      xdr2.union("ClawbackResult", {
-        switchOn: xdr2.lookup("ClawbackResultCode"),
+      xdr3.union("ClawbackResult", {
+        switchOn: xdr3.lookup("ClawbackResultCode"),
         switchName: "code",
         switches: [
-          ["clawbackSuccess", xdr2.void()],
-          ["clawbackMalformed", xdr2.void()],
-          ["clawbackNotClawbackEnabled", xdr2.void()],
-          ["clawbackNoTrust", xdr2.void()],
-          ["clawbackUnderfunded", xdr2.void()]
+          ["clawbackSuccess", xdr3.void()],
+          ["clawbackMalformed", xdr3.void()],
+          ["clawbackNotClawbackEnabled", xdr3.void()],
+          ["clawbackNoTrust", xdr3.void()],
+          ["clawbackUnderfunded", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("ClawbackClaimableBalanceResultCode", {
+      xdr3.enum("ClawbackClaimableBalanceResultCode", {
         clawbackClaimableBalanceSuccess: 0,
         clawbackClaimableBalanceDoesNotExist: -1,
         clawbackClaimableBalanceNotIssuer: -2,
         clawbackClaimableBalanceNotClawbackEnabled: -3
       });
-      xdr2.union("ClawbackClaimableBalanceResult", {
-        switchOn: xdr2.lookup("ClawbackClaimableBalanceResultCode"),
+      xdr3.union("ClawbackClaimableBalanceResult", {
+        switchOn: xdr3.lookup("ClawbackClaimableBalanceResultCode"),
         switchName: "code",
         switches: [
-          ["clawbackClaimableBalanceSuccess", xdr2.void()],
-          ["clawbackClaimableBalanceDoesNotExist", xdr2.void()],
-          ["clawbackClaimableBalanceNotIssuer", xdr2.void()],
-          ["clawbackClaimableBalanceNotClawbackEnabled", xdr2.void()]
+          ["clawbackClaimableBalanceSuccess", xdr3.void()],
+          ["clawbackClaimableBalanceDoesNotExist", xdr3.void()],
+          ["clawbackClaimableBalanceNotIssuer", xdr3.void()],
+          ["clawbackClaimableBalanceNotClawbackEnabled", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("SetTrustLineFlagsResultCode", {
+      xdr3.enum("SetTrustLineFlagsResultCode", {
         setTrustLineFlagsSuccess: 0,
         setTrustLineFlagsMalformed: -1,
         setTrustLineFlagsNoTrustLine: -2,
@@ -15950,20 +15950,20 @@ var require_curr_generated = __commonJS({
         setTrustLineFlagsInvalidState: -4,
         setTrustLineFlagsLowReserve: -5
       });
-      xdr2.union("SetTrustLineFlagsResult", {
-        switchOn: xdr2.lookup("SetTrustLineFlagsResultCode"),
+      xdr3.union("SetTrustLineFlagsResult", {
+        switchOn: xdr3.lookup("SetTrustLineFlagsResultCode"),
         switchName: "code",
         switches: [
-          ["setTrustLineFlagsSuccess", xdr2.void()],
-          ["setTrustLineFlagsMalformed", xdr2.void()],
-          ["setTrustLineFlagsNoTrustLine", xdr2.void()],
-          ["setTrustLineFlagsCantRevoke", xdr2.void()],
-          ["setTrustLineFlagsInvalidState", xdr2.void()],
-          ["setTrustLineFlagsLowReserve", xdr2.void()]
+          ["setTrustLineFlagsSuccess", xdr3.void()],
+          ["setTrustLineFlagsMalformed", xdr3.void()],
+          ["setTrustLineFlagsNoTrustLine", xdr3.void()],
+          ["setTrustLineFlagsCantRevoke", xdr3.void()],
+          ["setTrustLineFlagsInvalidState", xdr3.void()],
+          ["setTrustLineFlagsLowReserve", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("LiquidityPoolDepositResultCode", {
+      xdr3.enum("LiquidityPoolDepositResultCode", {
         liquidityPoolDepositSuccess: 0,
         liquidityPoolDepositMalformed: -1,
         liquidityPoolDepositNoTrust: -2,
@@ -15974,23 +15974,23 @@ var require_curr_generated = __commonJS({
         liquidityPoolDepositPoolFull: -7,
         liquidityPoolDepositTrustlineFrozen: -8
       });
-      xdr2.union("LiquidityPoolDepositResult", {
-        switchOn: xdr2.lookup("LiquidityPoolDepositResultCode"),
+      xdr3.union("LiquidityPoolDepositResult", {
+        switchOn: xdr3.lookup("LiquidityPoolDepositResultCode"),
         switchName: "code",
         switches: [
-          ["liquidityPoolDepositSuccess", xdr2.void()],
-          ["liquidityPoolDepositMalformed", xdr2.void()],
-          ["liquidityPoolDepositNoTrust", xdr2.void()],
-          ["liquidityPoolDepositNotAuthorized", xdr2.void()],
-          ["liquidityPoolDepositUnderfunded", xdr2.void()],
-          ["liquidityPoolDepositLineFull", xdr2.void()],
-          ["liquidityPoolDepositBadPrice", xdr2.void()],
-          ["liquidityPoolDepositPoolFull", xdr2.void()],
-          ["liquidityPoolDepositTrustlineFrozen", xdr2.void()]
+          ["liquidityPoolDepositSuccess", xdr3.void()],
+          ["liquidityPoolDepositMalformed", xdr3.void()],
+          ["liquidityPoolDepositNoTrust", xdr3.void()],
+          ["liquidityPoolDepositNotAuthorized", xdr3.void()],
+          ["liquidityPoolDepositUnderfunded", xdr3.void()],
+          ["liquidityPoolDepositLineFull", xdr3.void()],
+          ["liquidityPoolDepositBadPrice", xdr3.void()],
+          ["liquidityPoolDepositPoolFull", xdr3.void()],
+          ["liquidityPoolDepositTrustlineFrozen", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("LiquidityPoolWithdrawResultCode", {
+      xdr3.enum("LiquidityPoolWithdrawResultCode", {
         liquidityPoolWithdrawSuccess: 0,
         liquidityPoolWithdrawMalformed: -1,
         liquidityPoolWithdrawNoTrust: -2,
@@ -15999,21 +15999,21 @@ var require_curr_generated = __commonJS({
         liquidityPoolWithdrawUnderMinimum: -5,
         liquidityPoolWithdrawTrustlineFrozen: -6
       });
-      xdr2.union("LiquidityPoolWithdrawResult", {
-        switchOn: xdr2.lookup("LiquidityPoolWithdrawResultCode"),
+      xdr3.union("LiquidityPoolWithdrawResult", {
+        switchOn: xdr3.lookup("LiquidityPoolWithdrawResultCode"),
         switchName: "code",
         switches: [
-          ["liquidityPoolWithdrawSuccess", xdr2.void()],
-          ["liquidityPoolWithdrawMalformed", xdr2.void()],
-          ["liquidityPoolWithdrawNoTrust", xdr2.void()],
-          ["liquidityPoolWithdrawUnderfunded", xdr2.void()],
-          ["liquidityPoolWithdrawLineFull", xdr2.void()],
-          ["liquidityPoolWithdrawUnderMinimum", xdr2.void()],
-          ["liquidityPoolWithdrawTrustlineFrozen", xdr2.void()]
+          ["liquidityPoolWithdrawSuccess", xdr3.void()],
+          ["liquidityPoolWithdrawMalformed", xdr3.void()],
+          ["liquidityPoolWithdrawNoTrust", xdr3.void()],
+          ["liquidityPoolWithdrawUnderfunded", xdr3.void()],
+          ["liquidityPoolWithdrawLineFull", xdr3.void()],
+          ["liquidityPoolWithdrawUnderMinimum", xdr3.void()],
+          ["liquidityPoolWithdrawTrustlineFrozen", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("InvokeHostFunctionResultCode", {
+      xdr3.enum("InvokeHostFunctionResultCode", {
         invokeHostFunctionSuccess: 0,
         invokeHostFunctionMalformed: -1,
         invokeHostFunctionTrapped: -2,
@@ -16021,56 +16021,56 @@ var require_curr_generated = __commonJS({
         invokeHostFunctionEntryArchived: -4,
         invokeHostFunctionInsufficientRefundableFee: -5
       });
-      xdr2.union("InvokeHostFunctionResult", {
-        switchOn: xdr2.lookup("InvokeHostFunctionResultCode"),
+      xdr3.union("InvokeHostFunctionResult", {
+        switchOn: xdr3.lookup("InvokeHostFunctionResultCode"),
         switchName: "code",
         switches: [
           ["invokeHostFunctionSuccess", "success"],
-          ["invokeHostFunctionMalformed", xdr2.void()],
-          ["invokeHostFunctionTrapped", xdr2.void()],
-          ["invokeHostFunctionResourceLimitExceeded", xdr2.void()],
-          ["invokeHostFunctionEntryArchived", xdr2.void()],
-          ["invokeHostFunctionInsufficientRefundableFee", xdr2.void()]
+          ["invokeHostFunctionMalformed", xdr3.void()],
+          ["invokeHostFunctionTrapped", xdr3.void()],
+          ["invokeHostFunctionResourceLimitExceeded", xdr3.void()],
+          ["invokeHostFunctionEntryArchived", xdr3.void()],
+          ["invokeHostFunctionInsufficientRefundableFee", xdr3.void()]
         ],
         arms: {
-          success: xdr2.lookup("Hash")
+          success: xdr3.lookup("Hash")
         }
       });
-      xdr2.enum("ExtendFootprintTtlResultCode", {
+      xdr3.enum("ExtendFootprintTtlResultCode", {
         extendFootprintTtlSuccess: 0,
         extendFootprintTtlMalformed: -1,
         extendFootprintTtlResourceLimitExceeded: -2,
         extendFootprintTtlInsufficientRefundableFee: -3
       });
-      xdr2.union("ExtendFootprintTtlResult", {
-        switchOn: xdr2.lookup("ExtendFootprintTtlResultCode"),
+      xdr3.union("ExtendFootprintTtlResult", {
+        switchOn: xdr3.lookup("ExtendFootprintTtlResultCode"),
         switchName: "code",
         switches: [
-          ["extendFootprintTtlSuccess", xdr2.void()],
-          ["extendFootprintTtlMalformed", xdr2.void()],
-          ["extendFootprintTtlResourceLimitExceeded", xdr2.void()],
-          ["extendFootprintTtlInsufficientRefundableFee", xdr2.void()]
+          ["extendFootprintTtlSuccess", xdr3.void()],
+          ["extendFootprintTtlMalformed", xdr3.void()],
+          ["extendFootprintTtlResourceLimitExceeded", xdr3.void()],
+          ["extendFootprintTtlInsufficientRefundableFee", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("RestoreFootprintResultCode", {
+      xdr3.enum("RestoreFootprintResultCode", {
         restoreFootprintSuccess: 0,
         restoreFootprintMalformed: -1,
         restoreFootprintResourceLimitExceeded: -2,
         restoreFootprintInsufficientRefundableFee: -3
       });
-      xdr2.union("RestoreFootprintResult", {
-        switchOn: xdr2.lookup("RestoreFootprintResultCode"),
+      xdr3.union("RestoreFootprintResult", {
+        switchOn: xdr3.lookup("RestoreFootprintResultCode"),
         switchName: "code",
         switches: [
-          ["restoreFootprintSuccess", xdr2.void()],
-          ["restoreFootprintMalformed", xdr2.void()],
-          ["restoreFootprintResourceLimitExceeded", xdr2.void()],
-          ["restoreFootprintInsufficientRefundableFee", xdr2.void()]
+          ["restoreFootprintSuccess", xdr3.void()],
+          ["restoreFootprintMalformed", xdr3.void()],
+          ["restoreFootprintResourceLimitExceeded", xdr3.void()],
+          ["restoreFootprintInsufficientRefundableFee", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("OperationResultCode", {
+      xdr3.enum("OperationResultCode", {
         opInner: 0,
         opBadAuth: -1,
         opNoAccount: -2,
@@ -16079,8 +16079,8 @@ var require_curr_generated = __commonJS({
         opExceededWorkLimit: -5,
         opTooManySponsoring: -6
       });
-      xdr2.union("OperationResultTr", {
-        switchOn: xdr2.lookup("OperationType"),
+      xdr3.union("OperationResultTr", {
+        switchOn: xdr3.lookup("OperationType"),
         switchName: "type",
         switches: [
           ["createAccount", "createAccountResult"],
@@ -16112,60 +16112,60 @@ var require_curr_generated = __commonJS({
           ["restoreFootprint", "restoreFootprintResult"]
         ],
         arms: {
-          createAccountResult: xdr2.lookup("CreateAccountResult"),
-          paymentResult: xdr2.lookup("PaymentResult"),
-          pathPaymentStrictReceiveResult: xdr2.lookup(
+          createAccountResult: xdr3.lookup("CreateAccountResult"),
+          paymentResult: xdr3.lookup("PaymentResult"),
+          pathPaymentStrictReceiveResult: xdr3.lookup(
             "PathPaymentStrictReceiveResult"
           ),
-          manageSellOfferResult: xdr2.lookup("ManageSellOfferResult"),
-          createPassiveSellOfferResult: xdr2.lookup("ManageSellOfferResult"),
-          setOptionsResult: xdr2.lookup("SetOptionsResult"),
-          changeTrustResult: xdr2.lookup("ChangeTrustResult"),
-          allowTrustResult: xdr2.lookup("AllowTrustResult"),
-          accountMergeResult: xdr2.lookup("AccountMergeResult"),
-          inflationResult: xdr2.lookup("InflationResult"),
-          manageDataResult: xdr2.lookup("ManageDataResult"),
-          bumpSeqResult: xdr2.lookup("BumpSequenceResult"),
-          manageBuyOfferResult: xdr2.lookup("ManageBuyOfferResult"),
-          pathPaymentStrictSendResult: xdr2.lookup("PathPaymentStrictSendResult"),
-          createClaimableBalanceResult: xdr2.lookup("CreateClaimableBalanceResult"),
-          claimClaimableBalanceResult: xdr2.lookup("ClaimClaimableBalanceResult"),
-          beginSponsoringFutureReservesResult: xdr2.lookup(
+          manageSellOfferResult: xdr3.lookup("ManageSellOfferResult"),
+          createPassiveSellOfferResult: xdr3.lookup("ManageSellOfferResult"),
+          setOptionsResult: xdr3.lookup("SetOptionsResult"),
+          changeTrustResult: xdr3.lookup("ChangeTrustResult"),
+          allowTrustResult: xdr3.lookup("AllowTrustResult"),
+          accountMergeResult: xdr3.lookup("AccountMergeResult"),
+          inflationResult: xdr3.lookup("InflationResult"),
+          manageDataResult: xdr3.lookup("ManageDataResult"),
+          bumpSeqResult: xdr3.lookup("BumpSequenceResult"),
+          manageBuyOfferResult: xdr3.lookup("ManageBuyOfferResult"),
+          pathPaymentStrictSendResult: xdr3.lookup("PathPaymentStrictSendResult"),
+          createClaimableBalanceResult: xdr3.lookup("CreateClaimableBalanceResult"),
+          claimClaimableBalanceResult: xdr3.lookup("ClaimClaimableBalanceResult"),
+          beginSponsoringFutureReservesResult: xdr3.lookup(
             "BeginSponsoringFutureReservesResult"
           ),
-          endSponsoringFutureReservesResult: xdr2.lookup(
+          endSponsoringFutureReservesResult: xdr3.lookup(
             "EndSponsoringFutureReservesResult"
           ),
-          revokeSponsorshipResult: xdr2.lookup("RevokeSponsorshipResult"),
-          clawbackResult: xdr2.lookup("ClawbackResult"),
-          clawbackClaimableBalanceResult: xdr2.lookup(
+          revokeSponsorshipResult: xdr3.lookup("RevokeSponsorshipResult"),
+          clawbackResult: xdr3.lookup("ClawbackResult"),
+          clawbackClaimableBalanceResult: xdr3.lookup(
             "ClawbackClaimableBalanceResult"
           ),
-          setTrustLineFlagsResult: xdr2.lookup("SetTrustLineFlagsResult"),
-          liquidityPoolDepositResult: xdr2.lookup("LiquidityPoolDepositResult"),
-          liquidityPoolWithdrawResult: xdr2.lookup("LiquidityPoolWithdrawResult"),
-          invokeHostFunctionResult: xdr2.lookup("InvokeHostFunctionResult"),
-          extendFootprintTtlResult: xdr2.lookup("ExtendFootprintTtlResult"),
-          restoreFootprintResult: xdr2.lookup("RestoreFootprintResult")
+          setTrustLineFlagsResult: xdr3.lookup("SetTrustLineFlagsResult"),
+          liquidityPoolDepositResult: xdr3.lookup("LiquidityPoolDepositResult"),
+          liquidityPoolWithdrawResult: xdr3.lookup("LiquidityPoolWithdrawResult"),
+          invokeHostFunctionResult: xdr3.lookup("InvokeHostFunctionResult"),
+          extendFootprintTtlResult: xdr3.lookup("ExtendFootprintTtlResult"),
+          restoreFootprintResult: xdr3.lookup("RestoreFootprintResult")
         }
       });
-      xdr2.union("OperationResult", {
-        switchOn: xdr2.lookup("OperationResultCode"),
+      xdr3.union("OperationResult", {
+        switchOn: xdr3.lookup("OperationResultCode"),
         switchName: "code",
         switches: [
           ["opInner", "tr"],
-          ["opBadAuth", xdr2.void()],
-          ["opNoAccount", xdr2.void()],
-          ["opNotSupported", xdr2.void()],
-          ["opTooManySubentries", xdr2.void()],
-          ["opExceededWorkLimit", xdr2.void()],
-          ["opTooManySponsoring", xdr2.void()]
+          ["opBadAuth", xdr3.void()],
+          ["opNoAccount", xdr3.void()],
+          ["opNotSupported", xdr3.void()],
+          ["opTooManySubentries", xdr3.void()],
+          ["opExceededWorkLimit", xdr3.void()],
+          ["opTooManySponsoring", xdr3.void()]
         ],
         arms: {
-          tr: xdr2.lookup("OperationResultTr")
+          tr: xdr3.lookup("OperationResultTr")
         }
       });
-      xdr2.enum("TransactionResultCode", {
+      xdr3.enum("TransactionResultCode", {
         txFeeBumpInnerSuccess: 1,
         txSuccess: 0,
         txFailed: -1,
@@ -16187,133 +16187,133 @@ var require_curr_generated = __commonJS({
         txSorobanInvalid: -17,
         txFrozenKeyAccessed: -18
       });
-      xdr2.union("InnerTransactionResultResult", {
-        switchOn: xdr2.lookup("TransactionResultCode"),
+      xdr3.union("InnerTransactionResultResult", {
+        switchOn: xdr3.lookup("TransactionResultCode"),
         switchName: "code",
         switches: [
           ["txSuccess", "results"],
           ["txFailed", "results"],
-          ["txTooEarly", xdr2.void()],
-          ["txTooLate", xdr2.void()],
-          ["txMissingOperation", xdr2.void()],
-          ["txBadSeq", xdr2.void()],
-          ["txBadAuth", xdr2.void()],
-          ["txInsufficientBalance", xdr2.void()],
-          ["txNoAccount", xdr2.void()],
-          ["txInsufficientFee", xdr2.void()],
-          ["txBadAuthExtra", xdr2.void()],
-          ["txInternalError", xdr2.void()],
-          ["txNotSupported", xdr2.void()],
-          ["txBadSponsorship", xdr2.void()],
-          ["txBadMinSeqAgeOrGap", xdr2.void()],
-          ["txMalformed", xdr2.void()],
-          ["txSorobanInvalid", xdr2.void()],
-          ["txFrozenKeyAccessed", xdr2.void()]
+          ["txTooEarly", xdr3.void()],
+          ["txTooLate", xdr3.void()],
+          ["txMissingOperation", xdr3.void()],
+          ["txBadSeq", xdr3.void()],
+          ["txBadAuth", xdr3.void()],
+          ["txInsufficientBalance", xdr3.void()],
+          ["txNoAccount", xdr3.void()],
+          ["txInsufficientFee", xdr3.void()],
+          ["txBadAuthExtra", xdr3.void()],
+          ["txInternalError", xdr3.void()],
+          ["txNotSupported", xdr3.void()],
+          ["txBadSponsorship", xdr3.void()],
+          ["txBadMinSeqAgeOrGap", xdr3.void()],
+          ["txMalformed", xdr3.void()],
+          ["txSorobanInvalid", xdr3.void()],
+          ["txFrozenKeyAccessed", xdr3.void()]
         ],
         arms: {
-          results: xdr2.varArray(xdr2.lookup("OperationResult"), 2147483647)
+          results: xdr3.varArray(xdr3.lookup("OperationResult"), 2147483647)
         }
       });
-      xdr2.union("InnerTransactionResultExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("InnerTransactionResultExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("InnerTransactionResult", [
-        ["feeCharged", xdr2.lookup("Int64")],
-        ["result", xdr2.lookup("InnerTransactionResultResult")],
-        ["ext", xdr2.lookup("InnerTransactionResultExt")]
+      xdr3.struct("InnerTransactionResult", [
+        ["feeCharged", xdr3.lookup("Int64")],
+        ["result", xdr3.lookup("InnerTransactionResultResult")],
+        ["ext", xdr3.lookup("InnerTransactionResultExt")]
       ]);
-      xdr2.struct("InnerTransactionResultPair", [
-        ["transactionHash", xdr2.lookup("Hash")],
-        ["result", xdr2.lookup("InnerTransactionResult")]
+      xdr3.struct("InnerTransactionResultPair", [
+        ["transactionHash", xdr3.lookup("Hash")],
+        ["result", xdr3.lookup("InnerTransactionResult")]
       ]);
-      xdr2.union("TransactionResultResult", {
-        switchOn: xdr2.lookup("TransactionResultCode"),
+      xdr3.union("TransactionResultResult", {
+        switchOn: xdr3.lookup("TransactionResultCode"),
         switchName: "code",
         switches: [
           ["txFeeBumpInnerSuccess", "innerResultPair"],
           ["txFeeBumpInnerFailed", "innerResultPair"],
           ["txSuccess", "results"],
           ["txFailed", "results"],
-          ["txTooEarly", xdr2.void()],
-          ["txTooLate", xdr2.void()],
-          ["txMissingOperation", xdr2.void()],
-          ["txBadSeq", xdr2.void()],
-          ["txBadAuth", xdr2.void()],
-          ["txInsufficientBalance", xdr2.void()],
-          ["txNoAccount", xdr2.void()],
-          ["txInsufficientFee", xdr2.void()],
-          ["txBadAuthExtra", xdr2.void()],
-          ["txInternalError", xdr2.void()],
-          ["txNotSupported", xdr2.void()],
-          ["txBadSponsorship", xdr2.void()],
-          ["txBadMinSeqAgeOrGap", xdr2.void()],
-          ["txMalformed", xdr2.void()],
-          ["txSorobanInvalid", xdr2.void()],
-          ["txFrozenKeyAccessed", xdr2.void()]
+          ["txTooEarly", xdr3.void()],
+          ["txTooLate", xdr3.void()],
+          ["txMissingOperation", xdr3.void()],
+          ["txBadSeq", xdr3.void()],
+          ["txBadAuth", xdr3.void()],
+          ["txInsufficientBalance", xdr3.void()],
+          ["txNoAccount", xdr3.void()],
+          ["txInsufficientFee", xdr3.void()],
+          ["txBadAuthExtra", xdr3.void()],
+          ["txInternalError", xdr3.void()],
+          ["txNotSupported", xdr3.void()],
+          ["txBadSponsorship", xdr3.void()],
+          ["txBadMinSeqAgeOrGap", xdr3.void()],
+          ["txMalformed", xdr3.void()],
+          ["txSorobanInvalid", xdr3.void()],
+          ["txFrozenKeyAccessed", xdr3.void()]
         ],
         arms: {
-          innerResultPair: xdr2.lookup("InnerTransactionResultPair"),
-          results: xdr2.varArray(xdr2.lookup("OperationResult"), 2147483647)
+          innerResultPair: xdr3.lookup("InnerTransactionResultPair"),
+          results: xdr3.varArray(xdr3.lookup("OperationResult"), 2147483647)
         }
       });
-      xdr2.union("TransactionResultExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionResultExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("TransactionResult", [
-        ["feeCharged", xdr2.lookup("Int64")],
-        ["result", xdr2.lookup("TransactionResultResult")],
-        ["ext", xdr2.lookup("TransactionResultExt")]
+      xdr3.struct("TransactionResult", [
+        ["feeCharged", xdr3.lookup("Int64")],
+        ["result", xdr3.lookup("TransactionResultResult")],
+        ["ext", xdr3.lookup("TransactionResultExt")]
       ]);
-      xdr2.typedef("Hash", xdr2.opaque(32));
-      xdr2.typedef("Uint256", xdr2.opaque(32));
-      xdr2.typedef("Uint32", xdr2.uint());
-      xdr2.typedef("Int32", xdr2.int());
-      xdr2.typedef("Uint64", xdr2.uhyper());
-      xdr2.typedef("Int64", xdr2.hyper());
-      xdr2.typedef("TimePoint", xdr2.lookup("Uint64"));
-      xdr2.typedef("Duration", xdr2.lookup("Uint64"));
-      xdr2.union("ExtensionPoint", {
-        switchOn: xdr2.int(),
+      xdr3.typedef("Hash", xdr3.opaque(32));
+      xdr3.typedef("Uint256", xdr3.opaque(32));
+      xdr3.typedef("Uint32", xdr3.uint());
+      xdr3.typedef("Int32", xdr3.int());
+      xdr3.typedef("Uint64", xdr3.uhyper());
+      xdr3.typedef("Int64", xdr3.hyper());
+      xdr3.typedef("TimePoint", xdr3.lookup("Uint64"));
+      xdr3.typedef("Duration", xdr3.lookup("Uint64"));
+      xdr3.union("ExtensionPoint", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.enum("CryptoKeyType", {
+      xdr3.enum("CryptoKeyType", {
         keyTypeEd25519: 0,
         keyTypePreAuthTx: 1,
         keyTypeHashX: 2,
         keyTypeEd25519SignedPayload: 3,
         keyTypeMuxedEd25519: 256
       });
-      xdr2.enum("PublicKeyType", {
+      xdr3.enum("PublicKeyType", {
         publicKeyTypeEd25519: 0
       });
-      xdr2.enum("SignerKeyType", {
+      xdr3.enum("SignerKeyType", {
         signerKeyTypeEd25519: 0,
         signerKeyTypePreAuthTx: 1,
         signerKeyTypeHashX: 2,
         signerKeyTypeEd25519SignedPayload: 3
       });
-      xdr2.union("PublicKey", {
-        switchOn: xdr2.lookup("PublicKeyType"),
+      xdr3.union("PublicKey", {
+        switchOn: xdr3.lookup("PublicKeyType"),
         switchName: "type",
         switches: [["publicKeyTypeEd25519", "ed25519"]],
         arms: {
-          ed25519: xdr2.lookup("Uint256")
+          ed25519: xdr3.lookup("Uint256")
         }
       });
-      xdr2.struct("SignerKeyEd25519SignedPayload", [
-        ["ed25519", xdr2.lookup("Uint256")],
-        ["payload", xdr2.varOpaque(64)]
+      xdr3.struct("SignerKeyEd25519SignedPayload", [
+        ["ed25519", xdr3.lookup("Uint256")],
+        ["payload", xdr3.varOpaque(64)]
       ]);
-      xdr2.union("SignerKey", {
-        switchOn: xdr2.lookup("SignerKeyType"),
+      xdr3.union("SignerKey", {
+        switchOn: xdr3.lookup("SignerKeyType"),
         switchName: "type",
         switches: [
           ["signerKeyTypeEd25519", "ed25519"],
@@ -16322,55 +16322,55 @@ var require_curr_generated = __commonJS({
           ["signerKeyTypeEd25519SignedPayload", "ed25519SignedPayload"]
         ],
         arms: {
-          ed25519: xdr2.lookup("Uint256"),
-          preAuthTx: xdr2.lookup("Uint256"),
-          hashX: xdr2.lookup("Uint256"),
-          ed25519SignedPayload: xdr2.lookup("SignerKeyEd25519SignedPayload")
+          ed25519: xdr3.lookup("Uint256"),
+          preAuthTx: xdr3.lookup("Uint256"),
+          hashX: xdr3.lookup("Uint256"),
+          ed25519SignedPayload: xdr3.lookup("SignerKeyEd25519SignedPayload")
         }
       });
-      xdr2.typedef("Signature", xdr2.varOpaque(64));
-      xdr2.typedef("SignatureHint", xdr2.opaque(4));
-      xdr2.typedef("NodeId", xdr2.lookup("PublicKey"));
-      xdr2.typedef("AccountId", xdr2.lookup("PublicKey"));
-      xdr2.typedef("ContractId", xdr2.lookup("Hash"));
-      xdr2.struct("Curve25519Secret", [["key", xdr2.opaque(32)]]);
-      xdr2.struct("Curve25519Public", [["key", xdr2.opaque(32)]]);
-      xdr2.struct("HmacSha256Key", [["key", xdr2.opaque(32)]]);
-      xdr2.struct("HmacSha256Mac", [["mac", xdr2.opaque(32)]]);
-      xdr2.struct("ShortHashSeed", [["seed", xdr2.opaque(16)]]);
-      xdr2.enum("BinaryFuseFilterType", {
+      xdr3.typedef("Signature", xdr3.varOpaque(64));
+      xdr3.typedef("SignatureHint", xdr3.opaque(4));
+      xdr3.typedef("NodeId", xdr3.lookup("PublicKey"));
+      xdr3.typedef("AccountId", xdr3.lookup("PublicKey"));
+      xdr3.typedef("ContractId", xdr3.lookup("Hash"));
+      xdr3.struct("Curve25519Secret", [["key", xdr3.opaque(32)]]);
+      xdr3.struct("Curve25519Public", [["key", xdr3.opaque(32)]]);
+      xdr3.struct("HmacSha256Key", [["key", xdr3.opaque(32)]]);
+      xdr3.struct("HmacSha256Mac", [["mac", xdr3.opaque(32)]]);
+      xdr3.struct("ShortHashSeed", [["seed", xdr3.opaque(16)]]);
+      xdr3.enum("BinaryFuseFilterType", {
         binaryFuseFilter8Bit: 0,
         binaryFuseFilter16Bit: 1,
         binaryFuseFilter32Bit: 2
       });
-      xdr2.struct("SerializedBinaryFuseFilter", [
-        ["type", xdr2.lookup("BinaryFuseFilterType")],
-        ["inputHashSeed", xdr2.lookup("ShortHashSeed")],
-        ["filterSeed", xdr2.lookup("ShortHashSeed")],
-        ["segmentLength", xdr2.lookup("Uint32")],
-        ["segementLengthMask", xdr2.lookup("Uint32")],
-        ["segmentCount", xdr2.lookup("Uint32")],
-        ["segmentCountLength", xdr2.lookup("Uint32")],
-        ["fingerprintLength", xdr2.lookup("Uint32")],
-        ["fingerprints", xdr2.varOpaque()]
+      xdr3.struct("SerializedBinaryFuseFilter", [
+        ["type", xdr3.lookup("BinaryFuseFilterType")],
+        ["inputHashSeed", xdr3.lookup("ShortHashSeed")],
+        ["filterSeed", xdr3.lookup("ShortHashSeed")],
+        ["segmentLength", xdr3.lookup("Uint32")],
+        ["segementLengthMask", xdr3.lookup("Uint32")],
+        ["segmentCount", xdr3.lookup("Uint32")],
+        ["segmentCountLength", xdr3.lookup("Uint32")],
+        ["fingerprintLength", xdr3.lookup("Uint32")],
+        ["fingerprints", xdr3.varOpaque()]
       ]);
-      xdr2.typedef("PoolId", xdr2.lookup("Hash"));
-      xdr2.enum("ClaimableBalanceIdType", {
+      xdr3.typedef("PoolId", xdr3.lookup("Hash"));
+      xdr3.enum("ClaimableBalanceIdType", {
         claimableBalanceIdTypeV0: 0
       });
-      xdr2.union("ClaimableBalanceId", {
-        switchOn: xdr2.lookup("ClaimableBalanceIdType"),
+      xdr3.union("ClaimableBalanceId", {
+        switchOn: xdr3.lookup("ClaimableBalanceIdType"),
         switchName: "type",
         switches: [["claimableBalanceIdTypeV0", "v0"]],
         arms: {
-          v0: xdr2.lookup("Hash")
+          v0: xdr3.lookup("Hash")
         }
       });
-      xdr2.typedef("ScBytes", xdr2.varOpaque());
-      xdr2.typedef("ScString", xdr2.string());
-      xdr2.const("SCSYMBOL_LIMIT", 32);
-      xdr2.typedef("ScSymbol", xdr2.string(SCSYMBOL_LIMIT));
-      xdr2.enum("ScValType", {
+      xdr3.typedef("ScBytes", xdr3.varOpaque());
+      xdr3.typedef("ScString", xdr3.string());
+      xdr3.const("SCSYMBOL_LIMIT", 32);
+      xdr3.typedef("ScSymbol", xdr3.string(SCSYMBOL_LIMIT));
+      xdr3.enum("ScValType", {
         scvBool: 0,
         scvVoid: 1,
         scvError: 2,
@@ -16395,7 +16395,7 @@ var require_curr_generated = __commonJS({
         scvLedgerKeyNonce: 21,
         scvExecutableTag: 22
       });
-      xdr2.enum("ScErrorType", {
+      xdr3.enum("ScErrorType", {
         sceContract: 0,
         sceWasmVm: 1,
         sceContext: 2,
@@ -16407,7 +16407,7 @@ var require_curr_generated = __commonJS({
         sceValue: 8,
         sceAuth: 9
       });
-      xdr2.enum("ScErrorCode", {
+      xdr3.enum("ScErrorCode", {
         scecArithDomain: 0,
         scecIndexBounds: 1,
         scecInvalidInput: 2,
@@ -16419,8 +16419,8 @@ var require_curr_generated = __commonJS({
         scecUnexpectedType: 8,
         scecUnexpectedSize: 9
       });
-      xdr2.union("ScError", {
-        switchOn: xdr2.lookup("ScErrorType"),
+      xdr3.union("ScError", {
+        switchOn: xdr3.lookup("ScErrorType"),
         switchName: "type",
         switches: [
           ["sceContract", "contractCode"],
@@ -16435,48 +16435,48 @@ var require_curr_generated = __commonJS({
           ["sceAuth", "code"]
         ],
         arms: {
-          contractCode: xdr2.lookup("Uint32"),
-          code: xdr2.lookup("ScErrorCode")
+          contractCode: xdr3.lookup("Uint32"),
+          code: xdr3.lookup("ScErrorCode")
         }
       });
-      xdr2.struct("UInt128Parts", [
-        ["hi", xdr2.lookup("Uint64")],
-        ["lo", xdr2.lookup("Uint64")]
+      xdr3.struct("UInt128Parts", [
+        ["hi", xdr3.lookup("Uint64")],
+        ["lo", xdr3.lookup("Uint64")]
       ]);
-      xdr2.struct("Int128Parts", [
-        ["hi", xdr2.lookup("Int64")],
-        ["lo", xdr2.lookup("Uint64")]
+      xdr3.struct("Int128Parts", [
+        ["hi", xdr3.lookup("Int64")],
+        ["lo", xdr3.lookup("Uint64")]
       ]);
-      xdr2.struct("UInt256Parts", [
-        ["hiHi", xdr2.lookup("Uint64")],
-        ["hiLo", xdr2.lookup("Uint64")],
-        ["loHi", xdr2.lookup("Uint64")],
-        ["loLo", xdr2.lookup("Uint64")]
+      xdr3.struct("UInt256Parts", [
+        ["hiHi", xdr3.lookup("Uint64")],
+        ["hiLo", xdr3.lookup("Uint64")],
+        ["loHi", xdr3.lookup("Uint64")],
+        ["loLo", xdr3.lookup("Uint64")]
       ]);
-      xdr2.struct("Int256Parts", [
-        ["hiHi", xdr2.lookup("Int64")],
-        ["hiLo", xdr2.lookup("Uint64")],
-        ["loHi", xdr2.lookup("Uint64")],
-        ["loLo", xdr2.lookup("Uint64")]
+      xdr3.struct("Int256Parts", [
+        ["hiHi", xdr3.lookup("Int64")],
+        ["hiLo", xdr3.lookup("Uint64")],
+        ["loHi", xdr3.lookup("Uint64")],
+        ["loLo", xdr3.lookup("Uint64")]
       ]);
-      xdr2.enum("ContractExecutableType", {
+      xdr3.enum("ContractExecutableType", {
         contractExecutableWasm: 0,
         contractExecutableStellarAsset: 1,
         contractExecutableExternalRef: 2
       });
-      xdr2.enum("ScAddressType", {
+      xdr3.enum("ScAddressType", {
         scAddressTypeAccount: 0,
         scAddressTypeContract: 1,
         scAddressTypeMuxedAccount: 2,
         scAddressTypeClaimableBalance: 3,
         scAddressTypeLiquidityPool: 4
       });
-      xdr2.struct("MuxedEd25519Account", [
-        ["id", xdr2.lookup("Uint64")],
-        ["ed25519", xdr2.lookup("Uint256")]
+      xdr3.struct("MuxedEd25519Account", [
+        ["id", xdr3.lookup("Uint64")],
+        ["ed25519", xdr3.lookup("Uint256")]
       ]);
-      xdr2.union("ScAddress", {
-        switchOn: xdr2.lookup("ScAddressType"),
+      xdr3.union("ScAddress", {
+        switchOn: xdr3.lookup("ScAddressType"),
         switchName: "type",
         switches: [
           ["scAddressTypeAccount", "accountId"],
@@ -16486,43 +16486,43 @@ var require_curr_generated = __commonJS({
           ["scAddressTypeLiquidityPool", "liquidityPoolId"]
         ],
         arms: {
-          accountId: xdr2.lookup("AccountId"),
-          contractId: xdr2.lookup("ContractId"),
-          muxedAccount: xdr2.lookup("MuxedEd25519Account"),
-          claimableBalanceId: xdr2.lookup("ClaimableBalanceId"),
-          liquidityPoolId: xdr2.lookup("PoolId")
+          accountId: xdr3.lookup("AccountId"),
+          contractId: xdr3.lookup("ContractId"),
+          muxedAccount: xdr3.lookup("MuxedEd25519Account"),
+          claimableBalanceId: xdr3.lookup("ClaimableBalanceId"),
+          liquidityPoolId: xdr3.lookup("PoolId")
         }
       });
-      xdr2.struct("ContractExecutableExternalRef", [
-        ["executableOwner", xdr2.lookup("ScAddress")],
-        ["tag", xdr2.lookup("ScString")]
+      xdr3.struct("ContractExecutableExternalRef", [
+        ["executableOwner", xdr3.lookup("ScAddress")],
+        ["tag", xdr3.lookup("ScString")]
       ]);
-      xdr2.union("ContractExecutable", {
-        switchOn: xdr2.lookup("ContractExecutableType"),
+      xdr3.union("ContractExecutable", {
+        switchOn: xdr3.lookup("ContractExecutableType"),
         switchName: "type",
         switches: [
           ["contractExecutableWasm", "wasmHash"],
-          ["contractExecutableStellarAsset", xdr2.void()],
+          ["contractExecutableStellarAsset", xdr3.void()],
           ["contractExecutableExternalRef", "externalRef"]
         ],
         arms: {
-          wasmHash: xdr2.lookup("Hash"),
-          externalRef: xdr2.lookup("ContractExecutableExternalRef")
+          wasmHash: xdr3.lookup("Hash"),
+          externalRef: xdr3.lookup("ContractExecutableExternalRef")
         }
       });
-      xdr2.typedef("ScVec", xdr2.varArray(xdr2.lookup("ScVal"), 2147483647));
-      xdr2.typedef("ScMap", xdr2.varArray(xdr2.lookup("ScMapEntry"), 2147483647));
-      xdr2.struct("ScNonceKey", [["nonce", xdr2.lookup("Int64")]]);
-      xdr2.struct("ScContractInstance", [
-        ["executable", xdr2.lookup("ContractExecutable")],
-        ["storage", xdr2.option(xdr2.lookup("ScMap"))]
+      xdr3.typedef("ScVec", xdr3.varArray(xdr3.lookup("ScVal"), 2147483647));
+      xdr3.typedef("ScMap", xdr3.varArray(xdr3.lookup("ScMapEntry"), 2147483647));
+      xdr3.struct("ScNonceKey", [["nonce", xdr3.lookup("Int64")]]);
+      xdr3.struct("ScContractInstance", [
+        ["executable", xdr3.lookup("ContractExecutable")],
+        ["storage", xdr3.option(xdr3.lookup("ScMap"))]
       ]);
-      xdr2.union("ScVal", {
-        switchOn: xdr2.lookup("ScValType"),
+      xdr3.union("ScVal", {
+        switchOn: xdr3.lookup("ScValType"),
         switchName: "type",
         switches: [
           ["scvBool", "b"],
-          ["scvVoid", xdr2.void()],
+          ["scvVoid", xdr3.void()],
           ["scvError", "error"],
           ["scvU32", "u32"],
           ["scvI32", "i32"],
@@ -16541,70 +16541,70 @@ var require_curr_generated = __commonJS({
           ["scvMap", "map"],
           ["scvAddress", "address"],
           ["scvContractInstance", "instance"],
-          ["scvLedgerKeyContractInstance", xdr2.void()],
+          ["scvLedgerKeyContractInstance", xdr3.void()],
           ["scvLedgerKeyNonce", "nonceKey"],
           ["scvExecutableTag", "executableTag"]
         ],
         arms: {
-          b: xdr2.bool(),
-          error: xdr2.lookup("ScError"),
-          u32: xdr2.lookup("Uint32"),
-          i32: xdr2.lookup("Int32"),
-          u64: xdr2.lookup("Uint64"),
-          i64: xdr2.lookup("Int64"),
-          timepoint: xdr2.lookup("TimePoint"),
-          duration: xdr2.lookup("Duration"),
-          u128: xdr2.lookup("UInt128Parts"),
-          i128: xdr2.lookup("Int128Parts"),
-          u256: xdr2.lookup("UInt256Parts"),
-          i256: xdr2.lookup("Int256Parts"),
-          bytes: xdr2.lookup("ScBytes"),
-          str: xdr2.lookup("ScString"),
-          sym: xdr2.lookup("ScSymbol"),
-          vec: xdr2.option(xdr2.lookup("ScVec")),
-          map: xdr2.option(xdr2.lookup("ScMap")),
-          address: xdr2.lookup("ScAddress"),
-          instance: xdr2.lookup("ScContractInstance"),
-          nonceKey: xdr2.lookup("ScNonceKey"),
-          executableTag: xdr2.lookup("ScString")
+          b: xdr3.bool(),
+          error: xdr3.lookup("ScError"),
+          u32: xdr3.lookup("Uint32"),
+          i32: xdr3.lookup("Int32"),
+          u64: xdr3.lookup("Uint64"),
+          i64: xdr3.lookup("Int64"),
+          timepoint: xdr3.lookup("TimePoint"),
+          duration: xdr3.lookup("Duration"),
+          u128: xdr3.lookup("UInt128Parts"),
+          i128: xdr3.lookup("Int128Parts"),
+          u256: xdr3.lookup("UInt256Parts"),
+          i256: xdr3.lookup("Int256Parts"),
+          bytes: xdr3.lookup("ScBytes"),
+          str: xdr3.lookup("ScString"),
+          sym: xdr3.lookup("ScSymbol"),
+          vec: xdr3.option(xdr3.lookup("ScVec")),
+          map: xdr3.option(xdr3.lookup("ScMap")),
+          address: xdr3.lookup("ScAddress"),
+          instance: xdr3.lookup("ScContractInstance"),
+          nonceKey: xdr3.lookup("ScNonceKey"),
+          executableTag: xdr3.lookup("ScString")
         }
       });
-      xdr2.struct("ScMapEntry", [
-        ["key", xdr2.lookup("ScVal")],
-        ["val", xdr2.lookup("ScVal")]
+      xdr3.struct("ScMapEntry", [
+        ["key", xdr3.lookup("ScVal")],
+        ["val", xdr3.lookup("ScVal")]
       ]);
-      xdr2.enum("ScEnvMetaKind", {
+      xdr3.enum("ScEnvMetaKind", {
         scEnvMetaKindInterfaceVersion: 0
       });
-      xdr2.struct("ScEnvMetaEntryInterfaceVersion", [
-        ["protocol", xdr2.lookup("Uint32")],
-        ["preRelease", xdr2.lookup("Uint32")]
+      xdr3.struct("ScEnvMetaEntryInterfaceVersion", [
+        ["protocol", xdr3.lookup("Uint32")],
+        ["preRelease", xdr3.lookup("Uint32")]
       ]);
-      xdr2.union("ScEnvMetaEntry", {
-        switchOn: xdr2.lookup("ScEnvMetaKind"),
+      xdr3.union("ScEnvMetaEntry", {
+        switchOn: xdr3.lookup("ScEnvMetaKind"),
         switchName: "kind",
         switches: [["scEnvMetaKindInterfaceVersion", "interfaceVersion"]],
         arms: {
-          interfaceVersion: xdr2.lookup("ScEnvMetaEntryInterfaceVersion")
+          interfaceVersion: xdr3.lookup("ScEnvMetaEntryInterfaceVersion")
         }
       });
-      xdr2.struct("ScMetaV0", [
-        ["key", xdr2.string()],
-        ["val", xdr2.string()]
+      xdr3.struct("ScMetaV0", [
+        ["key", xdr3.string()],
+        ["val", xdr3.string()]
       ]);
-      xdr2.enum("ScMetaKind", {
+      xdr3.enum("ScMetaKind", {
         scMetaV0: 0
       });
-      xdr2.union("ScMetaEntry", {
-        switchOn: xdr2.lookup("ScMetaKind"),
+      xdr3.union("ScMetaEntry", {
+        switchOn: xdr3.lookup("ScMetaKind"),
         switchName: "kind",
         switches: [["scMetaV0", "v0"]],
         arms: {
-          v0: xdr2.lookup("ScMetaV0")
+          v0: xdr3.lookup("ScMetaV0")
         }
       });
-      xdr2.const("SC_SPEC_DOC_LIMIT", 1024);
-      xdr2.enum("ScSpecType", {
+      xdr3.const("SC_SPEC_DOC_LIMIT", 1024);
+      xdr3.enum("ScSpecType", {
         scSpecTypeVal: 0,
         scSpecTypeBool: 1,
         scSpecTypeVoid: 2,
@@ -16632,44 +16632,44 @@ var require_curr_generated = __commonJS({
         scSpecTypeBytesN: 1006,
         scSpecTypeUdt: 2e3
       });
-      xdr2.struct("ScSpecTypeOption", [["valueType", xdr2.lookup("ScSpecTypeDef")]]);
-      xdr2.struct("ScSpecTypeResult", [
-        ["okType", xdr2.lookup("ScSpecTypeDef")],
-        ["errorType", xdr2.lookup("ScSpecTypeDef")]
+      xdr3.struct("ScSpecTypeOption", [["valueType", xdr3.lookup("ScSpecTypeDef")]]);
+      xdr3.struct("ScSpecTypeResult", [
+        ["okType", xdr3.lookup("ScSpecTypeDef")],
+        ["errorType", xdr3.lookup("ScSpecTypeDef")]
       ]);
-      xdr2.struct("ScSpecTypeVec", [["elementType", xdr2.lookup("ScSpecTypeDef")]]);
-      xdr2.struct("ScSpecTypeMap", [
-        ["keyType", xdr2.lookup("ScSpecTypeDef")],
-        ["valueType", xdr2.lookup("ScSpecTypeDef")]
+      xdr3.struct("ScSpecTypeVec", [["elementType", xdr3.lookup("ScSpecTypeDef")]]);
+      xdr3.struct("ScSpecTypeMap", [
+        ["keyType", xdr3.lookup("ScSpecTypeDef")],
+        ["valueType", xdr3.lookup("ScSpecTypeDef")]
       ]);
-      xdr2.struct("ScSpecTypeTuple", [
-        ["valueTypes", xdr2.varArray(xdr2.lookup("ScSpecTypeDef"), 12)]
+      xdr3.struct("ScSpecTypeTuple", [
+        ["valueTypes", xdr3.varArray(xdr3.lookup("ScSpecTypeDef"), 12)]
       ]);
-      xdr2.struct("ScSpecTypeBytesN", [["n", xdr2.lookup("Uint32")]]);
-      xdr2.struct("ScSpecTypeUdt", [["name", xdr2.string(60)]]);
-      xdr2.union("ScSpecTypeDef", {
-        switchOn: xdr2.lookup("ScSpecType"),
+      xdr3.struct("ScSpecTypeBytesN", [["n", xdr3.lookup("Uint32")]]);
+      xdr3.struct("ScSpecTypeUdt", [["name", xdr3.string(60)]]);
+      xdr3.union("ScSpecTypeDef", {
+        switchOn: xdr3.lookup("ScSpecType"),
         switchName: "type",
         switches: [
-          ["scSpecTypeVal", xdr2.void()],
-          ["scSpecTypeBool", xdr2.void()],
-          ["scSpecTypeVoid", xdr2.void()],
-          ["scSpecTypeError", xdr2.void()],
-          ["scSpecTypeU32", xdr2.void()],
-          ["scSpecTypeI32", xdr2.void()],
-          ["scSpecTypeU64", xdr2.void()],
-          ["scSpecTypeI64", xdr2.void()],
-          ["scSpecTypeTimepoint", xdr2.void()],
-          ["scSpecTypeDuration", xdr2.void()],
-          ["scSpecTypeU128", xdr2.void()],
-          ["scSpecTypeI128", xdr2.void()],
-          ["scSpecTypeU256", xdr2.void()],
-          ["scSpecTypeI256", xdr2.void()],
-          ["scSpecTypeBytes", xdr2.void()],
-          ["scSpecTypeString", xdr2.void()],
-          ["scSpecTypeSymbol", xdr2.void()],
-          ["scSpecTypeAddress", xdr2.void()],
-          ["scSpecTypeMuxedAddress", xdr2.void()],
+          ["scSpecTypeVal", xdr3.void()],
+          ["scSpecTypeBool", xdr3.void()],
+          ["scSpecTypeVoid", xdr3.void()],
+          ["scSpecTypeError", xdr3.void()],
+          ["scSpecTypeU32", xdr3.void()],
+          ["scSpecTypeI32", xdr3.void()],
+          ["scSpecTypeU64", xdr3.void()],
+          ["scSpecTypeI64", xdr3.void()],
+          ["scSpecTypeTimepoint", xdr3.void()],
+          ["scSpecTypeDuration", xdr3.void()],
+          ["scSpecTypeU128", xdr3.void()],
+          ["scSpecTypeI128", xdr3.void()],
+          ["scSpecTypeU256", xdr3.void()],
+          ["scSpecTypeI256", xdr3.void()],
+          ["scSpecTypeBytes", xdr3.void()],
+          ["scSpecTypeString", xdr3.void()],
+          ["scSpecTypeSymbol", xdr3.void()],
+          ["scSpecTypeAddress", xdr3.void()],
+          ["scSpecTypeMuxedAddress", xdr3.void()],
           ["scSpecTypeOption", "option"],
           ["scSpecTypeResult", "result"],
           ["scSpecTypeVec", "vec"],
@@ -16679,114 +16679,114 @@ var require_curr_generated = __commonJS({
           ["scSpecTypeUdt", "udt"]
         ],
         arms: {
-          option: xdr2.lookup("ScSpecTypeOption"),
-          result: xdr2.lookup("ScSpecTypeResult"),
-          vec: xdr2.lookup("ScSpecTypeVec"),
-          map: xdr2.lookup("ScSpecTypeMap"),
-          tuple: xdr2.lookup("ScSpecTypeTuple"),
-          bytesN: xdr2.lookup("ScSpecTypeBytesN"),
-          udt: xdr2.lookup("ScSpecTypeUdt")
+          option: xdr3.lookup("ScSpecTypeOption"),
+          result: xdr3.lookup("ScSpecTypeResult"),
+          vec: xdr3.lookup("ScSpecTypeVec"),
+          map: xdr3.lookup("ScSpecTypeMap"),
+          tuple: xdr3.lookup("ScSpecTypeTuple"),
+          bytesN: xdr3.lookup("ScSpecTypeBytesN"),
+          udt: xdr3.lookup("ScSpecTypeUdt")
         }
       });
-      xdr2.struct("ScSpecUdtStructFieldV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(30)],
-        ["type", xdr2.lookup("ScSpecTypeDef")]
+      xdr3.struct("ScSpecUdtStructFieldV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(30)],
+        ["type", xdr3.lookup("ScSpecTypeDef")]
       ]);
-      xdr2.struct("ScSpecUdtStructV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["lib", xdr2.string(80)],
-        ["name", xdr2.string(60)],
-        ["fields", xdr2.varArray(xdr2.lookup("ScSpecUdtStructFieldV0"), 2147483647)]
+      xdr3.struct("ScSpecUdtStructV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["lib", xdr3.string(80)],
+        ["name", xdr3.string(60)],
+        ["fields", xdr3.varArray(xdr3.lookup("ScSpecUdtStructFieldV0"), 2147483647)]
       ]);
-      xdr2.struct("ScSpecUdtUnionCaseVoidV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(60)]
+      xdr3.struct("ScSpecUdtUnionCaseVoidV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(60)]
       ]);
-      xdr2.struct("ScSpecUdtUnionCaseTupleV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(60)],
-        ["type", xdr2.varArray(xdr2.lookup("ScSpecTypeDef"), 2147483647)]
+      xdr3.struct("ScSpecUdtUnionCaseTupleV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(60)],
+        ["type", xdr3.varArray(xdr3.lookup("ScSpecTypeDef"), 2147483647)]
       ]);
-      xdr2.enum("ScSpecUdtUnionCaseV0Kind", {
+      xdr3.enum("ScSpecUdtUnionCaseV0Kind", {
         scSpecUdtUnionCaseVoidV0: 0,
         scSpecUdtUnionCaseTupleV0: 1
       });
-      xdr2.union("ScSpecUdtUnionCaseV0", {
-        switchOn: xdr2.lookup("ScSpecUdtUnionCaseV0Kind"),
+      xdr3.union("ScSpecUdtUnionCaseV0", {
+        switchOn: xdr3.lookup("ScSpecUdtUnionCaseV0Kind"),
         switchName: "kind",
         switches: [
           ["scSpecUdtUnionCaseVoidV0", "voidCase"],
           ["scSpecUdtUnionCaseTupleV0", "tupleCase"]
         ],
         arms: {
-          voidCase: xdr2.lookup("ScSpecUdtUnionCaseVoidV0"),
-          tupleCase: xdr2.lookup("ScSpecUdtUnionCaseTupleV0")
+          voidCase: xdr3.lookup("ScSpecUdtUnionCaseVoidV0"),
+          tupleCase: xdr3.lookup("ScSpecUdtUnionCaseTupleV0")
         }
       });
-      xdr2.struct("ScSpecUdtUnionV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["lib", xdr2.string(80)],
-        ["name", xdr2.string(60)],
-        ["cases", xdr2.varArray(xdr2.lookup("ScSpecUdtUnionCaseV0"), 2147483647)]
+      xdr3.struct("ScSpecUdtUnionV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["lib", xdr3.string(80)],
+        ["name", xdr3.string(60)],
+        ["cases", xdr3.varArray(xdr3.lookup("ScSpecUdtUnionCaseV0"), 2147483647)]
       ]);
-      xdr2.struct("ScSpecUdtEnumCaseV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(60)],
-        ["value", xdr2.lookup("Uint32")]
+      xdr3.struct("ScSpecUdtEnumCaseV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(60)],
+        ["value", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ScSpecUdtEnumV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["lib", xdr2.string(80)],
-        ["name", xdr2.string(60)],
-        ["cases", xdr2.varArray(xdr2.lookup("ScSpecUdtEnumCaseV0"), 2147483647)]
+      xdr3.struct("ScSpecUdtEnumV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["lib", xdr3.string(80)],
+        ["name", xdr3.string(60)],
+        ["cases", xdr3.varArray(xdr3.lookup("ScSpecUdtEnumCaseV0"), 2147483647)]
       ]);
-      xdr2.struct("ScSpecUdtErrorEnumCaseV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(60)],
-        ["value", xdr2.lookup("Uint32")]
+      xdr3.struct("ScSpecUdtErrorEnumCaseV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(60)],
+        ["value", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ScSpecUdtErrorEnumV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["lib", xdr2.string(80)],
-        ["name", xdr2.string(60)],
-        ["cases", xdr2.varArray(xdr2.lookup("ScSpecUdtErrorEnumCaseV0"), 2147483647)]
+      xdr3.struct("ScSpecUdtErrorEnumV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["lib", xdr3.string(80)],
+        ["name", xdr3.string(60)],
+        ["cases", xdr3.varArray(xdr3.lookup("ScSpecUdtErrorEnumCaseV0"), 2147483647)]
       ]);
-      xdr2.struct("ScSpecFunctionInputV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(30)],
-        ["type", xdr2.lookup("ScSpecTypeDef")]
+      xdr3.struct("ScSpecFunctionInputV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(30)],
+        ["type", xdr3.lookup("ScSpecTypeDef")]
       ]);
-      xdr2.struct("ScSpecFunctionV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.lookup("ScSymbol")],
-        ["inputs", xdr2.varArray(xdr2.lookup("ScSpecFunctionInputV0"), 2147483647)],
-        ["outputs", xdr2.varArray(xdr2.lookup("ScSpecTypeDef"), 1)]
+      xdr3.struct("ScSpecFunctionV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.lookup("ScSymbol")],
+        ["inputs", xdr3.varArray(xdr3.lookup("ScSpecFunctionInputV0"), 2147483647)],
+        ["outputs", xdr3.varArray(xdr3.lookup("ScSpecTypeDef"), 1)]
       ]);
-      xdr2.enum("ScSpecEventParamLocationV0", {
+      xdr3.enum("ScSpecEventParamLocationV0", {
         scSpecEventParamLocationData: 0,
         scSpecEventParamLocationTopicList: 1
       });
-      xdr2.struct("ScSpecEventParamV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(30)],
-        ["type", xdr2.lookup("ScSpecTypeDef")],
-        ["location", xdr2.lookup("ScSpecEventParamLocationV0")]
+      xdr3.struct("ScSpecEventParamV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(30)],
+        ["type", xdr3.lookup("ScSpecTypeDef")],
+        ["location", xdr3.lookup("ScSpecEventParamLocationV0")]
       ]);
-      xdr2.enum("ScSpecEventDataFormat", {
+      xdr3.enum("ScSpecEventDataFormat", {
         scSpecEventDataFormatSingleValue: 0,
         scSpecEventDataFormatVec: 1,
         scSpecEventDataFormatMap: 2
       });
-      xdr2.struct("ScSpecEventV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["lib", xdr2.string(80)],
-        ["name", xdr2.lookup("ScSymbol")],
-        ["prefixTopics", xdr2.varArray(xdr2.lookup("ScSymbol"), 2)],
-        ["params", xdr2.varArray(xdr2.lookup("ScSpecEventParamV0"), 2147483647)],
-        ["dataFormat", xdr2.lookup("ScSpecEventDataFormat")]
+      xdr3.struct("ScSpecEventV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["lib", xdr3.string(80)],
+        ["name", xdr3.lookup("ScSymbol")],
+        ["prefixTopics", xdr3.varArray(xdr3.lookup("ScSymbol"), 2)],
+        ["params", xdr3.varArray(xdr3.lookup("ScSpecEventParamV0"), 2147483647)],
+        ["dataFormat", xdr3.lookup("ScSpecEventDataFormat")]
       ]);
-      xdr2.enum("ScSpecEntryKind", {
+      xdr3.enum("ScSpecEntryKind", {
         scSpecEntryFunctionV0: 0,
         scSpecEntryUdtStructV0: 1,
         scSpecEntryUdtUnionV0: 2,
@@ -16794,8 +16794,8 @@ var require_curr_generated = __commonJS({
         scSpecEntryUdtErrorEnumV0: 4,
         scSpecEntryEventV0: 5
       });
-      xdr2.union("ScSpecEntry", {
-        switchOn: xdr2.lookup("ScSpecEntryKind"),
+      xdr3.union("ScSpecEntry", {
+        switchOn: xdr3.lookup("ScSpecEntryKind"),
         switchName: "kind",
         switches: [
           ["scSpecEntryFunctionV0", "functionV0"],
@@ -16806,61 +16806,61 @@ var require_curr_generated = __commonJS({
           ["scSpecEntryEventV0", "eventV0"]
         ],
         arms: {
-          functionV0: xdr2.lookup("ScSpecFunctionV0"),
-          udtStructV0: xdr2.lookup("ScSpecUdtStructV0"),
-          udtUnionV0: xdr2.lookup("ScSpecUdtUnionV0"),
-          udtEnumV0: xdr2.lookup("ScSpecUdtEnumV0"),
-          udtErrorEnumV0: xdr2.lookup("ScSpecUdtErrorEnumV0"),
-          eventV0: xdr2.lookup("ScSpecEventV0")
+          functionV0: xdr3.lookup("ScSpecFunctionV0"),
+          udtStructV0: xdr3.lookup("ScSpecUdtStructV0"),
+          udtUnionV0: xdr3.lookup("ScSpecUdtUnionV0"),
+          udtEnumV0: xdr3.lookup("ScSpecUdtEnumV0"),
+          udtErrorEnumV0: xdr3.lookup("ScSpecUdtErrorEnumV0"),
+          eventV0: xdr3.lookup("ScSpecEventV0")
         }
       });
-      xdr2.typedef("EncodedLedgerKey", xdr2.varOpaque());
-      xdr2.struct("ConfigSettingContractExecutionLanesV0", [
-        ["ledgerMaxTxCount", xdr2.lookup("Uint32")]
+      xdr3.typedef("EncodedLedgerKey", xdr3.varOpaque());
+      xdr3.struct("ConfigSettingContractExecutionLanesV0", [
+        ["ledgerMaxTxCount", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ConfigSettingContractComputeV0", [
-        ["ledgerMaxInstructions", xdr2.lookup("Int64")],
-        ["txMaxInstructions", xdr2.lookup("Int64")],
-        ["feeRatePerInstructionsIncrement", xdr2.lookup("Int64")],
-        ["txMemoryLimit", xdr2.lookup("Uint32")]
+      xdr3.struct("ConfigSettingContractComputeV0", [
+        ["ledgerMaxInstructions", xdr3.lookup("Int64")],
+        ["txMaxInstructions", xdr3.lookup("Int64")],
+        ["feeRatePerInstructionsIncrement", xdr3.lookup("Int64")],
+        ["txMemoryLimit", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ConfigSettingContractParallelComputeV0", [
-        ["ledgerMaxDependentTxClusters", xdr2.lookup("Uint32")]
+      xdr3.struct("ConfigSettingContractParallelComputeV0", [
+        ["ledgerMaxDependentTxClusters", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ConfigSettingContractLedgerCostV0", [
-        ["ledgerMaxDiskReadEntries", xdr2.lookup("Uint32")],
-        ["ledgerMaxDiskReadBytes", xdr2.lookup("Uint32")],
-        ["ledgerMaxWriteLedgerEntries", xdr2.lookup("Uint32")],
-        ["ledgerMaxWriteBytes", xdr2.lookup("Uint32")],
-        ["txMaxDiskReadEntries", xdr2.lookup("Uint32")],
-        ["txMaxDiskReadBytes", xdr2.lookup("Uint32")],
-        ["txMaxWriteLedgerEntries", xdr2.lookup("Uint32")],
-        ["txMaxWriteBytes", xdr2.lookup("Uint32")],
-        ["feeDiskReadLedgerEntry", xdr2.lookup("Int64")],
-        ["feeWriteLedgerEntry", xdr2.lookup("Int64")],
-        ["feeDiskRead1Kb", xdr2.lookup("Int64")],
-        ["sorobanStateTargetSizeBytes", xdr2.lookup("Int64")],
-        ["rentFee1KbSorobanStateSizeLow", xdr2.lookup("Int64")],
-        ["rentFee1KbSorobanStateSizeHigh", xdr2.lookup("Int64")],
-        ["sorobanStateRentFeeGrowthFactor", xdr2.lookup("Uint32")]
+      xdr3.struct("ConfigSettingContractLedgerCostV0", [
+        ["ledgerMaxDiskReadEntries", xdr3.lookup("Uint32")],
+        ["ledgerMaxDiskReadBytes", xdr3.lookup("Uint32")],
+        ["ledgerMaxWriteLedgerEntries", xdr3.lookup("Uint32")],
+        ["ledgerMaxWriteBytes", xdr3.lookup("Uint32")],
+        ["txMaxDiskReadEntries", xdr3.lookup("Uint32")],
+        ["txMaxDiskReadBytes", xdr3.lookup("Uint32")],
+        ["txMaxWriteLedgerEntries", xdr3.lookup("Uint32")],
+        ["txMaxWriteBytes", xdr3.lookup("Uint32")],
+        ["feeDiskReadLedgerEntry", xdr3.lookup("Int64")],
+        ["feeWriteLedgerEntry", xdr3.lookup("Int64")],
+        ["feeDiskRead1Kb", xdr3.lookup("Int64")],
+        ["sorobanStateTargetSizeBytes", xdr3.lookup("Int64")],
+        ["rentFee1KbSorobanStateSizeLow", xdr3.lookup("Int64")],
+        ["rentFee1KbSorobanStateSizeHigh", xdr3.lookup("Int64")],
+        ["sorobanStateRentFeeGrowthFactor", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ConfigSettingContractLedgerCostExtV0", [
-        ["txMaxFootprintEntries", xdr2.lookup("Uint32")],
-        ["feeWrite1Kb", xdr2.lookup("Int64")]
+      xdr3.struct("ConfigSettingContractLedgerCostExtV0", [
+        ["txMaxFootprintEntries", xdr3.lookup("Uint32")],
+        ["feeWrite1Kb", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ConfigSettingContractHistoricalDataV0", [
-        ["feeHistorical1Kb", xdr2.lookup("Int64")]
+      xdr3.struct("ConfigSettingContractHistoricalDataV0", [
+        ["feeHistorical1Kb", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ConfigSettingContractEventsV0", [
-        ["txMaxContractEventsSizeBytes", xdr2.lookup("Uint32")],
-        ["feeContractEvents1Kb", xdr2.lookup("Int64")]
+      xdr3.struct("ConfigSettingContractEventsV0", [
+        ["txMaxContractEventsSizeBytes", xdr3.lookup("Uint32")],
+        ["feeContractEvents1Kb", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ConfigSettingContractBandwidthV0", [
-        ["ledgerMaxTxsSizeBytes", xdr2.lookup("Uint32")],
-        ["txMaxSizeBytes", xdr2.lookup("Uint32")],
-        ["feeTxSize1Kb", xdr2.lookup("Int64")]
+      xdr3.struct("ConfigSettingContractBandwidthV0", [
+        ["ledgerMaxTxsSizeBytes", xdr3.lookup("Uint32")],
+        ["txMaxSizeBytes", xdr3.lookup("Uint32")],
+        ["feeTxSize1Kb", xdr3.lookup("Int64")]
       ]);
-      xdr2.enum("ContractCostType", {
+      xdr3.enum("ContractCostType", {
         wasmInsnExec: 0,
         memAlloc: 1,
         memCpy: 2,
@@ -16948,61 +16948,61 @@ var require_curr_generated = __commonJS({
         bn254FrInv: 84,
         bn254G1Msm: 85
       });
-      xdr2.struct("ContractCostParamEntry", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["constTerm", xdr2.lookup("Int64")],
-        ["linearTerm", xdr2.lookup("Int64")]
+      xdr3.struct("ContractCostParamEntry", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["constTerm", xdr3.lookup("Int64")],
+        ["linearTerm", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("StateArchivalSettings", [
-        ["maxEntryTtl", xdr2.lookup("Uint32")],
-        ["minTemporaryTtl", xdr2.lookup("Uint32")],
-        ["minPersistentTtl", xdr2.lookup("Uint32")],
-        ["persistentRentRateDenominator", xdr2.lookup("Int64")],
-        ["tempRentRateDenominator", xdr2.lookup("Int64")],
-        ["maxEntriesToArchive", xdr2.lookup("Uint32")],
-        ["liveSorobanStateSizeWindowSampleSize", xdr2.lookup("Uint32")],
-        ["liveSorobanStateSizeWindowSamplePeriod", xdr2.lookup("Uint32")],
-        ["evictionScanSize", xdr2.lookup("Uint32")],
-        ["startingEvictionScanLevel", xdr2.lookup("Uint32")]
+      xdr3.struct("StateArchivalSettings", [
+        ["maxEntryTtl", xdr3.lookup("Uint32")],
+        ["minTemporaryTtl", xdr3.lookup("Uint32")],
+        ["minPersistentTtl", xdr3.lookup("Uint32")],
+        ["persistentRentRateDenominator", xdr3.lookup("Int64")],
+        ["tempRentRateDenominator", xdr3.lookup("Int64")],
+        ["maxEntriesToArchive", xdr3.lookup("Uint32")],
+        ["liveSorobanStateSizeWindowSampleSize", xdr3.lookup("Uint32")],
+        ["liveSorobanStateSizeWindowSamplePeriod", xdr3.lookup("Uint32")],
+        ["evictionScanSize", xdr3.lookup("Uint32")],
+        ["startingEvictionScanLevel", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("EvictionIterator", [
-        ["bucketListLevel", xdr2.lookup("Uint32")],
-        ["isCurrBucket", xdr2.bool()],
-        ["bucketFileOffset", xdr2.lookup("Uint64")]
+      xdr3.struct("EvictionIterator", [
+        ["bucketListLevel", xdr3.lookup("Uint32")],
+        ["isCurrBucket", xdr3.bool()],
+        ["bucketFileOffset", xdr3.lookup("Uint64")]
       ]);
-      xdr2.struct("ConfigSettingScpTiming", [
-        ["ledgerTargetCloseTimeMilliseconds", xdr2.lookup("Uint32")],
-        ["nominationTimeoutInitialMilliseconds", xdr2.lookup("Uint32")],
-        ["nominationTimeoutIncrementMilliseconds", xdr2.lookup("Uint32")],
-        ["ballotTimeoutInitialMilliseconds", xdr2.lookup("Uint32")],
-        ["ballotTimeoutIncrementMilliseconds", xdr2.lookup("Uint32")]
+      xdr3.struct("ConfigSettingScpTiming", [
+        ["ledgerTargetCloseTimeMilliseconds", xdr3.lookup("Uint32")],
+        ["nominationTimeoutInitialMilliseconds", xdr3.lookup("Uint32")],
+        ["nominationTimeoutIncrementMilliseconds", xdr3.lookup("Uint32")],
+        ["ballotTimeoutInitialMilliseconds", xdr3.lookup("Uint32")],
+        ["ballotTimeoutIncrementMilliseconds", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("FrozenLedgerKeys", [
-        ["keys", xdr2.varArray(xdr2.lookup("EncodedLedgerKey"), 2147483647)]
+      xdr3.struct("FrozenLedgerKeys", [
+        ["keys", xdr3.varArray(xdr3.lookup("EncodedLedgerKey"), 2147483647)]
       ]);
-      xdr2.struct("FrozenLedgerKeysDelta", [
-        ["keysToFreeze", xdr2.varArray(xdr2.lookup("EncodedLedgerKey"), 2147483647)],
+      xdr3.struct("FrozenLedgerKeysDelta", [
+        ["keysToFreeze", xdr3.varArray(xdr3.lookup("EncodedLedgerKey"), 2147483647)],
         [
           "keysToUnfreeze",
-          xdr2.varArray(xdr2.lookup("EncodedLedgerKey"), 2147483647)
+          xdr3.varArray(xdr3.lookup("EncodedLedgerKey"), 2147483647)
         ]
       ]);
-      xdr2.struct("FreezeBypassTxes", [
-        ["txHashes", xdr2.varArray(xdr2.lookup("Hash"), 2147483647)]
+      xdr3.struct("FreezeBypassTxes", [
+        ["txHashes", xdr3.varArray(xdr3.lookup("Hash"), 2147483647)]
       ]);
-      xdr2.struct("FreezeBypassTxsDelta", [
-        ["addTxes", xdr2.varArray(xdr2.lookup("Hash"), 2147483647)],
-        ["removeTxes", xdr2.varArray(xdr2.lookup("Hash"), 2147483647)]
+      xdr3.struct("FreezeBypassTxsDelta", [
+        ["addTxes", xdr3.varArray(xdr3.lookup("Hash"), 2147483647)],
+        ["removeTxes", xdr3.varArray(xdr3.lookup("Hash"), 2147483647)]
       ]);
-      xdr2.const("CONTRACT_COST_COUNT_LIMIT", 1024);
-      xdr2.typedef(
+      xdr3.const("CONTRACT_COST_COUNT_LIMIT", 1024);
+      xdr3.typedef(
         "ContractCostParams",
-        xdr2.varArray(
-          xdr2.lookup("ContractCostParamEntry"),
-          xdr2.lookup("CONTRACT_COST_COUNT_LIMIT")
+        xdr3.varArray(
+          xdr3.lookup("ContractCostParamEntry"),
+          xdr3.lookup("CONTRACT_COST_COUNT_LIMIT")
         )
       );
-      xdr2.enum("ConfigSettingId", {
+      xdr3.enum("ConfigSettingId", {
         configSettingContractMaxSizeBytes: 0,
         configSettingContractComputeV0: 1,
         configSettingContractLedgerCostV0: 2,
@@ -17025,8 +17025,8 @@ var require_curr_generated = __commonJS({
         configSettingFreezeBypassTxes: 19,
         configSettingFreezeBypassTxsDelta: 20
       });
-      xdr2.union("ConfigSettingEntry", {
-        switchOn: xdr2.lookup("ConfigSettingId"),
+      xdr3.union("ConfigSettingEntry", {
+        switchOn: xdr3.lookup("ConfigSettingId"),
         switchName: "configSettingId",
         switches: [
           ["configSettingContractMaxSizeBytes", "contractMaxSizeBytes"],
@@ -17058,44 +17058,44 @@ var require_curr_generated = __commonJS({
           ["configSettingFreezeBypassTxsDelta", "freezeBypassTxsDelta"]
         ],
         arms: {
-          contractMaxSizeBytes: xdr2.lookup("Uint32"),
-          contractCompute: xdr2.lookup("ConfigSettingContractComputeV0"),
-          contractLedgerCost: xdr2.lookup("ConfigSettingContractLedgerCostV0"),
-          contractHistoricalData: xdr2.lookup(
+          contractMaxSizeBytes: xdr3.lookup("Uint32"),
+          contractCompute: xdr3.lookup("ConfigSettingContractComputeV0"),
+          contractLedgerCost: xdr3.lookup("ConfigSettingContractLedgerCostV0"),
+          contractHistoricalData: xdr3.lookup(
             "ConfigSettingContractHistoricalDataV0"
           ),
-          contractEvents: xdr2.lookup("ConfigSettingContractEventsV0"),
-          contractBandwidth: xdr2.lookup("ConfigSettingContractBandwidthV0"),
-          contractCostParamsCpuInsns: xdr2.lookup("ContractCostParams"),
-          contractCostParamsMemBytes: xdr2.lookup("ContractCostParams"),
-          contractDataKeySizeBytes: xdr2.lookup("Uint32"),
-          contractDataEntrySizeBytes: xdr2.lookup("Uint32"),
-          stateArchivalSettings: xdr2.lookup("StateArchivalSettings"),
-          contractExecutionLanes: xdr2.lookup(
+          contractEvents: xdr3.lookup("ConfigSettingContractEventsV0"),
+          contractBandwidth: xdr3.lookup("ConfigSettingContractBandwidthV0"),
+          contractCostParamsCpuInsns: xdr3.lookup("ContractCostParams"),
+          contractCostParamsMemBytes: xdr3.lookup("ContractCostParams"),
+          contractDataKeySizeBytes: xdr3.lookup("Uint32"),
+          contractDataEntrySizeBytes: xdr3.lookup("Uint32"),
+          stateArchivalSettings: xdr3.lookup("StateArchivalSettings"),
+          contractExecutionLanes: xdr3.lookup(
             "ConfigSettingContractExecutionLanesV0"
           ),
-          liveSorobanStateSizeWindow: xdr2.varArray(
-            xdr2.lookup("Uint64"),
+          liveSorobanStateSizeWindow: xdr3.varArray(
+            xdr3.lookup("Uint64"),
             2147483647
           ),
-          evictionIterator: xdr2.lookup("EvictionIterator"),
-          contractParallelCompute: xdr2.lookup(
+          evictionIterator: xdr3.lookup("EvictionIterator"),
+          contractParallelCompute: xdr3.lookup(
             "ConfigSettingContractParallelComputeV0"
           ),
-          contractLedgerCostExt: xdr2.lookup("ConfigSettingContractLedgerCostExtV0"),
-          contractScpTiming: xdr2.lookup("ConfigSettingScpTiming"),
-          frozenLedgerKeys: xdr2.lookup("FrozenLedgerKeys"),
-          frozenLedgerKeysDelta: xdr2.lookup("FrozenLedgerKeysDelta"),
-          freezeBypassTxes: xdr2.lookup("FreezeBypassTxes"),
-          freezeBypassTxsDelta: xdr2.lookup("FreezeBypassTxsDelta")
+          contractLedgerCostExt: xdr3.lookup("ConfigSettingContractLedgerCostExtV0"),
+          contractScpTiming: xdr3.lookup("ConfigSettingScpTiming"),
+          frozenLedgerKeys: xdr3.lookup("FrozenLedgerKeys"),
+          frozenLedgerKeysDelta: xdr3.lookup("FrozenLedgerKeysDelta"),
+          freezeBypassTxes: xdr3.lookup("FreezeBypassTxes"),
+          freezeBypassTxsDelta: xdr3.lookup("FreezeBypassTxsDelta")
         }
       });
-      xdr2.struct("LedgerCloseMetaBatch", [
-        ["startSequence", xdr2.lookup("Uint32")],
-        ["endSequence", xdr2.lookup("Uint32")],
+      xdr3.struct("LedgerCloseMetaBatch", [
+        ["startSequence", xdr3.lookup("Uint32")],
+        ["endSequence", xdr3.lookup("Uint32")],
         [
           "ledgerCloseMeta",
-          xdr2.varArray(xdr2.lookup("LedgerCloseMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("LedgerCloseMeta"), 2147483647)
         ]
       ]);
     });
@@ -35119,9 +35119,9 @@ var require_signer = __commonJS({
            holding no secret key — rejects the returned promise instead of throwing,
            preserving the behavior `basicNodeSigner` had before it delegated here. */
       // eslint-disable-next-line @typescript-eslint/require-await
-      signTransaction = async (xdr2, opts) => {
+      signTransaction = async (xdr3, opts) => {
         const t = transaction_builder.TransactionBuilder.fromXDR(
-          xdr2,
+          xdr3,
           opts?.networkPassphrase || this.networkPassphrase
         );
         t.sign(this.keypair);
@@ -40172,7 +40172,7 @@ var require_cjs3 = __commonJS({
       }
       return assets.find((entry) => entry.asset === asset);
     };
-    var import_stellar_sdk9 = require_cjs2();
+    var import_stellar_sdk13 = require_cjs2();
     var import_rpc5 = require_rpc();
     function handleSimulationResult(simulation) {
       if (!simulation) {
@@ -40190,10 +40190,10 @@ var require_cjs3 = __commonJS({
     }
     function getAddressCredentials2(credentials) {
       const credentialsType = credentials.switch();
-      if (credentialsType === import_stellar_sdk9.xdr.SorobanCredentialsType.sorobanCredentialsAddress()) {
+      if (credentialsType === import_stellar_sdk13.xdr.SorobanCredentialsType.sorobanCredentialsAddress()) {
         return credentials.address();
       }
-      if (credentialsType === import_stellar_sdk9.xdr.SorobanCredentialsType.sorobanCredentialsAddressV2()) {
+      if (credentialsType === import_stellar_sdk13.xdr.SorobanCredentialsType.sorobanCredentialsAddressV2()) {
         return credentials.addressV2();
       }
       return void 0;
@@ -40224,7 +40224,7 @@ var require_cjs3 = __commonJS({
       for (const entry of invokeOp.auth ?? []) {
         const addressCredentials2 = getAddressCredentials2(entry.credentials());
         if (addressCredentials2) {
-          const address4 = import_stellar_sdk9.Address.fromScAddress(addressCredentials2.address()).toString();
+          const address4 = import_stellar_sdk13.Address.fromScAddress(addressCredentials2.address()).toString();
           const signature2 = addressCredentials2.signature();
           const isSigned = signature2.switch().name !== "scvVoid";
           if (isSigned) {
@@ -40500,7 +40500,7 @@ var require_client4 = __commonJS({
       }
       return assets.find((entry) => entry.asset === asset);
     };
-    var import_stellar_sdk9 = require_cjs2();
+    var import_stellar_sdk13 = require_cjs2();
     var import_rpc5 = require_rpc();
     function handleSimulationResult(simulation) {
       if (!simulation) {
@@ -118906,47 +118906,47 @@ var init_curr_generated = __esm({
     init_unsigned_hyper();
     init_xdr_type();
     init_config();
-    types4 = config2((xdr2) => {
+    types4 = config2((xdr3) => {
       const SCSYMBOL_LIMIT = 32;
       const SC_SPEC_DOC_LIMIT = 1024;
-      xdr2.typedef("Value", xdr2.varOpaque());
-      xdr2.struct("ScpBallot", [
-        ["counter", xdr2.lookup("Uint32")],
-        ["value", xdr2.lookup("Value")]
+      xdr3.typedef("Value", xdr3.varOpaque());
+      xdr3.struct("ScpBallot", [
+        ["counter", xdr3.lookup("Uint32")],
+        ["value", xdr3.lookup("Value")]
       ]);
-      xdr2.enum("ScpStatementType", {
+      xdr3.enum("ScpStatementType", {
         scpStPrepare: 0,
         scpStConfirm: 1,
         scpStExternalize: 2,
         scpStNominate: 3
       });
-      xdr2.struct("ScpNomination", [
-        ["quorumSetHash", xdr2.lookup("Hash")],
-        ["votes", xdr2.varArray(xdr2.lookup("Value"), 2147483647)],
-        ["accepted", xdr2.varArray(xdr2.lookup("Value"), 2147483647)]
+      xdr3.struct("ScpNomination", [
+        ["quorumSetHash", xdr3.lookup("Hash")],
+        ["votes", xdr3.varArray(xdr3.lookup("Value"), 2147483647)],
+        ["accepted", xdr3.varArray(xdr3.lookup("Value"), 2147483647)]
       ]);
-      xdr2.struct("ScpStatementPrepare", [
-        ["quorumSetHash", xdr2.lookup("Hash")],
-        ["ballot", xdr2.lookup("ScpBallot")],
-        ["prepared", xdr2.option(xdr2.lookup("ScpBallot"))],
-        ["preparedPrime", xdr2.option(xdr2.lookup("ScpBallot"))],
-        ["nC", xdr2.lookup("Uint32")],
-        ["nH", xdr2.lookup("Uint32")]
+      xdr3.struct("ScpStatementPrepare", [
+        ["quorumSetHash", xdr3.lookup("Hash")],
+        ["ballot", xdr3.lookup("ScpBallot")],
+        ["prepared", xdr3.option(xdr3.lookup("ScpBallot"))],
+        ["preparedPrime", xdr3.option(xdr3.lookup("ScpBallot"))],
+        ["nC", xdr3.lookup("Uint32")],
+        ["nH", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ScpStatementConfirm", [
-        ["ballot", xdr2.lookup("ScpBallot")],
-        ["nPrepared", xdr2.lookup("Uint32")],
-        ["nCommit", xdr2.lookup("Uint32")],
-        ["nH", xdr2.lookup("Uint32")],
-        ["quorumSetHash", xdr2.lookup("Hash")]
+      xdr3.struct("ScpStatementConfirm", [
+        ["ballot", xdr3.lookup("ScpBallot")],
+        ["nPrepared", xdr3.lookup("Uint32")],
+        ["nCommit", xdr3.lookup("Uint32")],
+        ["nH", xdr3.lookup("Uint32")],
+        ["quorumSetHash", xdr3.lookup("Hash")]
       ]);
-      xdr2.struct("ScpStatementExternalize", [
-        ["commit", xdr2.lookup("ScpBallot")],
-        ["nH", xdr2.lookup("Uint32")],
-        ["commitQuorumSetHash", xdr2.lookup("Hash")]
+      xdr3.struct("ScpStatementExternalize", [
+        ["commit", xdr3.lookup("ScpBallot")],
+        ["nH", xdr3.lookup("Uint32")],
+        ["commitQuorumSetHash", xdr3.lookup("Hash")]
       ]);
-      xdr2.union("ScpStatementPledges", {
-        switchOn: xdr2.lookup("ScpStatementType"),
+      xdr3.union("ScpStatementPledges", {
+        switchOn: xdr3.lookup("ScpStatementType"),
         switchName: "type",
         switches: [
           ["scpStPrepare", "prepare"],
@@ -118955,87 +118955,87 @@ var init_curr_generated = __esm({
           ["scpStNominate", "nominate"]
         ],
         arms: {
-          prepare: xdr2.lookup("ScpStatementPrepare"),
-          confirm: xdr2.lookup("ScpStatementConfirm"),
-          externalize: xdr2.lookup("ScpStatementExternalize"),
-          nominate: xdr2.lookup("ScpNomination")
+          prepare: xdr3.lookup("ScpStatementPrepare"),
+          confirm: xdr3.lookup("ScpStatementConfirm"),
+          externalize: xdr3.lookup("ScpStatementExternalize"),
+          nominate: xdr3.lookup("ScpNomination")
         }
       });
-      xdr2.struct("ScpStatement", [
-        ["nodeId", xdr2.lookup("NodeId")],
-        ["slotIndex", xdr2.lookup("Uint64")],
-        ["pledges", xdr2.lookup("ScpStatementPledges")]
+      xdr3.struct("ScpStatement", [
+        ["nodeId", xdr3.lookup("NodeId")],
+        ["slotIndex", xdr3.lookup("Uint64")],
+        ["pledges", xdr3.lookup("ScpStatementPledges")]
       ]);
-      xdr2.struct("ScpEnvelope", [
-        ["statement", xdr2.lookup("ScpStatement")],
-        ["signature", xdr2.lookup("Signature")]
+      xdr3.struct("ScpEnvelope", [
+        ["statement", xdr3.lookup("ScpStatement")],
+        ["signature", xdr3.lookup("Signature")]
       ]);
-      xdr2.struct("ScpQuorumSet", [
-        ["threshold", xdr2.lookup("Uint32")],
-        ["validators", xdr2.varArray(xdr2.lookup("NodeId"), 2147483647)],
-        ["innerSets", xdr2.varArray(xdr2.lookup("ScpQuorumSet"), 2147483647)]
+      xdr3.struct("ScpQuorumSet", [
+        ["threshold", xdr3.lookup("Uint32")],
+        ["validators", xdr3.varArray(xdr3.lookup("NodeId"), 2147483647)],
+        ["innerSets", xdr3.varArray(xdr3.lookup("ScpQuorumSet"), 2147483647)]
       ]);
-      xdr2.typedef("Thresholds", xdr2.opaque(4));
-      xdr2.typedef("String32", xdr2.string(32));
-      xdr2.typedef("String64", xdr2.string(64));
-      xdr2.typedef("SequenceNumber", xdr2.lookup("Int64"));
-      xdr2.typedef("DataValue", xdr2.varOpaque(64));
-      xdr2.typedef("AssetCode4", xdr2.opaque(4));
-      xdr2.typedef("AssetCode12", xdr2.opaque(12));
-      xdr2.enum("AssetType", {
+      xdr3.typedef("Thresholds", xdr3.opaque(4));
+      xdr3.typedef("String32", xdr3.string(32));
+      xdr3.typedef("String64", xdr3.string(64));
+      xdr3.typedef("SequenceNumber", xdr3.lookup("Int64"));
+      xdr3.typedef("DataValue", xdr3.varOpaque(64));
+      xdr3.typedef("AssetCode4", xdr3.opaque(4));
+      xdr3.typedef("AssetCode12", xdr3.opaque(12));
+      xdr3.enum("AssetType", {
         assetTypeNative: 0,
         assetTypeCreditAlphanum4: 1,
         assetTypeCreditAlphanum12: 2,
         assetTypePoolShare: 3
       });
-      xdr2.union("AssetCode", {
-        switchOn: xdr2.lookup("AssetType"),
+      xdr3.union("AssetCode", {
+        switchOn: xdr3.lookup("AssetType"),
         switchName: "type",
         switches: [
           ["assetTypeCreditAlphanum4", "assetCode4"],
           ["assetTypeCreditAlphanum12", "assetCode12"]
         ],
         arms: {
-          assetCode4: xdr2.lookup("AssetCode4"),
-          assetCode12: xdr2.lookup("AssetCode12")
+          assetCode4: xdr3.lookup("AssetCode4"),
+          assetCode12: xdr3.lookup("AssetCode12")
         }
       });
-      xdr2.struct("AlphaNum4", [
-        ["assetCode", xdr2.lookup("AssetCode4")],
-        ["issuer", xdr2.lookup("AccountId")]
+      xdr3.struct("AlphaNum4", [
+        ["assetCode", xdr3.lookup("AssetCode4")],
+        ["issuer", xdr3.lookup("AccountId")]
       ]);
-      xdr2.struct("AlphaNum12", [
-        ["assetCode", xdr2.lookup("AssetCode12")],
-        ["issuer", xdr2.lookup("AccountId")]
+      xdr3.struct("AlphaNum12", [
+        ["assetCode", xdr3.lookup("AssetCode12")],
+        ["issuer", xdr3.lookup("AccountId")]
       ]);
-      xdr2.union("Asset", {
-        switchOn: xdr2.lookup("AssetType"),
+      xdr3.union("Asset", {
+        switchOn: xdr3.lookup("AssetType"),
         switchName: "type",
         switches: [
-          ["assetTypeNative", xdr2.void()],
+          ["assetTypeNative", xdr3.void()],
           ["assetTypeCreditAlphanum4", "alphaNum4"],
           ["assetTypeCreditAlphanum12", "alphaNum12"]
         ],
         arms: {
-          alphaNum4: xdr2.lookup("AlphaNum4"),
-          alphaNum12: xdr2.lookup("AlphaNum12")
+          alphaNum4: xdr3.lookup("AlphaNum4"),
+          alphaNum12: xdr3.lookup("AlphaNum12")
         }
       });
-      xdr2.struct("Price", [
-        ["n", xdr2.lookup("Int32")],
-        ["d", xdr2.lookup("Int32")]
+      xdr3.struct("Price", [
+        ["n", xdr3.lookup("Int32")],
+        ["d", xdr3.lookup("Int32")]
       ]);
-      xdr2.struct("Liabilities", [
-        ["buying", xdr2.lookup("Int64")],
-        ["selling", xdr2.lookup("Int64")]
+      xdr3.struct("Liabilities", [
+        ["buying", xdr3.lookup("Int64")],
+        ["selling", xdr3.lookup("Int64")]
       ]);
-      xdr2.enum("ThresholdIndices", {
+      xdr3.enum("ThresholdIndices", {
         thresholdMasterWeight: 0,
         thresholdLow: 1,
         thresholdMed: 2,
         thresholdHigh: 3
       });
-      xdr2.enum("LedgerEntryType", {
+      xdr3.enum("LedgerEntryType", {
         account: 0,
         trustline: 1,
         offer: 2,
@@ -119047,189 +119047,189 @@ var init_curr_generated = __esm({
         configSetting: 8,
         ttl: 9
       });
-      xdr2.struct("Signer", [
-        ["key", xdr2.lookup("SignerKey")],
-        ["weight", xdr2.lookup("Uint32")]
+      xdr3.struct("Signer", [
+        ["key", xdr3.lookup("SignerKey")],
+        ["weight", xdr3.lookup("Uint32")]
       ]);
-      xdr2.enum("AccountFlags", {
+      xdr3.enum("AccountFlags", {
         authRequiredFlag: 1,
         authRevocableFlag: 2,
         authImmutableFlag: 4,
         authClawbackEnabledFlag: 8
       });
-      xdr2.const("MASK_ACCOUNT_FLAGS", 7);
-      xdr2.const("MASK_ACCOUNT_FLAGS_V17", 15);
-      xdr2.const("MAX_SIGNERS", 20);
-      xdr2.typedef("SponsorshipDescriptor", xdr2.option(xdr2.lookup("AccountId")));
-      xdr2.struct("AccountEntryExtensionV3", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["seqLedger", xdr2.lookup("Uint32")],
-        ["seqTime", xdr2.lookup("TimePoint")]
+      xdr3.const("MASK_ACCOUNT_FLAGS", 7);
+      xdr3.const("MASK_ACCOUNT_FLAGS_V17", 15);
+      xdr3.const("MAX_SIGNERS", 20);
+      xdr3.typedef("SponsorshipDescriptor", xdr3.option(xdr3.lookup("AccountId")));
+      xdr3.struct("AccountEntryExtensionV3", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["seqLedger", xdr3.lookup("Uint32")],
+        ["seqTime", xdr3.lookup("TimePoint")]
       ]);
-      xdr2.union("AccountEntryExtensionV2Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("AccountEntryExtensionV2Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [3, "v3"]
         ],
         arms: {
-          v3: xdr2.lookup("AccountEntryExtensionV3")
+          v3: xdr3.lookup("AccountEntryExtensionV3")
         }
       });
-      xdr2.struct("AccountEntryExtensionV2", [
-        ["numSponsored", xdr2.lookup("Uint32")],
-        ["numSponsoring", xdr2.lookup("Uint32")],
+      xdr3.struct("AccountEntryExtensionV2", [
+        ["numSponsored", xdr3.lookup("Uint32")],
+        ["numSponsoring", xdr3.lookup("Uint32")],
         [
           "signerSponsoringIDs",
-          xdr2.varArray(
-            xdr2.lookup("SponsorshipDescriptor"),
-            xdr2.lookup("MAX_SIGNERS")
+          xdr3.varArray(
+            xdr3.lookup("SponsorshipDescriptor"),
+            xdr3.lookup("MAX_SIGNERS")
           )
         ],
-        ["ext", xdr2.lookup("AccountEntryExtensionV2Ext")]
+        ["ext", xdr3.lookup("AccountEntryExtensionV2Ext")]
       ]);
-      xdr2.union("AccountEntryExtensionV1Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("AccountEntryExtensionV1Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [2, "v2"]
         ],
         arms: {
-          v2: xdr2.lookup("AccountEntryExtensionV2")
+          v2: xdr3.lookup("AccountEntryExtensionV2")
         }
       });
-      xdr2.struct("AccountEntryExtensionV1", [
-        ["liabilities", xdr2.lookup("Liabilities")],
-        ["ext", xdr2.lookup("AccountEntryExtensionV1Ext")]
+      xdr3.struct("AccountEntryExtensionV1", [
+        ["liabilities", xdr3.lookup("Liabilities")],
+        ["ext", xdr3.lookup("AccountEntryExtensionV1Ext")]
       ]);
-      xdr2.union("AccountEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("AccountEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("AccountEntryExtensionV1")
+          v1: xdr3.lookup("AccountEntryExtensionV1")
         }
       });
-      xdr2.struct("AccountEntry", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["balance", xdr2.lookup("Int64")],
-        ["seqNum", xdr2.lookup("SequenceNumber")],
-        ["numSubEntries", xdr2.lookup("Uint32")],
-        ["inflationDest", xdr2.option(xdr2.lookup("AccountId"))],
-        ["flags", xdr2.lookup("Uint32")],
-        ["homeDomain", xdr2.lookup("String32")],
-        ["thresholds", xdr2.lookup("Thresholds")],
-        ["signers", xdr2.varArray(xdr2.lookup("Signer"), xdr2.lookup("MAX_SIGNERS"))],
-        ["ext", xdr2.lookup("AccountEntryExt")]
+      xdr3.struct("AccountEntry", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["balance", xdr3.lookup("Int64")],
+        ["seqNum", xdr3.lookup("SequenceNumber")],
+        ["numSubEntries", xdr3.lookup("Uint32")],
+        ["inflationDest", xdr3.option(xdr3.lookup("AccountId"))],
+        ["flags", xdr3.lookup("Uint32")],
+        ["homeDomain", xdr3.lookup("String32")],
+        ["thresholds", xdr3.lookup("Thresholds")],
+        ["signers", xdr3.varArray(xdr3.lookup("Signer"), xdr3.lookup("MAX_SIGNERS"))],
+        ["ext", xdr3.lookup("AccountEntryExt")]
       ]);
-      xdr2.enum("TrustLineFlags", {
+      xdr3.enum("TrustLineFlags", {
         authorizedFlag: 1,
         authorizedToMaintainLiabilitiesFlag: 2,
         trustlineClawbackEnabledFlag: 4
       });
-      xdr2.const("MASK_TRUSTLINE_FLAGS", 1);
-      xdr2.const("MASK_TRUSTLINE_FLAGS_V13", 3);
-      xdr2.const("MASK_TRUSTLINE_FLAGS_V17", 7);
-      xdr2.enum("LiquidityPoolType", {
+      xdr3.const("MASK_TRUSTLINE_FLAGS", 1);
+      xdr3.const("MASK_TRUSTLINE_FLAGS_V13", 3);
+      xdr3.const("MASK_TRUSTLINE_FLAGS_V17", 7);
+      xdr3.enum("LiquidityPoolType", {
         liquidityPoolConstantProduct: 0
       });
-      xdr2.union("TrustLineAsset", {
-        switchOn: xdr2.lookup("AssetType"),
+      xdr3.union("TrustLineAsset", {
+        switchOn: xdr3.lookup("AssetType"),
         switchName: "type",
         switches: [
-          ["assetTypeNative", xdr2.void()],
+          ["assetTypeNative", xdr3.void()],
           ["assetTypeCreditAlphanum4", "alphaNum4"],
           ["assetTypeCreditAlphanum12", "alphaNum12"],
           ["assetTypePoolShare", "liquidityPoolId"]
         ],
         arms: {
-          alphaNum4: xdr2.lookup("AlphaNum4"),
-          alphaNum12: xdr2.lookup("AlphaNum12"),
-          liquidityPoolId: xdr2.lookup("PoolId")
+          alphaNum4: xdr3.lookup("AlphaNum4"),
+          alphaNum12: xdr3.lookup("AlphaNum12"),
+          liquidityPoolId: xdr3.lookup("PoolId")
         }
       });
-      xdr2.union("TrustLineEntryExtensionV2Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("TrustLineEntryExtensionV2Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("TrustLineEntryExtensionV2", [
-        ["liquidityPoolUseCount", xdr2.lookup("Int32")],
-        ["ext", xdr2.lookup("TrustLineEntryExtensionV2Ext")]
+      xdr3.struct("TrustLineEntryExtensionV2", [
+        ["liquidityPoolUseCount", xdr3.lookup("Int32")],
+        ["ext", xdr3.lookup("TrustLineEntryExtensionV2Ext")]
       ]);
-      xdr2.union("TrustLineEntryV1Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("TrustLineEntryV1Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [2, "v2"]
         ],
         arms: {
-          v2: xdr2.lookup("TrustLineEntryExtensionV2")
+          v2: xdr3.lookup("TrustLineEntryExtensionV2")
         }
       });
-      xdr2.struct("TrustLineEntryV1", [
-        ["liabilities", xdr2.lookup("Liabilities")],
-        ["ext", xdr2.lookup("TrustLineEntryV1Ext")]
+      xdr3.struct("TrustLineEntryV1", [
+        ["liabilities", xdr3.lookup("Liabilities")],
+        ["ext", xdr3.lookup("TrustLineEntryV1Ext")]
       ]);
-      xdr2.union("TrustLineEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("TrustLineEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("TrustLineEntryV1")
+          v1: xdr3.lookup("TrustLineEntryV1")
         }
       });
-      xdr2.struct("TrustLineEntry", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["asset", xdr2.lookup("TrustLineAsset")],
-        ["balance", xdr2.lookup("Int64")],
-        ["limit", xdr2.lookup("Int64")],
-        ["flags", xdr2.lookup("Uint32")],
-        ["ext", xdr2.lookup("TrustLineEntryExt")]
+      xdr3.struct("TrustLineEntry", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["asset", xdr3.lookup("TrustLineAsset")],
+        ["balance", xdr3.lookup("Int64")],
+        ["limit", xdr3.lookup("Int64")],
+        ["flags", xdr3.lookup("Uint32")],
+        ["ext", xdr3.lookup("TrustLineEntryExt")]
       ]);
-      xdr2.enum("OfferEntryFlags", {
+      xdr3.enum("OfferEntryFlags", {
         passiveFlag: 1
       });
-      xdr2.const("MASK_OFFERENTRY_FLAGS", 1);
-      xdr2.union("OfferEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.const("MASK_OFFERENTRY_FLAGS", 1);
+      xdr3.union("OfferEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("OfferEntry", [
-        ["sellerId", xdr2.lookup("AccountId")],
-        ["offerId", xdr2.lookup("Int64")],
-        ["selling", xdr2.lookup("Asset")],
-        ["buying", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")],
-        ["price", xdr2.lookup("Price")],
-        ["flags", xdr2.lookup("Uint32")],
-        ["ext", xdr2.lookup("OfferEntryExt")]
+      xdr3.struct("OfferEntry", [
+        ["sellerId", xdr3.lookup("AccountId")],
+        ["offerId", xdr3.lookup("Int64")],
+        ["selling", xdr3.lookup("Asset")],
+        ["buying", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")],
+        ["price", xdr3.lookup("Price")],
+        ["flags", xdr3.lookup("Uint32")],
+        ["ext", xdr3.lookup("OfferEntryExt")]
       ]);
-      xdr2.union("DataEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("DataEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("DataEntry", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["dataName", xdr2.lookup("String64")],
-        ["dataValue", xdr2.lookup("DataValue")],
-        ["ext", xdr2.lookup("DataEntryExt")]
+      xdr3.struct("DataEntry", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["dataName", xdr3.lookup("String64")],
+        ["dataValue", xdr3.lookup("DataValue")],
+        ["ext", xdr3.lookup("DataEntryExt")]
       ]);
-      xdr2.enum("ClaimPredicateType", {
+      xdr3.enum("ClaimPredicateType", {
         claimPredicateUnconditional: 0,
         claimPredicateAnd: 1,
         claimPredicateOr: 2,
@@ -119237,11 +119237,11 @@ var init_curr_generated = __esm({
         claimPredicateBeforeAbsoluteTime: 4,
         claimPredicateBeforeRelativeTime: 5
       });
-      xdr2.union("ClaimPredicate", {
-        switchOn: xdr2.lookup("ClaimPredicateType"),
+      xdr3.union("ClaimPredicate", {
+        switchOn: xdr3.lookup("ClaimPredicateType"),
         switchName: "type",
         switches: [
-          ["claimPredicateUnconditional", xdr2.void()],
+          ["claimPredicateUnconditional", xdr3.void()],
           ["claimPredicateAnd", "andPredicates"],
           ["claimPredicateOr", "orPredicates"],
           ["claimPredicateNot", "notPredicate"],
@@ -119249,144 +119249,144 @@ var init_curr_generated = __esm({
           ["claimPredicateBeforeRelativeTime", "relBefore"]
         ],
         arms: {
-          andPredicates: xdr2.varArray(xdr2.lookup("ClaimPredicate"), 2),
-          orPredicates: xdr2.varArray(xdr2.lookup("ClaimPredicate"), 2),
-          notPredicate: xdr2.option(xdr2.lookup("ClaimPredicate")),
-          absBefore: xdr2.lookup("Int64"),
-          relBefore: xdr2.lookup("Int64")
+          andPredicates: xdr3.varArray(xdr3.lookup("ClaimPredicate"), 2),
+          orPredicates: xdr3.varArray(xdr3.lookup("ClaimPredicate"), 2),
+          notPredicate: xdr3.option(xdr3.lookup("ClaimPredicate")),
+          absBefore: xdr3.lookup("Int64"),
+          relBefore: xdr3.lookup("Int64")
         }
       });
-      xdr2.enum("ClaimantType", {
+      xdr3.enum("ClaimantType", {
         claimantTypeV0: 0
       });
-      xdr2.struct("ClaimantV0", [
-        ["destination", xdr2.lookup("AccountId")],
-        ["predicate", xdr2.lookup("ClaimPredicate")]
+      xdr3.struct("ClaimantV0", [
+        ["destination", xdr3.lookup("AccountId")],
+        ["predicate", xdr3.lookup("ClaimPredicate")]
       ]);
-      xdr2.union("Claimant", {
-        switchOn: xdr2.lookup("ClaimantType"),
+      xdr3.union("Claimant", {
+        switchOn: xdr3.lookup("ClaimantType"),
         switchName: "type",
         switches: [["claimantTypeV0", "v0"]],
         arms: {
-          v0: xdr2.lookup("ClaimantV0")
+          v0: xdr3.lookup("ClaimantV0")
         }
       });
-      xdr2.enum("ClaimableBalanceFlags", {
+      xdr3.enum("ClaimableBalanceFlags", {
         claimableBalanceClawbackEnabledFlag: 1
       });
-      xdr2.const("MASK_CLAIMABLE_BALANCE_FLAGS", 1);
-      xdr2.union("ClaimableBalanceEntryExtensionV1Ext", {
-        switchOn: xdr2.int(),
+      xdr3.const("MASK_CLAIMABLE_BALANCE_FLAGS", 1);
+      xdr3.union("ClaimableBalanceEntryExtensionV1Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("ClaimableBalanceEntryExtensionV1", [
-        ["ext", xdr2.lookup("ClaimableBalanceEntryExtensionV1Ext")],
-        ["flags", xdr2.lookup("Uint32")]
+      xdr3.struct("ClaimableBalanceEntryExtensionV1", [
+        ["ext", xdr3.lookup("ClaimableBalanceEntryExtensionV1Ext")],
+        ["flags", xdr3.lookup("Uint32")]
       ]);
-      xdr2.union("ClaimableBalanceEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("ClaimableBalanceEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("ClaimableBalanceEntryExtensionV1")
+          v1: xdr3.lookup("ClaimableBalanceEntryExtensionV1")
         }
       });
-      xdr2.struct("ClaimableBalanceEntry", [
-        ["balanceId", xdr2.lookup("ClaimableBalanceId")],
-        ["claimants", xdr2.varArray(xdr2.lookup("Claimant"), 10)],
-        ["asset", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")],
-        ["ext", xdr2.lookup("ClaimableBalanceEntryExt")]
+      xdr3.struct("ClaimableBalanceEntry", [
+        ["balanceId", xdr3.lookup("ClaimableBalanceId")],
+        ["claimants", xdr3.varArray(xdr3.lookup("Claimant"), 10)],
+        ["asset", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")],
+        ["ext", xdr3.lookup("ClaimableBalanceEntryExt")]
       ]);
-      xdr2.struct("LiquidityPoolConstantProductParameters", [
-        ["assetA", xdr2.lookup("Asset")],
-        ["assetB", xdr2.lookup("Asset")],
-        ["fee", xdr2.lookup("Int32")]
+      xdr3.struct("LiquidityPoolConstantProductParameters", [
+        ["assetA", xdr3.lookup("Asset")],
+        ["assetB", xdr3.lookup("Asset")],
+        ["fee", xdr3.lookup("Int32")]
       ]);
-      xdr2.struct("LiquidityPoolEntryConstantProduct", [
-        ["params", xdr2.lookup("LiquidityPoolConstantProductParameters")],
-        ["reserveA", xdr2.lookup("Int64")],
-        ["reserveB", xdr2.lookup("Int64")],
-        ["totalPoolShares", xdr2.lookup("Int64")],
-        ["poolSharesTrustLineCount", xdr2.lookup("Int64")]
+      xdr3.struct("LiquidityPoolEntryConstantProduct", [
+        ["params", xdr3.lookup("LiquidityPoolConstantProductParameters")],
+        ["reserveA", xdr3.lookup("Int64")],
+        ["reserveB", xdr3.lookup("Int64")],
+        ["totalPoolShares", xdr3.lookup("Int64")],
+        ["poolSharesTrustLineCount", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("LiquidityPoolEntryBody", {
-        switchOn: xdr2.lookup("LiquidityPoolType"),
+      xdr3.union("LiquidityPoolEntryBody", {
+        switchOn: xdr3.lookup("LiquidityPoolType"),
         switchName: "type",
         switches: [["liquidityPoolConstantProduct", "constantProduct"]],
         arms: {
-          constantProduct: xdr2.lookup("LiquidityPoolEntryConstantProduct")
+          constantProduct: xdr3.lookup("LiquidityPoolEntryConstantProduct")
         }
       });
-      xdr2.struct("LiquidityPoolEntry", [
-        ["liquidityPoolId", xdr2.lookup("PoolId")],
-        ["body", xdr2.lookup("LiquidityPoolEntryBody")]
+      xdr3.struct("LiquidityPoolEntry", [
+        ["liquidityPoolId", xdr3.lookup("PoolId")],
+        ["body", xdr3.lookup("LiquidityPoolEntryBody")]
       ]);
-      xdr2.enum("ContractDataDurability", {
+      xdr3.enum("ContractDataDurability", {
         temporary: 0,
         persistent: 1
       });
-      xdr2.struct("ContractDataEntry", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["contract", xdr2.lookup("ScAddress")],
-        ["key", xdr2.lookup("ScVal")],
-        ["durability", xdr2.lookup("ContractDataDurability")],
-        ["val", xdr2.lookup("ScVal")]
+      xdr3.struct("ContractDataEntry", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["contract", xdr3.lookup("ScAddress")],
+        ["key", xdr3.lookup("ScVal")],
+        ["durability", xdr3.lookup("ContractDataDurability")],
+        ["val", xdr3.lookup("ScVal")]
       ]);
-      xdr2.struct("ContractCodeCostInputs", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["nInstructions", xdr2.lookup("Uint32")],
-        ["nFunctions", xdr2.lookup("Uint32")],
-        ["nGlobals", xdr2.lookup("Uint32")],
-        ["nTableEntries", xdr2.lookup("Uint32")],
-        ["nTypes", xdr2.lookup("Uint32")],
-        ["nDataSegments", xdr2.lookup("Uint32")],
-        ["nElemSegments", xdr2.lookup("Uint32")],
-        ["nImports", xdr2.lookup("Uint32")],
-        ["nExports", xdr2.lookup("Uint32")],
-        ["nDataSegmentBytes", xdr2.lookup("Uint32")]
+      xdr3.struct("ContractCodeCostInputs", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["nInstructions", xdr3.lookup("Uint32")],
+        ["nFunctions", xdr3.lookup("Uint32")],
+        ["nGlobals", xdr3.lookup("Uint32")],
+        ["nTableEntries", xdr3.lookup("Uint32")],
+        ["nTypes", xdr3.lookup("Uint32")],
+        ["nDataSegments", xdr3.lookup("Uint32")],
+        ["nElemSegments", xdr3.lookup("Uint32")],
+        ["nImports", xdr3.lookup("Uint32")],
+        ["nExports", xdr3.lookup("Uint32")],
+        ["nDataSegmentBytes", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ContractCodeEntryV1", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["costInputs", xdr2.lookup("ContractCodeCostInputs")]
+      xdr3.struct("ContractCodeEntryV1", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["costInputs", xdr3.lookup("ContractCodeCostInputs")]
       ]);
-      xdr2.union("ContractCodeEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("ContractCodeEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("ContractCodeEntryV1")
+          v1: xdr3.lookup("ContractCodeEntryV1")
         }
       });
-      xdr2.struct("ContractCodeEntry", [
-        ["ext", xdr2.lookup("ContractCodeEntryExt")],
-        ["hash", xdr2.lookup("Hash")],
-        ["code", xdr2.varOpaque()]
+      xdr3.struct("ContractCodeEntry", [
+        ["ext", xdr3.lookup("ContractCodeEntryExt")],
+        ["hash", xdr3.lookup("Hash")],
+        ["code", xdr3.varOpaque()]
       ]);
-      xdr2.struct("TtlEntry", [
-        ["keyHash", xdr2.lookup("Hash")],
-        ["liveUntilLedgerSeq", xdr2.lookup("Uint32")]
+      xdr3.struct("TtlEntry", [
+        ["keyHash", xdr3.lookup("Hash")],
+        ["liveUntilLedgerSeq", xdr3.lookup("Uint32")]
       ]);
-      xdr2.union("LedgerEntryExtensionV1Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerEntryExtensionV1Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("LedgerEntryExtensionV1", [
-        ["sponsoringId", xdr2.lookup("SponsorshipDescriptor")],
-        ["ext", xdr2.lookup("LedgerEntryExtensionV1Ext")]
+      xdr3.struct("LedgerEntryExtensionV1", [
+        ["sponsoringId", xdr3.lookup("SponsorshipDescriptor")],
+        ["ext", xdr3.lookup("LedgerEntryExtensionV1Ext")]
       ]);
-      xdr2.union("LedgerEntryData", {
-        switchOn: xdr2.lookup("LedgerEntryType"),
+      xdr3.union("LedgerEntryData", {
+        switchOn: xdr3.lookup("LedgerEntryType"),
         switchName: "type",
         switches: [
           ["account", "account"],
@@ -119401,65 +119401,65 @@ var init_curr_generated = __esm({
           ["ttl", "ttl"]
         ],
         arms: {
-          account: xdr2.lookup("AccountEntry"),
-          trustLine: xdr2.lookup("TrustLineEntry"),
-          offer: xdr2.lookup("OfferEntry"),
-          data: xdr2.lookup("DataEntry"),
-          claimableBalance: xdr2.lookup("ClaimableBalanceEntry"),
-          liquidityPool: xdr2.lookup("LiquidityPoolEntry"),
-          contractData: xdr2.lookup("ContractDataEntry"),
-          contractCode: xdr2.lookup("ContractCodeEntry"),
-          configSetting: xdr2.lookup("ConfigSettingEntry"),
-          ttl: xdr2.lookup("TtlEntry")
+          account: xdr3.lookup("AccountEntry"),
+          trustLine: xdr3.lookup("TrustLineEntry"),
+          offer: xdr3.lookup("OfferEntry"),
+          data: xdr3.lookup("DataEntry"),
+          claimableBalance: xdr3.lookup("ClaimableBalanceEntry"),
+          liquidityPool: xdr3.lookup("LiquidityPoolEntry"),
+          contractData: xdr3.lookup("ContractDataEntry"),
+          contractCode: xdr3.lookup("ContractCodeEntry"),
+          configSetting: xdr3.lookup("ConfigSettingEntry"),
+          ttl: xdr3.lookup("TtlEntry")
         }
       });
-      xdr2.union("LedgerEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("LedgerEntryExtensionV1")
+          v1: xdr3.lookup("LedgerEntryExtensionV1")
         }
       });
-      xdr2.struct("LedgerEntry", [
-        ["lastModifiedLedgerSeq", xdr2.lookup("Uint32")],
-        ["data", xdr2.lookup("LedgerEntryData")],
-        ["ext", xdr2.lookup("LedgerEntryExt")]
+      xdr3.struct("LedgerEntry", [
+        ["lastModifiedLedgerSeq", xdr3.lookup("Uint32")],
+        ["data", xdr3.lookup("LedgerEntryData")],
+        ["ext", xdr3.lookup("LedgerEntryExt")]
       ]);
-      xdr2.struct("LedgerKeyAccount", [["accountId", xdr2.lookup("AccountId")]]);
-      xdr2.struct("LedgerKeyTrustLine", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["asset", xdr2.lookup("TrustLineAsset")]
+      xdr3.struct("LedgerKeyAccount", [["accountId", xdr3.lookup("AccountId")]]);
+      xdr3.struct("LedgerKeyTrustLine", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["asset", xdr3.lookup("TrustLineAsset")]
       ]);
-      xdr2.struct("LedgerKeyOffer", [
-        ["sellerId", xdr2.lookup("AccountId")],
-        ["offerId", xdr2.lookup("Int64")]
+      xdr3.struct("LedgerKeyOffer", [
+        ["sellerId", xdr3.lookup("AccountId")],
+        ["offerId", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("LedgerKeyData", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["dataName", xdr2.lookup("String64")]
+      xdr3.struct("LedgerKeyData", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["dataName", xdr3.lookup("String64")]
       ]);
-      xdr2.struct("LedgerKeyClaimableBalance", [
-        ["balanceId", xdr2.lookup("ClaimableBalanceId")]
+      xdr3.struct("LedgerKeyClaimableBalance", [
+        ["balanceId", xdr3.lookup("ClaimableBalanceId")]
       ]);
-      xdr2.struct("LedgerKeyLiquidityPool", [
-        ["liquidityPoolId", xdr2.lookup("PoolId")]
+      xdr3.struct("LedgerKeyLiquidityPool", [
+        ["liquidityPoolId", xdr3.lookup("PoolId")]
       ]);
-      xdr2.struct("LedgerKeyContractData", [
-        ["contract", xdr2.lookup("ScAddress")],
-        ["key", xdr2.lookup("ScVal")],
-        ["durability", xdr2.lookup("ContractDataDurability")]
+      xdr3.struct("LedgerKeyContractData", [
+        ["contract", xdr3.lookup("ScAddress")],
+        ["key", xdr3.lookup("ScVal")],
+        ["durability", xdr3.lookup("ContractDataDurability")]
       ]);
-      xdr2.struct("LedgerKeyContractCode", [["hash", xdr2.lookup("Hash")]]);
-      xdr2.struct("LedgerKeyConfigSetting", [
-        ["configSettingId", xdr2.lookup("ConfigSettingId")]
+      xdr3.struct("LedgerKeyContractCode", [["hash", xdr3.lookup("Hash")]]);
+      xdr3.struct("LedgerKeyConfigSetting", [
+        ["configSettingId", xdr3.lookup("ConfigSettingId")]
       ]);
-      xdr2.struct("LedgerKeyTtl", [["keyHash", xdr2.lookup("Hash")]]);
-      xdr2.union("LedgerKey", {
-        switchOn: xdr2.lookup("LedgerEntryType"),
+      xdr3.struct("LedgerKeyTtl", [["keyHash", xdr3.lookup("Hash")]]);
+      xdr3.union("LedgerKey", {
+        switchOn: xdr3.lookup("LedgerEntryType"),
         switchName: "type",
         switches: [
           ["account", "account"],
@@ -119474,19 +119474,19 @@ var init_curr_generated = __esm({
           ["ttl", "ttl"]
         ],
         arms: {
-          account: xdr2.lookup("LedgerKeyAccount"),
-          trustLine: xdr2.lookup("LedgerKeyTrustLine"),
-          offer: xdr2.lookup("LedgerKeyOffer"),
-          data: xdr2.lookup("LedgerKeyData"),
-          claimableBalance: xdr2.lookup("LedgerKeyClaimableBalance"),
-          liquidityPool: xdr2.lookup("LedgerKeyLiquidityPool"),
-          contractData: xdr2.lookup("LedgerKeyContractData"),
-          contractCode: xdr2.lookup("LedgerKeyContractCode"),
-          configSetting: xdr2.lookup("LedgerKeyConfigSetting"),
-          ttl: xdr2.lookup("LedgerKeyTtl")
+          account: xdr3.lookup("LedgerKeyAccount"),
+          trustLine: xdr3.lookup("LedgerKeyTrustLine"),
+          offer: xdr3.lookup("LedgerKeyOffer"),
+          data: xdr3.lookup("LedgerKeyData"),
+          claimableBalance: xdr3.lookup("LedgerKeyClaimableBalance"),
+          liquidityPool: xdr3.lookup("LedgerKeyLiquidityPool"),
+          contractData: xdr3.lookup("LedgerKeyContractData"),
+          contractCode: xdr3.lookup("LedgerKeyContractCode"),
+          configSetting: xdr3.lookup("LedgerKeyConfigSetting"),
+          ttl: xdr3.lookup("LedgerKeyTtl")
         }
       });
-      xdr2.enum("EnvelopeType", {
+      xdr3.enum("EnvelopeType", {
         envelopeTypeTxV0: 0,
         envelopeTypeScp: 1,
         envelopeTypeTx: 2,
@@ -119499,38 +119499,38 @@ var init_curr_generated = __esm({
         envelopeTypeSorobanAuthorization: 9,
         envelopeTypeSorobanAuthorizationWithAddress: 10
       });
-      xdr2.enum("BucketListType", {
+      xdr3.enum("BucketListType", {
         live: 0,
         hotArchive: 1
       });
-      xdr2.enum("BucketEntryType", {
+      xdr3.enum("BucketEntryType", {
         metaentry: -1,
         liveentry: 0,
         deadentry: 1,
         initentry: 2
       });
-      xdr2.enum("HotArchiveBucketEntryType", {
+      xdr3.enum("HotArchiveBucketEntryType", {
         hotArchiveMetaentry: -1,
         hotArchiveArchived: 0,
         hotArchiveLive: 1
       });
-      xdr2.union("BucketMetadataExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("BucketMetadataExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "bucketListType"]
         ],
         arms: {
-          bucketListType: xdr2.lookup("BucketListType")
+          bucketListType: xdr3.lookup("BucketListType")
         }
       });
-      xdr2.struct("BucketMetadata", [
-        ["ledgerVersion", xdr2.lookup("Uint32")],
-        ["ext", xdr2.lookup("BucketMetadataExt")]
+      xdr3.struct("BucketMetadata", [
+        ["ledgerVersion", xdr3.lookup("Uint32")],
+        ["ext", xdr3.lookup("BucketMetadataExt")]
       ]);
-      xdr2.union("BucketEntry", {
-        switchOn: xdr2.lookup("BucketEntryType"),
+      xdr3.union("BucketEntry", {
+        switchOn: xdr3.lookup("BucketEntryType"),
         switchName: "type",
         switches: [
           ["liveentry", "liveEntry"],
@@ -119539,13 +119539,13 @@ var init_curr_generated = __esm({
           ["metaentry", "metaEntry"]
         ],
         arms: {
-          liveEntry: xdr2.lookup("LedgerEntry"),
-          deadEntry: xdr2.lookup("LedgerKey"),
-          metaEntry: xdr2.lookup("BucketMetadata")
+          liveEntry: xdr3.lookup("LedgerEntry"),
+          deadEntry: xdr3.lookup("LedgerKey"),
+          metaEntry: xdr3.lookup("BucketMetadata")
         }
       });
-      xdr2.union("HotArchiveBucketEntry", {
-        switchOn: xdr2.lookup("HotArchiveBucketEntryType"),
+      xdr3.union("HotArchiveBucketEntry", {
+        switchOn: xdr3.lookup("HotArchiveBucketEntryType"),
         switchName: "type",
         switches: [
           ["hotArchiveArchived", "archivedEntry"],
@@ -119553,91 +119553,91 @@ var init_curr_generated = __esm({
           ["hotArchiveMetaentry", "metaEntry"]
         ],
         arms: {
-          archivedEntry: xdr2.lookup("LedgerEntry"),
-          key: xdr2.lookup("LedgerKey"),
-          metaEntry: xdr2.lookup("BucketMetadata")
+          archivedEntry: xdr3.lookup("LedgerEntry"),
+          key: xdr3.lookup("LedgerKey"),
+          metaEntry: xdr3.lookup("BucketMetadata")
         }
       });
-      xdr2.typedef("UpgradeType", xdr2.varOpaque(128));
-      xdr2.enum("StellarValueType", {
+      xdr3.typedef("UpgradeType", xdr3.varOpaque(128));
+      xdr3.enum("StellarValueType", {
         stellarValueBasic: 0,
         stellarValueSigned: 1,
         stellarValueEmptyTxSet: 2
       });
-      xdr2.struct("LedgerCloseValueSignature", [
-        ["nodeId", xdr2.lookup("NodeId")],
-        ["signature", xdr2.lookup("Signature")]
+      xdr3.struct("LedgerCloseValueSignature", [
+        ["nodeId", xdr3.lookup("NodeId")],
+        ["signature", xdr3.lookup("Signature")]
       ]);
-      xdr2.struct("StellarValueProposedValue", [
-        ["txSetHash", xdr2.lookup("Hash")],
-        ["previousLedgerHash", xdr2.lookup("Hash")],
-        ["previousLedgerVersion", xdr2.lookup("Uint32")],
-        ["lcValueSignature", xdr2.lookup("LedgerCloseValueSignature")]
+      xdr3.struct("StellarValueProposedValue", [
+        ["txSetHash", xdr3.lookup("Hash")],
+        ["previousLedgerHash", xdr3.lookup("Hash")],
+        ["previousLedgerVersion", xdr3.lookup("Uint32")],
+        ["lcValueSignature", xdr3.lookup("LedgerCloseValueSignature")]
       ]);
-      xdr2.union("StellarValueExt", {
-        switchOn: xdr2.lookup("StellarValueType"),
+      xdr3.union("StellarValueExt", {
+        switchOn: xdr3.lookup("StellarValueType"),
         switchName: "v",
         switches: [
-          ["stellarValueBasic", xdr2.void()],
+          ["stellarValueBasic", xdr3.void()],
           ["stellarValueSigned", "lcValueSignature"],
           ["stellarValueEmptyTxSet", "proposedValue"]
         ],
         arms: {
-          lcValueSignature: xdr2.lookup("LedgerCloseValueSignature"),
-          proposedValue: xdr2.lookup("StellarValueProposedValue")
+          lcValueSignature: xdr3.lookup("LedgerCloseValueSignature"),
+          proposedValue: xdr3.lookup("StellarValueProposedValue")
         }
       });
-      xdr2.struct("StellarValue", [
-        ["txSetHash", xdr2.lookup("Hash")],
-        ["closeTime", xdr2.lookup("TimePoint")],
-        ["upgrades", xdr2.varArray(xdr2.lookup("UpgradeType"), 6)],
-        ["ext", xdr2.lookup("StellarValueExt")]
+      xdr3.struct("StellarValue", [
+        ["txSetHash", xdr3.lookup("Hash")],
+        ["closeTime", xdr3.lookup("TimePoint")],
+        ["upgrades", xdr3.varArray(xdr3.lookup("UpgradeType"), 6)],
+        ["ext", xdr3.lookup("StellarValueExt")]
       ]);
-      xdr2.const("MASK_LEDGER_HEADER_FLAGS", 7);
-      xdr2.enum("LedgerHeaderFlags", {
+      xdr3.const("MASK_LEDGER_HEADER_FLAGS", 7);
+      xdr3.enum("LedgerHeaderFlags", {
         disableLiquidityPoolTradingFlag: 1,
         disableLiquidityPoolDepositFlag: 2,
         disableLiquidityPoolWithdrawalFlag: 4
       });
-      xdr2.union("LedgerHeaderExtensionV1Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerHeaderExtensionV1Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("LedgerHeaderExtensionV1", [
-        ["flags", xdr2.lookup("Uint32")],
-        ["ext", xdr2.lookup("LedgerHeaderExtensionV1Ext")]
+      xdr3.struct("LedgerHeaderExtensionV1", [
+        ["flags", xdr3.lookup("Uint32")],
+        ["ext", xdr3.lookup("LedgerHeaderExtensionV1Ext")]
       ]);
-      xdr2.union("LedgerHeaderExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerHeaderExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("LedgerHeaderExtensionV1")
+          v1: xdr3.lookup("LedgerHeaderExtensionV1")
         }
       });
-      xdr2.struct("LedgerHeader", [
-        ["ledgerVersion", xdr2.lookup("Uint32")],
-        ["previousLedgerHash", xdr2.lookup("Hash")],
-        ["scpValue", xdr2.lookup("StellarValue")],
-        ["txSetResultHash", xdr2.lookup("Hash")],
-        ["bucketListHash", xdr2.lookup("Hash")],
-        ["ledgerSeq", xdr2.lookup("Uint32")],
-        ["totalCoins", xdr2.lookup("Int64")],
-        ["feePool", xdr2.lookup("Int64")],
-        ["inflationSeq", xdr2.lookup("Uint32")],
-        ["idPool", xdr2.lookup("Uint64")],
-        ["baseFee", xdr2.lookup("Uint32")],
-        ["baseReserve", xdr2.lookup("Uint32")],
-        ["maxTxSetSize", xdr2.lookup("Uint32")],
-        ["skipList", xdr2.array(xdr2.lookup("Hash"), 4)],
-        ["ext", xdr2.lookup("LedgerHeaderExt")]
+      xdr3.struct("LedgerHeader", [
+        ["ledgerVersion", xdr3.lookup("Uint32")],
+        ["previousLedgerHash", xdr3.lookup("Hash")],
+        ["scpValue", xdr3.lookup("StellarValue")],
+        ["txSetResultHash", xdr3.lookup("Hash")],
+        ["bucketListHash", xdr3.lookup("Hash")],
+        ["ledgerSeq", xdr3.lookup("Uint32")],
+        ["totalCoins", xdr3.lookup("Int64")],
+        ["feePool", xdr3.lookup("Int64")],
+        ["inflationSeq", xdr3.lookup("Uint32")],
+        ["idPool", xdr3.lookup("Uint64")],
+        ["baseFee", xdr3.lookup("Uint32")],
+        ["baseReserve", xdr3.lookup("Uint32")],
+        ["maxTxSetSize", xdr3.lookup("Uint32")],
+        ["skipList", xdr3.array(xdr3.lookup("Hash"), 4)],
+        ["ext", xdr3.lookup("LedgerHeaderExt")]
       ]);
-      xdr2.enum("LedgerUpgradeType", {
+      xdr3.enum("LedgerUpgradeType", {
         ledgerUpgradeVersion: 1,
         ledgerUpgradeBaseFee: 2,
         ledgerUpgradeMaxTxSetSize: 3,
@@ -119646,12 +119646,12 @@ var init_curr_generated = __esm({
         ledgerUpgradeConfig: 6,
         ledgerUpgradeMaxSorobanTxSetSize: 7
       });
-      xdr2.struct("ConfigUpgradeSetKey", [
-        ["contractId", xdr2.lookup("ContractId")],
-        ["contentHash", xdr2.lookup("Hash")]
+      xdr3.struct("ConfigUpgradeSetKey", [
+        ["contractId", xdr3.lookup("ContractId")],
+        ["contentHash", xdr3.lookup("Hash")]
       ]);
-      xdr2.union("LedgerUpgrade", {
-        switchOn: xdr2.lookup("LedgerUpgradeType"),
+      xdr3.union("LedgerUpgrade", {
+        switchOn: xdr3.lookup("LedgerUpgradeType"),
         switchName: "type",
         switches: [
           ["ledgerUpgradeVersion", "newLedgerVersion"],
@@ -119663,149 +119663,149 @@ var init_curr_generated = __esm({
           ["ledgerUpgradeMaxSorobanTxSetSize", "newMaxSorobanTxSetSize"]
         ],
         arms: {
-          newLedgerVersion: xdr2.lookup("Uint32"),
-          newBaseFee: xdr2.lookup("Uint32"),
-          newMaxTxSetSize: xdr2.lookup("Uint32"),
-          newBaseReserve: xdr2.lookup("Uint32"),
-          newFlags: xdr2.lookup("Uint32"),
-          newConfig: xdr2.lookup("ConfigUpgradeSetKey"),
-          newMaxSorobanTxSetSize: xdr2.lookup("Uint32")
+          newLedgerVersion: xdr3.lookup("Uint32"),
+          newBaseFee: xdr3.lookup("Uint32"),
+          newMaxTxSetSize: xdr3.lookup("Uint32"),
+          newBaseReserve: xdr3.lookup("Uint32"),
+          newFlags: xdr3.lookup("Uint32"),
+          newConfig: xdr3.lookup("ConfigUpgradeSetKey"),
+          newMaxSorobanTxSetSize: xdr3.lookup("Uint32")
         }
       });
-      xdr2.struct("ConfigUpgradeSet", [
+      xdr3.struct("ConfigUpgradeSet", [
         [
           "updatedEntry",
-          xdr2.varArray(xdr2.lookup("ConfigSettingEntry"), 2147483647)
+          xdr3.varArray(xdr3.lookup("ConfigSettingEntry"), 2147483647)
         ]
       ]);
-      xdr2.enum("TxSetComponentType", {
+      xdr3.enum("TxSetComponentType", {
         txsetCompTxsMaybeDiscountedFee: 0
       });
-      xdr2.typedef(
+      xdr3.typedef(
         "DependentTxCluster",
-        xdr2.varArray(xdr2.lookup("TransactionEnvelope"), 2147483647)
+        xdr3.varArray(xdr3.lookup("TransactionEnvelope"), 2147483647)
       );
-      xdr2.typedef(
+      xdr3.typedef(
         "ParallelTxExecutionStage",
-        xdr2.varArray(xdr2.lookup("DependentTxCluster"), 2147483647)
+        xdr3.varArray(xdr3.lookup("DependentTxCluster"), 2147483647)
       );
-      xdr2.struct("ParallelTxsComponent", [
-        ["baseFee", xdr2.option(xdr2.lookup("Int64"))],
+      xdr3.struct("ParallelTxsComponent", [
+        ["baseFee", xdr3.option(xdr3.lookup("Int64"))],
         [
           "executionStages",
-          xdr2.varArray(xdr2.lookup("ParallelTxExecutionStage"), 2147483647)
+          xdr3.varArray(xdr3.lookup("ParallelTxExecutionStage"), 2147483647)
         ]
       ]);
-      xdr2.struct("TxSetComponentTxsMaybeDiscountedFee", [
-        ["baseFee", xdr2.option(xdr2.lookup("Int64"))],
-        ["txes", xdr2.varArray(xdr2.lookup("TransactionEnvelope"), 2147483647)]
+      xdr3.struct("TxSetComponentTxsMaybeDiscountedFee", [
+        ["baseFee", xdr3.option(xdr3.lookup("Int64"))],
+        ["txes", xdr3.varArray(xdr3.lookup("TransactionEnvelope"), 2147483647)]
       ]);
-      xdr2.union("TxSetComponent", {
-        switchOn: xdr2.lookup("TxSetComponentType"),
+      xdr3.union("TxSetComponent", {
+        switchOn: xdr3.lookup("TxSetComponentType"),
         switchName: "type",
         switches: [["txsetCompTxsMaybeDiscountedFee", "txsMaybeDiscountedFee"]],
         arms: {
-          txsMaybeDiscountedFee: xdr2.lookup("TxSetComponentTxsMaybeDiscountedFee")
+          txsMaybeDiscountedFee: xdr3.lookup("TxSetComponentTxsMaybeDiscountedFee")
         }
       });
-      xdr2.union("TransactionPhase", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionPhase", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
           [0, "v0Components"],
           [1, "parallelTxsComponent"]
         ],
         arms: {
-          v0Components: xdr2.varArray(xdr2.lookup("TxSetComponent"), 2147483647),
-          parallelTxsComponent: xdr2.lookup("ParallelTxsComponent")
+          v0Components: xdr3.varArray(xdr3.lookup("TxSetComponent"), 2147483647),
+          parallelTxsComponent: xdr3.lookup("ParallelTxsComponent")
         }
       });
-      xdr2.struct("TransactionSet", [
-        ["previousLedgerHash", xdr2.lookup("Hash")],
-        ["txes", xdr2.varArray(xdr2.lookup("TransactionEnvelope"), 2147483647)]
+      xdr3.struct("TransactionSet", [
+        ["previousLedgerHash", xdr3.lookup("Hash")],
+        ["txes", xdr3.varArray(xdr3.lookup("TransactionEnvelope"), 2147483647)]
       ]);
-      xdr2.struct("TransactionSetV1", [
-        ["previousLedgerHash", xdr2.lookup("Hash")],
-        ["phases", xdr2.varArray(xdr2.lookup("TransactionPhase"), 2147483647)]
+      xdr3.struct("TransactionSetV1", [
+        ["previousLedgerHash", xdr3.lookup("Hash")],
+        ["phases", xdr3.varArray(xdr3.lookup("TransactionPhase"), 2147483647)]
       ]);
-      xdr2.union("GeneralizedTransactionSet", {
-        switchOn: xdr2.int(),
+      xdr3.union("GeneralizedTransactionSet", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [[1, "v1TxSet"]],
         arms: {
-          v1TxSet: xdr2.lookup("TransactionSetV1")
+          v1TxSet: xdr3.lookup("TransactionSetV1")
         }
       });
-      xdr2.struct("TransactionResultPair", [
-        ["transactionHash", xdr2.lookup("Hash")],
-        ["result", xdr2.lookup("TransactionResult")]
+      xdr3.struct("TransactionResultPair", [
+        ["transactionHash", xdr3.lookup("Hash")],
+        ["result", xdr3.lookup("TransactionResult")]
       ]);
-      xdr2.struct("TransactionResultSet", [
-        ["results", xdr2.varArray(xdr2.lookup("TransactionResultPair"), 2147483647)]
+      xdr3.struct("TransactionResultSet", [
+        ["results", xdr3.varArray(xdr3.lookup("TransactionResultPair"), 2147483647)]
       ]);
-      xdr2.union("TransactionHistoryEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionHistoryEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "generalizedTxSet"]
         ],
         arms: {
-          generalizedTxSet: xdr2.lookup("GeneralizedTransactionSet")
+          generalizedTxSet: xdr3.lookup("GeneralizedTransactionSet")
         }
       });
-      xdr2.struct("TransactionHistoryEntry", [
-        ["ledgerSeq", xdr2.lookup("Uint32")],
-        ["txSet", xdr2.lookup("TransactionSet")],
-        ["ext", xdr2.lookup("TransactionHistoryEntryExt")]
+      xdr3.struct("TransactionHistoryEntry", [
+        ["ledgerSeq", xdr3.lookup("Uint32")],
+        ["txSet", xdr3.lookup("TransactionSet")],
+        ["ext", xdr3.lookup("TransactionHistoryEntryExt")]
       ]);
-      xdr2.union("TransactionHistoryResultEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionHistoryResultEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("TransactionHistoryResultEntry", [
-        ["ledgerSeq", xdr2.lookup("Uint32")],
-        ["txResultSet", xdr2.lookup("TransactionResultSet")],
-        ["ext", xdr2.lookup("TransactionHistoryResultEntryExt")]
+      xdr3.struct("TransactionHistoryResultEntry", [
+        ["ledgerSeq", xdr3.lookup("Uint32")],
+        ["txResultSet", xdr3.lookup("TransactionResultSet")],
+        ["ext", xdr3.lookup("TransactionHistoryResultEntryExt")]
       ]);
-      xdr2.union("LedgerHeaderHistoryEntryExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerHeaderHistoryEntryExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("LedgerHeaderHistoryEntry", [
-        ["hash", xdr2.lookup("Hash")],
-        ["header", xdr2.lookup("LedgerHeader")],
-        ["ext", xdr2.lookup("LedgerHeaderHistoryEntryExt")]
+      xdr3.struct("LedgerHeaderHistoryEntry", [
+        ["hash", xdr3.lookup("Hash")],
+        ["header", xdr3.lookup("LedgerHeader")],
+        ["ext", xdr3.lookup("LedgerHeaderHistoryEntryExt")]
       ]);
-      xdr2.struct("LedgerScpMessages", [
-        ["ledgerSeq", xdr2.lookup("Uint32")],
-        ["messages", xdr2.varArray(xdr2.lookup("ScpEnvelope"), 2147483647)]
+      xdr3.struct("LedgerScpMessages", [
+        ["ledgerSeq", xdr3.lookup("Uint32")],
+        ["messages", xdr3.varArray(xdr3.lookup("ScpEnvelope"), 2147483647)]
       ]);
-      xdr2.struct("ScpHistoryEntryV0", [
-        ["quorumSets", xdr2.varArray(xdr2.lookup("ScpQuorumSet"), 2147483647)],
-        ["ledgerMessages", xdr2.lookup("LedgerScpMessages")]
+      xdr3.struct("ScpHistoryEntryV0", [
+        ["quorumSets", xdr3.varArray(xdr3.lookup("ScpQuorumSet"), 2147483647)],
+        ["ledgerMessages", xdr3.lookup("LedgerScpMessages")]
       ]);
-      xdr2.union("ScpHistoryEntry", {
-        switchOn: xdr2.int(),
+      xdr3.union("ScpHistoryEntry", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [[0, "v0"]],
         arms: {
-          v0: xdr2.lookup("ScpHistoryEntryV0")
+          v0: xdr3.lookup("ScpHistoryEntryV0")
         }
       });
-      xdr2.enum("LedgerEntryChangeType", {
+      xdr3.enum("LedgerEntryChangeType", {
         ledgerEntryCreated: 0,
         ledgerEntryUpdated: 1,
         ledgerEntryRemoved: 2,
         ledgerEntryState: 3,
         ledgerEntryRestored: 4
       });
-      xdr2.union("LedgerEntryChange", {
-        switchOn: xdr2.lookup("LedgerEntryChangeType"),
+      xdr3.union("LedgerEntryChange", {
+        switchOn: xdr3.lookup("LedgerEntryChangeType"),
         switchName: "type",
         switches: [
           ["ledgerEntryCreated", "created"],
@@ -119815,123 +119815,123 @@ var init_curr_generated = __esm({
           ["ledgerEntryRestored", "restored"]
         ],
         arms: {
-          created: xdr2.lookup("LedgerEntry"),
-          updated: xdr2.lookup("LedgerEntry"),
-          removed: xdr2.lookup("LedgerKey"),
-          state: xdr2.lookup("LedgerEntry"),
-          restored: xdr2.lookup("LedgerEntry")
+          created: xdr3.lookup("LedgerEntry"),
+          updated: xdr3.lookup("LedgerEntry"),
+          removed: xdr3.lookup("LedgerKey"),
+          state: xdr3.lookup("LedgerEntry"),
+          restored: xdr3.lookup("LedgerEntry")
         }
       });
-      xdr2.typedef(
+      xdr3.typedef(
         "LedgerEntryChanges",
-        xdr2.varArray(xdr2.lookup("LedgerEntryChange"), 2147483647)
+        xdr3.varArray(xdr3.lookup("LedgerEntryChange"), 2147483647)
       );
-      xdr2.struct("OperationMeta", [["changes", xdr2.lookup("LedgerEntryChanges")]]);
-      xdr2.struct("TransactionMetaV1", [
-        ["txChanges", xdr2.lookup("LedgerEntryChanges")],
-        ["operations", xdr2.varArray(xdr2.lookup("OperationMeta"), 2147483647)]
+      xdr3.struct("OperationMeta", [["changes", xdr3.lookup("LedgerEntryChanges")]]);
+      xdr3.struct("TransactionMetaV1", [
+        ["txChanges", xdr3.lookup("LedgerEntryChanges")],
+        ["operations", xdr3.varArray(xdr3.lookup("OperationMeta"), 2147483647)]
       ]);
-      xdr2.struct("TransactionMetaV2", [
-        ["txChangesBefore", xdr2.lookup("LedgerEntryChanges")],
-        ["operations", xdr2.varArray(xdr2.lookup("OperationMeta"), 2147483647)],
-        ["txChangesAfter", xdr2.lookup("LedgerEntryChanges")]
+      xdr3.struct("TransactionMetaV2", [
+        ["txChangesBefore", xdr3.lookup("LedgerEntryChanges")],
+        ["operations", xdr3.varArray(xdr3.lookup("OperationMeta"), 2147483647)],
+        ["txChangesAfter", xdr3.lookup("LedgerEntryChanges")]
       ]);
-      xdr2.enum("ContractEventType", {
+      xdr3.enum("ContractEventType", {
         system: 0,
         contract: 1,
         diagnostic: 2
       });
-      xdr2.struct("ContractEventV0", [
-        ["topics", xdr2.varArray(xdr2.lookup("ScVal"), 2147483647)],
-        ["data", xdr2.lookup("ScVal")]
+      xdr3.struct("ContractEventV0", [
+        ["topics", xdr3.varArray(xdr3.lookup("ScVal"), 2147483647)],
+        ["data", xdr3.lookup("ScVal")]
       ]);
-      xdr2.union("ContractEventBody", {
-        switchOn: xdr2.int(),
+      xdr3.union("ContractEventBody", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [[0, "v0"]],
         arms: {
-          v0: xdr2.lookup("ContractEventV0")
+          v0: xdr3.lookup("ContractEventV0")
         }
       });
-      xdr2.struct("ContractEvent", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["contractId", xdr2.option(xdr2.lookup("ContractId"))],
-        ["type", xdr2.lookup("ContractEventType")],
-        ["body", xdr2.lookup("ContractEventBody")]
+      xdr3.struct("ContractEvent", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["contractId", xdr3.option(xdr3.lookup("ContractId"))],
+        ["type", xdr3.lookup("ContractEventType")],
+        ["body", xdr3.lookup("ContractEventBody")]
       ]);
-      xdr2.struct("DiagnosticEvent", [
-        ["inSuccessfulContractCall", xdr2.bool()],
-        ["event", xdr2.lookup("ContractEvent")]
+      xdr3.struct("DiagnosticEvent", [
+        ["inSuccessfulContractCall", xdr3.bool()],
+        ["event", xdr3.lookup("ContractEvent")]
       ]);
-      xdr2.struct("SorobanTransactionMetaExtV1", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["totalNonRefundableResourceFeeCharged", xdr2.lookup("Int64")],
-        ["totalRefundableResourceFeeCharged", xdr2.lookup("Int64")],
-        ["rentFeeCharged", xdr2.lookup("Int64")]
+      xdr3.struct("SorobanTransactionMetaExtV1", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["totalNonRefundableResourceFeeCharged", xdr3.lookup("Int64")],
+        ["totalRefundableResourceFeeCharged", xdr3.lookup("Int64")],
+        ["rentFeeCharged", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("SorobanTransactionMetaExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("SorobanTransactionMetaExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("SorobanTransactionMetaExtV1")
+          v1: xdr3.lookup("SorobanTransactionMetaExtV1")
         }
       });
-      xdr2.struct("SorobanTransactionMeta", [
-        ["ext", xdr2.lookup("SorobanTransactionMetaExt")],
-        ["events", xdr2.varArray(xdr2.lookup("ContractEvent"), 2147483647)],
-        ["returnValue", xdr2.lookup("ScVal")],
+      xdr3.struct("SorobanTransactionMeta", [
+        ["ext", xdr3.lookup("SorobanTransactionMetaExt")],
+        ["events", xdr3.varArray(xdr3.lookup("ContractEvent"), 2147483647)],
+        ["returnValue", xdr3.lookup("ScVal")],
         [
           "diagnosticEvents",
-          xdr2.varArray(xdr2.lookup("DiagnosticEvent"), 2147483647)
+          xdr3.varArray(xdr3.lookup("DiagnosticEvent"), 2147483647)
         ]
       ]);
-      xdr2.struct("TransactionMetaV3", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["txChangesBefore", xdr2.lookup("LedgerEntryChanges")],
-        ["operations", xdr2.varArray(xdr2.lookup("OperationMeta"), 2147483647)],
-        ["txChangesAfter", xdr2.lookup("LedgerEntryChanges")],
-        ["sorobanMeta", xdr2.option(xdr2.lookup("SorobanTransactionMeta"))]
+      xdr3.struct("TransactionMetaV3", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["txChangesBefore", xdr3.lookup("LedgerEntryChanges")],
+        ["operations", xdr3.varArray(xdr3.lookup("OperationMeta"), 2147483647)],
+        ["txChangesAfter", xdr3.lookup("LedgerEntryChanges")],
+        ["sorobanMeta", xdr3.option(xdr3.lookup("SorobanTransactionMeta"))]
       ]);
-      xdr2.struct("OperationMetaV2", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["changes", xdr2.lookup("LedgerEntryChanges")],
-        ["events", xdr2.varArray(xdr2.lookup("ContractEvent"), 2147483647)]
+      xdr3.struct("OperationMetaV2", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["changes", xdr3.lookup("LedgerEntryChanges")],
+        ["events", xdr3.varArray(xdr3.lookup("ContractEvent"), 2147483647)]
       ]);
-      xdr2.struct("SorobanTransactionMetaV2", [
-        ["ext", xdr2.lookup("SorobanTransactionMetaExt")],
-        ["returnValue", xdr2.option(xdr2.lookup("ScVal"))]
+      xdr3.struct("SorobanTransactionMetaV2", [
+        ["ext", xdr3.lookup("SorobanTransactionMetaExt")],
+        ["returnValue", xdr3.option(xdr3.lookup("ScVal"))]
       ]);
-      xdr2.enum("TransactionEventStage", {
+      xdr3.enum("TransactionEventStage", {
         transactionEventStageBeforeAllTxes: 0,
         transactionEventStageAfterTx: 1,
         transactionEventStageAfterAllTxes: 2
       });
-      xdr2.struct("TransactionEvent", [
-        ["stage", xdr2.lookup("TransactionEventStage")],
-        ["event", xdr2.lookup("ContractEvent")]
+      xdr3.struct("TransactionEvent", [
+        ["stage", xdr3.lookup("TransactionEventStage")],
+        ["event", xdr3.lookup("ContractEvent")]
       ]);
-      xdr2.struct("TransactionMetaV4", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["txChangesBefore", xdr2.lookup("LedgerEntryChanges")],
-        ["operations", xdr2.varArray(xdr2.lookup("OperationMetaV2"), 2147483647)],
-        ["txChangesAfter", xdr2.lookup("LedgerEntryChanges")],
-        ["sorobanMeta", xdr2.option(xdr2.lookup("SorobanTransactionMetaV2"))],
-        ["events", xdr2.varArray(xdr2.lookup("TransactionEvent"), 2147483647)],
+      xdr3.struct("TransactionMetaV4", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["txChangesBefore", xdr3.lookup("LedgerEntryChanges")],
+        ["operations", xdr3.varArray(xdr3.lookup("OperationMetaV2"), 2147483647)],
+        ["txChangesAfter", xdr3.lookup("LedgerEntryChanges")],
+        ["sorobanMeta", xdr3.option(xdr3.lookup("SorobanTransactionMetaV2"))],
+        ["events", xdr3.varArray(xdr3.lookup("TransactionEvent"), 2147483647)],
         [
           "diagnosticEvents",
-          xdr2.varArray(xdr2.lookup("DiagnosticEvent"), 2147483647)
+          xdr3.varArray(xdr3.lookup("DiagnosticEvent"), 2147483647)
         ]
       ]);
-      xdr2.struct("InvokeHostFunctionSuccessPreImage", [
-        ["returnValue", xdr2.lookup("ScVal")],
-        ["events", xdr2.varArray(xdr2.lookup("ContractEvent"), 2147483647)]
+      xdr3.struct("InvokeHostFunctionSuccessPreImage", [
+        ["returnValue", xdr3.lookup("ScVal")],
+        ["events", xdr3.varArray(xdr3.lookup("ContractEvent"), 2147483647)]
       ]);
-      xdr2.union("TransactionMeta", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionMeta", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
           [0, "operations"],
@@ -119941,92 +119941,92 @@ var init_curr_generated = __esm({
           [4, "v4"]
         ],
         arms: {
-          operations: xdr2.varArray(xdr2.lookup("OperationMeta"), 2147483647),
-          v1: xdr2.lookup("TransactionMetaV1"),
-          v2: xdr2.lookup("TransactionMetaV2"),
-          v3: xdr2.lookup("TransactionMetaV3"),
-          v4: xdr2.lookup("TransactionMetaV4")
+          operations: xdr3.varArray(xdr3.lookup("OperationMeta"), 2147483647),
+          v1: xdr3.lookup("TransactionMetaV1"),
+          v2: xdr3.lookup("TransactionMetaV2"),
+          v3: xdr3.lookup("TransactionMetaV3"),
+          v4: xdr3.lookup("TransactionMetaV4")
         }
       });
-      xdr2.struct("TransactionResultMeta", [
-        ["result", xdr2.lookup("TransactionResultPair")],
-        ["feeProcessing", xdr2.lookup("LedgerEntryChanges")],
-        ["txApplyProcessing", xdr2.lookup("TransactionMeta")]
+      xdr3.struct("TransactionResultMeta", [
+        ["result", xdr3.lookup("TransactionResultPair")],
+        ["feeProcessing", xdr3.lookup("LedgerEntryChanges")],
+        ["txApplyProcessing", xdr3.lookup("TransactionMeta")]
       ]);
-      xdr2.struct("TransactionResultMetaV1", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["result", xdr2.lookup("TransactionResultPair")],
-        ["feeProcessing", xdr2.lookup("LedgerEntryChanges")],
-        ["txApplyProcessing", xdr2.lookup("TransactionMeta")],
-        ["postTxApplyFeeProcessing", xdr2.lookup("LedgerEntryChanges")]
+      xdr3.struct("TransactionResultMetaV1", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["result", xdr3.lookup("TransactionResultPair")],
+        ["feeProcessing", xdr3.lookup("LedgerEntryChanges")],
+        ["txApplyProcessing", xdr3.lookup("TransactionMeta")],
+        ["postTxApplyFeeProcessing", xdr3.lookup("LedgerEntryChanges")]
       ]);
-      xdr2.struct("UpgradeEntryMeta", [
-        ["upgrade", xdr2.lookup("LedgerUpgrade")],
-        ["changes", xdr2.lookup("LedgerEntryChanges")]
+      xdr3.struct("UpgradeEntryMeta", [
+        ["upgrade", xdr3.lookup("LedgerUpgrade")],
+        ["changes", xdr3.lookup("LedgerEntryChanges")]
       ]);
-      xdr2.struct("LedgerCloseMetaV0", [
-        ["ledgerHeader", xdr2.lookup("LedgerHeaderHistoryEntry")],
-        ["txSet", xdr2.lookup("TransactionSet")],
+      xdr3.struct("LedgerCloseMetaV0", [
+        ["ledgerHeader", xdr3.lookup("LedgerHeaderHistoryEntry")],
+        ["txSet", xdr3.lookup("TransactionSet")],
         [
           "txProcessing",
-          xdr2.varArray(xdr2.lookup("TransactionResultMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("TransactionResultMeta"), 2147483647)
         ],
         [
           "upgradesProcessing",
-          xdr2.varArray(xdr2.lookup("UpgradeEntryMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("UpgradeEntryMeta"), 2147483647)
         ],
-        ["scpInfo", xdr2.varArray(xdr2.lookup("ScpHistoryEntry"), 2147483647)]
+        ["scpInfo", xdr3.varArray(xdr3.lookup("ScpHistoryEntry"), 2147483647)]
       ]);
-      xdr2.struct("LedgerCloseMetaExtV1", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["sorobanFeeWrite1Kb", xdr2.lookup("Int64")]
+      xdr3.struct("LedgerCloseMetaExtV1", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["sorobanFeeWrite1Kb", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("LedgerCloseMetaExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerCloseMetaExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "v1"]
         ],
         arms: {
-          v1: xdr2.lookup("LedgerCloseMetaExtV1")
+          v1: xdr3.lookup("LedgerCloseMetaExtV1")
         }
       });
-      xdr2.struct("LedgerCloseMetaV1", [
-        ["ext", xdr2.lookup("LedgerCloseMetaExt")],
-        ["ledgerHeader", xdr2.lookup("LedgerHeaderHistoryEntry")],
-        ["txSet", xdr2.lookup("GeneralizedTransactionSet")],
+      xdr3.struct("LedgerCloseMetaV1", [
+        ["ext", xdr3.lookup("LedgerCloseMetaExt")],
+        ["ledgerHeader", xdr3.lookup("LedgerHeaderHistoryEntry")],
+        ["txSet", xdr3.lookup("GeneralizedTransactionSet")],
         [
           "txProcessing",
-          xdr2.varArray(xdr2.lookup("TransactionResultMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("TransactionResultMeta"), 2147483647)
         ],
         [
           "upgradesProcessing",
-          xdr2.varArray(xdr2.lookup("UpgradeEntryMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("UpgradeEntryMeta"), 2147483647)
         ],
-        ["scpInfo", xdr2.varArray(xdr2.lookup("ScpHistoryEntry"), 2147483647)],
-        ["totalByteSizeOfLiveSorobanState", xdr2.lookup("Uint64")],
-        ["evictedKeys", xdr2.varArray(xdr2.lookup("LedgerKey"), 2147483647)],
-        ["unused", xdr2.varArray(xdr2.lookup("LedgerEntry"), 2147483647)]
+        ["scpInfo", xdr3.varArray(xdr3.lookup("ScpHistoryEntry"), 2147483647)],
+        ["totalByteSizeOfLiveSorobanState", xdr3.lookup("Uint64")],
+        ["evictedKeys", xdr3.varArray(xdr3.lookup("LedgerKey"), 2147483647)],
+        ["unused", xdr3.varArray(xdr3.lookup("LedgerEntry"), 2147483647)]
       ]);
-      xdr2.struct("LedgerCloseMetaV2", [
-        ["ext", xdr2.lookup("LedgerCloseMetaExt")],
-        ["ledgerHeader", xdr2.lookup("LedgerHeaderHistoryEntry")],
-        ["txSet", xdr2.lookup("GeneralizedTransactionSet")],
+      xdr3.struct("LedgerCloseMetaV2", [
+        ["ext", xdr3.lookup("LedgerCloseMetaExt")],
+        ["ledgerHeader", xdr3.lookup("LedgerHeaderHistoryEntry")],
+        ["txSet", xdr3.lookup("GeneralizedTransactionSet")],
         [
           "txProcessing",
-          xdr2.varArray(xdr2.lookup("TransactionResultMetaV1"), 2147483647)
+          xdr3.varArray(xdr3.lookup("TransactionResultMetaV1"), 2147483647)
         ],
         [
           "upgradesProcessing",
-          xdr2.varArray(xdr2.lookup("UpgradeEntryMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("UpgradeEntryMeta"), 2147483647)
         ],
-        ["scpInfo", xdr2.varArray(xdr2.lookup("ScpHistoryEntry"), 2147483647)],
-        ["totalByteSizeOfLiveSorobanState", xdr2.lookup("Uint64")],
-        ["evictedKeys", xdr2.varArray(xdr2.lookup("LedgerKey"), 2147483647)]
+        ["scpInfo", xdr3.varArray(xdr3.lookup("ScpHistoryEntry"), 2147483647)],
+        ["totalByteSizeOfLiveSorobanState", xdr3.lookup("Uint64")],
+        ["evictedKeys", xdr3.varArray(xdr3.lookup("LedgerKey"), 2147483647)]
       ]);
-      xdr2.union("LedgerCloseMeta", {
-        switchOn: xdr2.int(),
+      xdr3.union("LedgerCloseMeta", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
           [0, "v0"],
@@ -120034,67 +120034,67 @@ var init_curr_generated = __esm({
           [2, "v2"]
         ],
         arms: {
-          v0: xdr2.lookup("LedgerCloseMetaV0"),
-          v1: xdr2.lookup("LedgerCloseMetaV1"),
-          v2: xdr2.lookup("LedgerCloseMetaV2")
+          v0: xdr3.lookup("LedgerCloseMetaV0"),
+          v1: xdr3.lookup("LedgerCloseMetaV1"),
+          v2: xdr3.lookup("LedgerCloseMetaV2")
         }
       });
-      xdr2.enum("ErrorCode", {
+      xdr3.enum("ErrorCode", {
         errMisc: 0,
         errData: 1,
         errConf: 2,
         errAuth: 3,
         errLoad: 4
       });
-      xdr2.struct("Error", [
-        ["code", xdr2.lookup("ErrorCode")],
-        ["msg", xdr2.string(100)]
+      xdr3.struct("Error", [
+        ["code", xdr3.lookup("ErrorCode")],
+        ["msg", xdr3.string(100)]
       ]);
-      xdr2.struct("SendMore", [["numMessages", xdr2.lookup("Uint32")]]);
-      xdr2.struct("SendMoreExtended", [
-        ["numMessages", xdr2.lookup("Uint32")],
-        ["numBytes", xdr2.lookup("Uint32")]
+      xdr3.struct("SendMore", [["numMessages", xdr3.lookup("Uint32")]]);
+      xdr3.struct("SendMoreExtended", [
+        ["numMessages", xdr3.lookup("Uint32")],
+        ["numBytes", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("AuthCert", [
-        ["pubkey", xdr2.lookup("Curve25519Public")],
-        ["expiration", xdr2.lookup("Uint64")],
-        ["sig", xdr2.lookup("Signature")]
+      xdr3.struct("AuthCert", [
+        ["pubkey", xdr3.lookup("Curve25519Public")],
+        ["expiration", xdr3.lookup("Uint64")],
+        ["sig", xdr3.lookup("Signature")]
       ]);
-      xdr2.struct("Hello", [
-        ["ledgerVersion", xdr2.lookup("Uint32")],
-        ["overlayVersion", xdr2.lookup("Uint32")],
-        ["overlayMinVersion", xdr2.lookup("Uint32")],
-        ["networkId", xdr2.lookup("Hash")],
-        ["versionStr", xdr2.string(100)],
-        ["listeningPort", xdr2.int()],
-        ["peerId", xdr2.lookup("NodeId")],
-        ["cert", xdr2.lookup("AuthCert")],
-        ["nonce", xdr2.lookup("Uint256")]
+      xdr3.struct("Hello", [
+        ["ledgerVersion", xdr3.lookup("Uint32")],
+        ["overlayVersion", xdr3.lookup("Uint32")],
+        ["overlayMinVersion", xdr3.lookup("Uint32")],
+        ["networkId", xdr3.lookup("Hash")],
+        ["versionStr", xdr3.string(100)],
+        ["listeningPort", xdr3.int()],
+        ["peerId", xdr3.lookup("NodeId")],
+        ["cert", xdr3.lookup("AuthCert")],
+        ["nonce", xdr3.lookup("Uint256")]
       ]);
-      xdr2.const("AUTH_MSG_FLAG_FLOW_CONTROL_BYTES_REQUESTED", 200);
-      xdr2.struct("Auth", [["flags", xdr2.int()]]);
-      xdr2.enum("IpAddrType", {
+      xdr3.const("AUTH_MSG_FLAG_FLOW_CONTROL_BYTES_REQUESTED", 200);
+      xdr3.struct("Auth", [["flags", xdr3.int()]]);
+      xdr3.enum("IpAddrType", {
         iPv4: 0,
         iPv6: 1
       });
-      xdr2.union("PeerAddressIp", {
-        switchOn: xdr2.lookup("IpAddrType"),
+      xdr3.union("PeerAddressIp", {
+        switchOn: xdr3.lookup("IpAddrType"),
         switchName: "type",
         switches: [
           ["iPv4", "ipv4"],
           ["iPv6", "ipv6"]
         ],
         arms: {
-          ipv4: xdr2.opaque(4),
-          ipv6: xdr2.opaque(16)
+          ipv4: xdr3.opaque(4),
+          ipv6: xdr3.opaque(16)
         }
       });
-      xdr2.struct("PeerAddress", [
-        ["ip", xdr2.lookup("PeerAddressIp")],
-        ["port", xdr2.lookup("Uint32")],
-        ["numFailures", xdr2.lookup("Uint32")]
+      xdr3.struct("PeerAddress", [
+        ["ip", xdr3.lookup("PeerAddressIp")],
+        ["port", xdr3.lookup("Uint32")],
+        ["numFailures", xdr3.lookup("Uint32")]
       ]);
-      xdr2.enum("MessageType", {
+      xdr3.enum("MessageType", {
         errorMsg: 0,
         auth: 2,
         dontHave: 3,
@@ -120117,131 +120117,131 @@ var init_curr_generated = __esm({
         timeSlicedSurveyStartCollecting: 23,
         timeSlicedSurveyStopCollecting: 24
       });
-      xdr2.struct("DontHave", [
-        ["type", xdr2.lookup("MessageType")],
-        ["reqHash", xdr2.lookup("Uint256")]
+      xdr3.struct("DontHave", [
+        ["type", xdr3.lookup("MessageType")],
+        ["reqHash", xdr3.lookup("Uint256")]
       ]);
-      xdr2.enum("SurveyMessageCommandType", {
+      xdr3.enum("SurveyMessageCommandType", {
         timeSlicedSurveyTopology: 1
       });
-      xdr2.enum("SurveyMessageResponseType", {
+      xdr3.enum("SurveyMessageResponseType", {
         surveyTopologyResponseV2: 2
       });
-      xdr2.struct("TimeSlicedSurveyStartCollectingMessage", [
-        ["surveyorId", xdr2.lookup("NodeId")],
-        ["nonce", xdr2.lookup("Uint32")],
-        ["ledgerNum", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedSurveyStartCollectingMessage", [
+        ["surveyorId", xdr3.lookup("NodeId")],
+        ["nonce", xdr3.lookup("Uint32")],
+        ["ledgerNum", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("SignedTimeSlicedSurveyStartCollectingMessage", [
-        ["signature", xdr2.lookup("Signature")],
-        ["startCollecting", xdr2.lookup("TimeSlicedSurveyStartCollectingMessage")]
+      xdr3.struct("SignedTimeSlicedSurveyStartCollectingMessage", [
+        ["signature", xdr3.lookup("Signature")],
+        ["startCollecting", xdr3.lookup("TimeSlicedSurveyStartCollectingMessage")]
       ]);
-      xdr2.struct("TimeSlicedSurveyStopCollectingMessage", [
-        ["surveyorId", xdr2.lookup("NodeId")],
-        ["nonce", xdr2.lookup("Uint32")],
-        ["ledgerNum", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedSurveyStopCollectingMessage", [
+        ["surveyorId", xdr3.lookup("NodeId")],
+        ["nonce", xdr3.lookup("Uint32")],
+        ["ledgerNum", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("SignedTimeSlicedSurveyStopCollectingMessage", [
-        ["signature", xdr2.lookup("Signature")],
-        ["stopCollecting", xdr2.lookup("TimeSlicedSurveyStopCollectingMessage")]
+      xdr3.struct("SignedTimeSlicedSurveyStopCollectingMessage", [
+        ["signature", xdr3.lookup("Signature")],
+        ["stopCollecting", xdr3.lookup("TimeSlicedSurveyStopCollectingMessage")]
       ]);
-      xdr2.struct("SurveyRequestMessage", [
-        ["surveyorPeerId", xdr2.lookup("NodeId")],
-        ["surveyedPeerId", xdr2.lookup("NodeId")],
-        ["ledgerNum", xdr2.lookup("Uint32")],
-        ["encryptionKey", xdr2.lookup("Curve25519Public")],
-        ["commandType", xdr2.lookup("SurveyMessageCommandType")]
+      xdr3.struct("SurveyRequestMessage", [
+        ["surveyorPeerId", xdr3.lookup("NodeId")],
+        ["surveyedPeerId", xdr3.lookup("NodeId")],
+        ["ledgerNum", xdr3.lookup("Uint32")],
+        ["encryptionKey", xdr3.lookup("Curve25519Public")],
+        ["commandType", xdr3.lookup("SurveyMessageCommandType")]
       ]);
-      xdr2.struct("TimeSlicedSurveyRequestMessage", [
-        ["request", xdr2.lookup("SurveyRequestMessage")],
-        ["nonce", xdr2.lookup("Uint32")],
-        ["inboundPeersIndex", xdr2.lookup("Uint32")],
-        ["outboundPeersIndex", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedSurveyRequestMessage", [
+        ["request", xdr3.lookup("SurveyRequestMessage")],
+        ["nonce", xdr3.lookup("Uint32")],
+        ["inboundPeersIndex", xdr3.lookup("Uint32")],
+        ["outboundPeersIndex", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("SignedTimeSlicedSurveyRequestMessage", [
-        ["requestSignature", xdr2.lookup("Signature")],
-        ["request", xdr2.lookup("TimeSlicedSurveyRequestMessage")]
+      xdr3.struct("SignedTimeSlicedSurveyRequestMessage", [
+        ["requestSignature", xdr3.lookup("Signature")],
+        ["request", xdr3.lookup("TimeSlicedSurveyRequestMessage")]
       ]);
-      xdr2.typedef("EncryptedBody", xdr2.varOpaque(64e3));
-      xdr2.struct("SurveyResponseMessage", [
-        ["surveyorPeerId", xdr2.lookup("NodeId")],
-        ["surveyedPeerId", xdr2.lookup("NodeId")],
-        ["ledgerNum", xdr2.lookup("Uint32")],
-        ["commandType", xdr2.lookup("SurveyMessageCommandType")],
-        ["encryptedBody", xdr2.lookup("EncryptedBody")]
+      xdr3.typedef("EncryptedBody", xdr3.varOpaque(64e3));
+      xdr3.struct("SurveyResponseMessage", [
+        ["surveyorPeerId", xdr3.lookup("NodeId")],
+        ["surveyedPeerId", xdr3.lookup("NodeId")],
+        ["ledgerNum", xdr3.lookup("Uint32")],
+        ["commandType", xdr3.lookup("SurveyMessageCommandType")],
+        ["encryptedBody", xdr3.lookup("EncryptedBody")]
       ]);
-      xdr2.struct("TimeSlicedSurveyResponseMessage", [
-        ["response", xdr2.lookup("SurveyResponseMessage")],
-        ["nonce", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedSurveyResponseMessage", [
+        ["response", xdr3.lookup("SurveyResponseMessage")],
+        ["nonce", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("SignedTimeSlicedSurveyResponseMessage", [
-        ["responseSignature", xdr2.lookup("Signature")],
-        ["response", xdr2.lookup("TimeSlicedSurveyResponseMessage")]
+      xdr3.struct("SignedTimeSlicedSurveyResponseMessage", [
+        ["responseSignature", xdr3.lookup("Signature")],
+        ["response", xdr3.lookup("TimeSlicedSurveyResponseMessage")]
       ]);
-      xdr2.struct("PeerStats", [
-        ["id", xdr2.lookup("NodeId")],
-        ["versionStr", xdr2.string(100)],
-        ["messagesRead", xdr2.lookup("Uint64")],
-        ["messagesWritten", xdr2.lookup("Uint64")],
-        ["bytesRead", xdr2.lookup("Uint64")],
-        ["bytesWritten", xdr2.lookup("Uint64")],
-        ["secondsConnected", xdr2.lookup("Uint64")],
-        ["uniqueFloodBytesRecv", xdr2.lookup("Uint64")],
-        ["duplicateFloodBytesRecv", xdr2.lookup("Uint64")],
-        ["uniqueFetchBytesRecv", xdr2.lookup("Uint64")],
-        ["duplicateFetchBytesRecv", xdr2.lookup("Uint64")],
-        ["uniqueFloodMessageRecv", xdr2.lookup("Uint64")],
-        ["duplicateFloodMessageRecv", xdr2.lookup("Uint64")],
-        ["uniqueFetchMessageRecv", xdr2.lookup("Uint64")],
-        ["duplicateFetchMessageRecv", xdr2.lookup("Uint64")]
+      xdr3.struct("PeerStats", [
+        ["id", xdr3.lookup("NodeId")],
+        ["versionStr", xdr3.string(100)],
+        ["messagesRead", xdr3.lookup("Uint64")],
+        ["messagesWritten", xdr3.lookup("Uint64")],
+        ["bytesRead", xdr3.lookup("Uint64")],
+        ["bytesWritten", xdr3.lookup("Uint64")],
+        ["secondsConnected", xdr3.lookup("Uint64")],
+        ["uniqueFloodBytesRecv", xdr3.lookup("Uint64")],
+        ["duplicateFloodBytesRecv", xdr3.lookup("Uint64")],
+        ["uniqueFetchBytesRecv", xdr3.lookup("Uint64")],
+        ["duplicateFetchBytesRecv", xdr3.lookup("Uint64")],
+        ["uniqueFloodMessageRecv", xdr3.lookup("Uint64")],
+        ["duplicateFloodMessageRecv", xdr3.lookup("Uint64")],
+        ["uniqueFetchMessageRecv", xdr3.lookup("Uint64")],
+        ["duplicateFetchMessageRecv", xdr3.lookup("Uint64")]
       ]);
-      xdr2.struct("TimeSlicedNodeData", [
-        ["addedAuthenticatedPeers", xdr2.lookup("Uint32")],
-        ["droppedAuthenticatedPeers", xdr2.lookup("Uint32")],
-        ["totalInboundPeerCount", xdr2.lookup("Uint32")],
-        ["totalOutboundPeerCount", xdr2.lookup("Uint32")],
-        ["p75ScpFirstToSelfLatencyMs", xdr2.lookup("Uint32")],
-        ["p75ScpSelfToOtherLatencyMs", xdr2.lookup("Uint32")],
-        ["lostSyncCount", xdr2.lookup("Uint32")],
-        ["isValidator", xdr2.bool()],
-        ["maxInboundPeerCount", xdr2.lookup("Uint32")],
-        ["maxOutboundPeerCount", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedNodeData", [
+        ["addedAuthenticatedPeers", xdr3.lookup("Uint32")],
+        ["droppedAuthenticatedPeers", xdr3.lookup("Uint32")],
+        ["totalInboundPeerCount", xdr3.lookup("Uint32")],
+        ["totalOutboundPeerCount", xdr3.lookup("Uint32")],
+        ["p75ScpFirstToSelfLatencyMs", xdr3.lookup("Uint32")],
+        ["p75ScpSelfToOtherLatencyMs", xdr3.lookup("Uint32")],
+        ["lostSyncCount", xdr3.lookup("Uint32")],
+        ["isValidator", xdr3.bool()],
+        ["maxInboundPeerCount", xdr3.lookup("Uint32")],
+        ["maxOutboundPeerCount", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("TimeSlicedPeerData", [
-        ["peerStats", xdr2.lookup("PeerStats")],
-        ["averageLatencyMs", xdr2.lookup("Uint32")]
+      xdr3.struct("TimeSlicedPeerData", [
+        ["peerStats", xdr3.lookup("PeerStats")],
+        ["averageLatencyMs", xdr3.lookup("Uint32")]
       ]);
-      xdr2.typedef(
+      xdr3.typedef(
         "TimeSlicedPeerDataList",
-        xdr2.varArray(xdr2.lookup("TimeSlicedPeerData"), 25)
+        xdr3.varArray(xdr3.lookup("TimeSlicedPeerData"), 25)
       );
-      xdr2.struct("TopologyResponseBodyV2", [
-        ["inboundPeers", xdr2.lookup("TimeSlicedPeerDataList")],
-        ["outboundPeers", xdr2.lookup("TimeSlicedPeerDataList")],
-        ["nodeData", xdr2.lookup("TimeSlicedNodeData")]
+      xdr3.struct("TopologyResponseBodyV2", [
+        ["inboundPeers", xdr3.lookup("TimeSlicedPeerDataList")],
+        ["outboundPeers", xdr3.lookup("TimeSlicedPeerDataList")],
+        ["nodeData", xdr3.lookup("TimeSlicedNodeData")]
       ]);
-      xdr2.union("SurveyResponseBody", {
-        switchOn: xdr2.lookup("SurveyMessageResponseType"),
+      xdr3.union("SurveyResponseBody", {
+        switchOn: xdr3.lookup("SurveyMessageResponseType"),
         switchName: "type",
         switches: [["surveyTopologyResponseV2", "topologyResponseBodyV2"]],
         arms: {
-          topologyResponseBodyV2: xdr2.lookup("TopologyResponseBodyV2")
+          topologyResponseBodyV2: xdr3.lookup("TopologyResponseBodyV2")
         }
       });
-      xdr2.const("TX_ADVERT_VECTOR_MAX_SIZE", 1e3);
-      xdr2.typedef(
+      xdr3.const("TX_ADVERT_VECTOR_MAX_SIZE", 1e3);
+      xdr3.typedef(
         "TxAdvertVector",
-        xdr2.varArray(xdr2.lookup("Hash"), xdr2.lookup("TX_ADVERT_VECTOR_MAX_SIZE"))
+        xdr3.varArray(xdr3.lookup("Hash"), xdr3.lookup("TX_ADVERT_VECTOR_MAX_SIZE"))
       );
-      xdr2.struct("FloodAdvert", [["txHashes", xdr2.lookup("TxAdvertVector")]]);
-      xdr2.const("TX_DEMAND_VECTOR_MAX_SIZE", 1e3);
-      xdr2.typedef(
+      xdr3.struct("FloodAdvert", [["txHashes", xdr3.lookup("TxAdvertVector")]]);
+      xdr3.const("TX_DEMAND_VECTOR_MAX_SIZE", 1e3);
+      xdr3.typedef(
         "TxDemandVector",
-        xdr2.varArray(xdr2.lookup("Hash"), xdr2.lookup("TX_DEMAND_VECTOR_MAX_SIZE"))
+        xdr3.varArray(xdr3.lookup("Hash"), xdr3.lookup("TX_DEMAND_VECTOR_MAX_SIZE"))
       );
-      xdr2.struct("FloodDemand", [["txHashes", xdr2.lookup("TxDemandVector")]]);
-      xdr2.union("StellarMessage", {
-        switchOn: xdr2.lookup("MessageType"),
+      xdr3.struct("FloodDemand", [["txHashes", xdr3.lookup("TxDemandVector")]]);
+      xdr3.union("StellarMessage", {
+        switchOn: xdr3.lookup("MessageType"),
         switchName: "type",
         switches: [
           ["errorMsg", "error"],
@@ -120273,80 +120273,80 @@ var init_curr_generated = __esm({
           ["floodDemand", "floodDemand"]
         ],
         arms: {
-          error: xdr2.lookup("Error"),
-          hello: xdr2.lookup("Hello"),
-          auth: xdr2.lookup("Auth"),
-          dontHave: xdr2.lookup("DontHave"),
-          peers: xdr2.varArray(xdr2.lookup("PeerAddress"), 100),
-          txSetHash: xdr2.lookup("Uint256"),
-          txSet: xdr2.lookup("TransactionSet"),
-          generalizedTxSet: xdr2.lookup("GeneralizedTransactionSet"),
-          transaction: xdr2.lookup("TransactionEnvelope"),
-          signedTimeSlicedSurveyRequestMessage: xdr2.lookup(
+          error: xdr3.lookup("Error"),
+          hello: xdr3.lookup("Hello"),
+          auth: xdr3.lookup("Auth"),
+          dontHave: xdr3.lookup("DontHave"),
+          peers: xdr3.varArray(xdr3.lookup("PeerAddress"), 100),
+          txSetHash: xdr3.lookup("Uint256"),
+          txSet: xdr3.lookup("TransactionSet"),
+          generalizedTxSet: xdr3.lookup("GeneralizedTransactionSet"),
+          transaction: xdr3.lookup("TransactionEnvelope"),
+          signedTimeSlicedSurveyRequestMessage: xdr3.lookup(
             "SignedTimeSlicedSurveyRequestMessage"
           ),
-          signedTimeSlicedSurveyResponseMessage: xdr2.lookup(
+          signedTimeSlicedSurveyResponseMessage: xdr3.lookup(
             "SignedTimeSlicedSurveyResponseMessage"
           ),
-          signedTimeSlicedSurveyStartCollectingMessage: xdr2.lookup(
+          signedTimeSlicedSurveyStartCollectingMessage: xdr3.lookup(
             "SignedTimeSlicedSurveyStartCollectingMessage"
           ),
-          signedTimeSlicedSurveyStopCollectingMessage: xdr2.lookup(
+          signedTimeSlicedSurveyStopCollectingMessage: xdr3.lookup(
             "SignedTimeSlicedSurveyStopCollectingMessage"
           ),
-          qSetHash: xdr2.lookup("Uint256"),
-          qSet: xdr2.lookup("ScpQuorumSet"),
-          envelope: xdr2.lookup("ScpEnvelope"),
-          getScpLedgerSeq: xdr2.lookup("Uint32"),
-          sendMoreMessage: xdr2.lookup("SendMore"),
-          sendMoreExtendedMessage: xdr2.lookup("SendMoreExtended"),
-          floodAdvert: xdr2.lookup("FloodAdvert"),
-          floodDemand: xdr2.lookup("FloodDemand")
+          qSetHash: xdr3.lookup("Uint256"),
+          qSet: xdr3.lookup("ScpQuorumSet"),
+          envelope: xdr3.lookup("ScpEnvelope"),
+          getScpLedgerSeq: xdr3.lookup("Uint32"),
+          sendMoreMessage: xdr3.lookup("SendMore"),
+          sendMoreExtendedMessage: xdr3.lookup("SendMoreExtended"),
+          floodAdvert: xdr3.lookup("FloodAdvert"),
+          floodDemand: xdr3.lookup("FloodDemand")
         }
       });
-      xdr2.struct("AuthenticatedMessageV0", [
-        ["sequence", xdr2.lookup("Uint64")],
-        ["message", xdr2.lookup("StellarMessage")],
-        ["mac", xdr2.lookup("HmacSha256Mac")]
+      xdr3.struct("AuthenticatedMessageV0", [
+        ["sequence", xdr3.lookup("Uint64")],
+        ["message", xdr3.lookup("StellarMessage")],
+        ["mac", xdr3.lookup("HmacSha256Mac")]
       ]);
-      xdr2.union("AuthenticatedMessage", {
-        switchOn: xdr2.lookup("Uint32"),
+      xdr3.union("AuthenticatedMessage", {
+        switchOn: xdr3.lookup("Uint32"),
         switchName: "v",
         switches: [[0, "v0"]],
         arms: {
-          v0: xdr2.lookup("AuthenticatedMessageV0")
+          v0: xdr3.lookup("AuthenticatedMessageV0")
         }
       });
-      xdr2.const("MAX_OPS_PER_TX", 100);
-      xdr2.union("LiquidityPoolParameters", {
-        switchOn: xdr2.lookup("LiquidityPoolType"),
+      xdr3.const("MAX_OPS_PER_TX", 100);
+      xdr3.union("LiquidityPoolParameters", {
+        switchOn: xdr3.lookup("LiquidityPoolType"),
         switchName: "type",
         switches: [["liquidityPoolConstantProduct", "constantProduct"]],
         arms: {
-          constantProduct: xdr2.lookup("LiquidityPoolConstantProductParameters")
+          constantProduct: xdr3.lookup("LiquidityPoolConstantProductParameters")
         }
       });
-      xdr2.struct("MuxedAccountMed25519", [
-        ["id", xdr2.lookup("Uint64")],
-        ["ed25519", xdr2.lookup("Uint256")]
+      xdr3.struct("MuxedAccountMed25519", [
+        ["id", xdr3.lookup("Uint64")],
+        ["ed25519", xdr3.lookup("Uint256")]
       ]);
-      xdr2.union("MuxedAccount", {
-        switchOn: xdr2.lookup("CryptoKeyType"),
+      xdr3.union("MuxedAccount", {
+        switchOn: xdr3.lookup("CryptoKeyType"),
         switchName: "type",
         switches: [
           ["keyTypeEd25519", "ed25519"],
           ["keyTypeMuxedEd25519", "med25519"]
         ],
         arms: {
-          ed25519: xdr2.lookup("Uint256"),
-          med25519: xdr2.lookup("MuxedAccountMed25519")
+          ed25519: xdr3.lookup("Uint256"),
+          med25519: xdr3.lookup("MuxedAccountMed25519")
         }
       });
-      xdr2.struct("DecoratedSignature", [
-        ["hint", xdr2.lookup("SignatureHint")],
-        ["signature", xdr2.lookup("Signature")]
+      xdr3.struct("DecoratedSignature", [
+        ["hint", xdr3.lookup("SignatureHint")],
+        ["signature", xdr3.lookup("Signature")]
       ]);
-      xdr2.enum("OperationType", {
+      xdr3.enum("OperationType", {
         createAccount: 0,
         payment: 1,
         pathPaymentStrictReceive: 2,
@@ -120375,192 +120375,192 @@ var init_curr_generated = __esm({
         extendFootprintTtl: 25,
         restoreFootprint: 26
       });
-      xdr2.struct("CreateAccountOp", [
-        ["destination", xdr2.lookup("AccountId")],
-        ["startingBalance", xdr2.lookup("Int64")]
+      xdr3.struct("CreateAccountOp", [
+        ["destination", xdr3.lookup("AccountId")],
+        ["startingBalance", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("PaymentOp", [
-        ["destination", xdr2.lookup("MuxedAccount")],
-        ["asset", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")]
+      xdr3.struct("PaymentOp", [
+        ["destination", xdr3.lookup("MuxedAccount")],
+        ["asset", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("PathPaymentStrictReceiveOp", [
-        ["sendAsset", xdr2.lookup("Asset")],
-        ["sendMax", xdr2.lookup("Int64")],
-        ["destination", xdr2.lookup("MuxedAccount")],
-        ["destAsset", xdr2.lookup("Asset")],
-        ["destAmount", xdr2.lookup("Int64")],
-        ["path", xdr2.varArray(xdr2.lookup("Asset"), 5)]
+      xdr3.struct("PathPaymentStrictReceiveOp", [
+        ["sendAsset", xdr3.lookup("Asset")],
+        ["sendMax", xdr3.lookup("Int64")],
+        ["destination", xdr3.lookup("MuxedAccount")],
+        ["destAsset", xdr3.lookup("Asset")],
+        ["destAmount", xdr3.lookup("Int64")],
+        ["path", xdr3.varArray(xdr3.lookup("Asset"), 5)]
       ]);
-      xdr2.struct("PathPaymentStrictSendOp", [
-        ["sendAsset", xdr2.lookup("Asset")],
-        ["sendAmount", xdr2.lookup("Int64")],
-        ["destination", xdr2.lookup("MuxedAccount")],
-        ["destAsset", xdr2.lookup("Asset")],
-        ["destMin", xdr2.lookup("Int64")],
-        ["path", xdr2.varArray(xdr2.lookup("Asset"), 5)]
+      xdr3.struct("PathPaymentStrictSendOp", [
+        ["sendAsset", xdr3.lookup("Asset")],
+        ["sendAmount", xdr3.lookup("Int64")],
+        ["destination", xdr3.lookup("MuxedAccount")],
+        ["destAsset", xdr3.lookup("Asset")],
+        ["destMin", xdr3.lookup("Int64")],
+        ["path", xdr3.varArray(xdr3.lookup("Asset"), 5)]
       ]);
-      xdr2.struct("ManageSellOfferOp", [
-        ["selling", xdr2.lookup("Asset")],
-        ["buying", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")],
-        ["price", xdr2.lookup("Price")],
-        ["offerId", xdr2.lookup("Int64")]
+      xdr3.struct("ManageSellOfferOp", [
+        ["selling", xdr3.lookup("Asset")],
+        ["buying", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")],
+        ["price", xdr3.lookup("Price")],
+        ["offerId", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ManageBuyOfferOp", [
-        ["selling", xdr2.lookup("Asset")],
-        ["buying", xdr2.lookup("Asset")],
-        ["buyAmount", xdr2.lookup("Int64")],
-        ["price", xdr2.lookup("Price")],
-        ["offerId", xdr2.lookup("Int64")]
+      xdr3.struct("ManageBuyOfferOp", [
+        ["selling", xdr3.lookup("Asset")],
+        ["buying", xdr3.lookup("Asset")],
+        ["buyAmount", xdr3.lookup("Int64")],
+        ["price", xdr3.lookup("Price")],
+        ["offerId", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("CreatePassiveSellOfferOp", [
-        ["selling", xdr2.lookup("Asset")],
-        ["buying", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")],
-        ["price", xdr2.lookup("Price")]
+      xdr3.struct("CreatePassiveSellOfferOp", [
+        ["selling", xdr3.lookup("Asset")],
+        ["buying", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")],
+        ["price", xdr3.lookup("Price")]
       ]);
-      xdr2.struct("SetOptionsOp", [
-        ["inflationDest", xdr2.option(xdr2.lookup("AccountId"))],
-        ["clearFlags", xdr2.option(xdr2.lookup("Uint32"))],
-        ["setFlags", xdr2.option(xdr2.lookup("Uint32"))],
-        ["masterWeight", xdr2.option(xdr2.lookup("Uint32"))],
-        ["lowThreshold", xdr2.option(xdr2.lookup("Uint32"))],
-        ["medThreshold", xdr2.option(xdr2.lookup("Uint32"))],
-        ["highThreshold", xdr2.option(xdr2.lookup("Uint32"))],
-        ["homeDomain", xdr2.option(xdr2.lookup("String32"))],
-        ["signer", xdr2.option(xdr2.lookup("Signer"))]
+      xdr3.struct("SetOptionsOp", [
+        ["inflationDest", xdr3.option(xdr3.lookup("AccountId"))],
+        ["clearFlags", xdr3.option(xdr3.lookup("Uint32"))],
+        ["setFlags", xdr3.option(xdr3.lookup("Uint32"))],
+        ["masterWeight", xdr3.option(xdr3.lookup("Uint32"))],
+        ["lowThreshold", xdr3.option(xdr3.lookup("Uint32"))],
+        ["medThreshold", xdr3.option(xdr3.lookup("Uint32"))],
+        ["highThreshold", xdr3.option(xdr3.lookup("Uint32"))],
+        ["homeDomain", xdr3.option(xdr3.lookup("String32"))],
+        ["signer", xdr3.option(xdr3.lookup("Signer"))]
       ]);
-      xdr2.union("ChangeTrustAsset", {
-        switchOn: xdr2.lookup("AssetType"),
+      xdr3.union("ChangeTrustAsset", {
+        switchOn: xdr3.lookup("AssetType"),
         switchName: "type",
         switches: [
-          ["assetTypeNative", xdr2.void()],
+          ["assetTypeNative", xdr3.void()],
           ["assetTypeCreditAlphanum4", "alphaNum4"],
           ["assetTypeCreditAlphanum12", "alphaNum12"],
           ["assetTypePoolShare", "liquidityPool"]
         ],
         arms: {
-          alphaNum4: xdr2.lookup("AlphaNum4"),
-          alphaNum12: xdr2.lookup("AlphaNum12"),
-          liquidityPool: xdr2.lookup("LiquidityPoolParameters")
+          alphaNum4: xdr3.lookup("AlphaNum4"),
+          alphaNum12: xdr3.lookup("AlphaNum12"),
+          liquidityPool: xdr3.lookup("LiquidityPoolParameters")
         }
       });
-      xdr2.struct("ChangeTrustOp", [
-        ["line", xdr2.lookup("ChangeTrustAsset")],
-        ["limit", xdr2.lookup("Int64")]
+      xdr3.struct("ChangeTrustOp", [
+        ["line", xdr3.lookup("ChangeTrustAsset")],
+        ["limit", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("AllowTrustOp", [
-        ["trustor", xdr2.lookup("AccountId")],
-        ["asset", xdr2.lookup("AssetCode")],
-        ["authorize", xdr2.lookup("Uint32")]
+      xdr3.struct("AllowTrustOp", [
+        ["trustor", xdr3.lookup("AccountId")],
+        ["asset", xdr3.lookup("AssetCode")],
+        ["authorize", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ManageDataOp", [
-        ["dataName", xdr2.lookup("String64")],
-        ["dataValue", xdr2.option(xdr2.lookup("DataValue"))]
+      xdr3.struct("ManageDataOp", [
+        ["dataName", xdr3.lookup("String64")],
+        ["dataValue", xdr3.option(xdr3.lookup("DataValue"))]
       ]);
-      xdr2.struct("BumpSequenceOp", [["bumpTo", xdr2.lookup("SequenceNumber")]]);
-      xdr2.struct("CreateClaimableBalanceOp", [
-        ["asset", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")],
-        ["claimants", xdr2.varArray(xdr2.lookup("Claimant"), 10)]
+      xdr3.struct("BumpSequenceOp", [["bumpTo", xdr3.lookup("SequenceNumber")]]);
+      xdr3.struct("CreateClaimableBalanceOp", [
+        ["asset", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")],
+        ["claimants", xdr3.varArray(xdr3.lookup("Claimant"), 10)]
       ]);
-      xdr2.struct("ClaimClaimableBalanceOp", [
-        ["balanceId", xdr2.lookup("ClaimableBalanceId")]
+      xdr3.struct("ClaimClaimableBalanceOp", [
+        ["balanceId", xdr3.lookup("ClaimableBalanceId")]
       ]);
-      xdr2.struct("BeginSponsoringFutureReservesOp", [
-        ["sponsoredId", xdr2.lookup("AccountId")]
+      xdr3.struct("BeginSponsoringFutureReservesOp", [
+        ["sponsoredId", xdr3.lookup("AccountId")]
       ]);
-      xdr2.enum("RevokeSponsorshipType", {
+      xdr3.enum("RevokeSponsorshipType", {
         revokeSponsorshipLedgerEntry: 0,
         revokeSponsorshipSigner: 1
       });
-      xdr2.struct("RevokeSponsorshipOpSigner", [
-        ["accountId", xdr2.lookup("AccountId")],
-        ["signerKey", xdr2.lookup("SignerKey")]
+      xdr3.struct("RevokeSponsorshipOpSigner", [
+        ["accountId", xdr3.lookup("AccountId")],
+        ["signerKey", xdr3.lookup("SignerKey")]
       ]);
-      xdr2.union("RevokeSponsorshipOp", {
-        switchOn: xdr2.lookup("RevokeSponsorshipType"),
+      xdr3.union("RevokeSponsorshipOp", {
+        switchOn: xdr3.lookup("RevokeSponsorshipType"),
         switchName: "type",
         switches: [
           ["revokeSponsorshipLedgerEntry", "ledgerKey"],
           ["revokeSponsorshipSigner", "signer"]
         ],
         arms: {
-          ledgerKey: xdr2.lookup("LedgerKey"),
-          signer: xdr2.lookup("RevokeSponsorshipOpSigner")
+          ledgerKey: xdr3.lookup("LedgerKey"),
+          signer: xdr3.lookup("RevokeSponsorshipOpSigner")
         }
       });
-      xdr2.struct("ClawbackOp", [
-        ["asset", xdr2.lookup("Asset")],
-        ["from", xdr2.lookup("MuxedAccount")],
-        ["amount", xdr2.lookup("Int64")]
+      xdr3.struct("ClawbackOp", [
+        ["asset", xdr3.lookup("Asset")],
+        ["from", xdr3.lookup("MuxedAccount")],
+        ["amount", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ClawbackClaimableBalanceOp", [
-        ["balanceId", xdr2.lookup("ClaimableBalanceId")]
+      xdr3.struct("ClawbackClaimableBalanceOp", [
+        ["balanceId", xdr3.lookup("ClaimableBalanceId")]
       ]);
-      xdr2.struct("SetTrustLineFlagsOp", [
-        ["trustor", xdr2.lookup("AccountId")],
-        ["asset", xdr2.lookup("Asset")],
-        ["clearFlags", xdr2.lookup("Uint32")],
-        ["setFlags", xdr2.lookup("Uint32")]
+      xdr3.struct("SetTrustLineFlagsOp", [
+        ["trustor", xdr3.lookup("AccountId")],
+        ["asset", xdr3.lookup("Asset")],
+        ["clearFlags", xdr3.lookup("Uint32")],
+        ["setFlags", xdr3.lookup("Uint32")]
       ]);
-      xdr2.const("LIQUIDITY_POOL_FEE_V18", 30);
-      xdr2.struct("LiquidityPoolDepositOp", [
-        ["liquidityPoolId", xdr2.lookup("PoolId")],
-        ["maxAmountA", xdr2.lookup("Int64")],
-        ["maxAmountB", xdr2.lookup("Int64")],
-        ["minPrice", xdr2.lookup("Price")],
-        ["maxPrice", xdr2.lookup("Price")]
+      xdr3.const("LIQUIDITY_POOL_FEE_V18", 30);
+      xdr3.struct("LiquidityPoolDepositOp", [
+        ["liquidityPoolId", xdr3.lookup("PoolId")],
+        ["maxAmountA", xdr3.lookup("Int64")],
+        ["maxAmountB", xdr3.lookup("Int64")],
+        ["minPrice", xdr3.lookup("Price")],
+        ["maxPrice", xdr3.lookup("Price")]
       ]);
-      xdr2.struct("LiquidityPoolWithdrawOp", [
-        ["liquidityPoolId", xdr2.lookup("PoolId")],
-        ["amount", xdr2.lookup("Int64")],
-        ["minAmountA", xdr2.lookup("Int64")],
-        ["minAmountB", xdr2.lookup("Int64")]
+      xdr3.struct("LiquidityPoolWithdrawOp", [
+        ["liquidityPoolId", xdr3.lookup("PoolId")],
+        ["amount", xdr3.lookup("Int64")],
+        ["minAmountA", xdr3.lookup("Int64")],
+        ["minAmountB", xdr3.lookup("Int64")]
       ]);
-      xdr2.enum("HostFunctionType", {
+      xdr3.enum("HostFunctionType", {
         hostFunctionTypeInvokeContract: 0,
         hostFunctionTypeCreateContract: 1,
         hostFunctionTypeUploadContractWasm: 2,
         hostFunctionTypeCreateContractV2: 3
       });
-      xdr2.enum("ContractIdPreimageType", {
+      xdr3.enum("ContractIdPreimageType", {
         contractIdPreimageFromAddress: 0,
         contractIdPreimageFromAsset: 1
       });
-      xdr2.struct("ContractIdPreimageFromAddress", [
-        ["address", xdr2.lookup("ScAddress")],
-        ["salt", xdr2.lookup("Uint256")]
+      xdr3.struct("ContractIdPreimageFromAddress", [
+        ["address", xdr3.lookup("ScAddress")],
+        ["salt", xdr3.lookup("Uint256")]
       ]);
-      xdr2.union("ContractIdPreimage", {
-        switchOn: xdr2.lookup("ContractIdPreimageType"),
+      xdr3.union("ContractIdPreimage", {
+        switchOn: xdr3.lookup("ContractIdPreimageType"),
         switchName: "type",
         switches: [
           ["contractIdPreimageFromAddress", "fromAddress"],
           ["contractIdPreimageFromAsset", "fromAsset"]
         ],
         arms: {
-          fromAddress: xdr2.lookup("ContractIdPreimageFromAddress"),
-          fromAsset: xdr2.lookup("Asset")
+          fromAddress: xdr3.lookup("ContractIdPreimageFromAddress"),
+          fromAsset: xdr3.lookup("Asset")
         }
       });
-      xdr2.struct("CreateContractArgs", [
-        ["contractIdPreimage", xdr2.lookup("ContractIdPreimage")],
-        ["executable", xdr2.lookup("ContractExecutable")]
+      xdr3.struct("CreateContractArgs", [
+        ["contractIdPreimage", xdr3.lookup("ContractIdPreimage")],
+        ["executable", xdr3.lookup("ContractExecutable")]
       ]);
-      xdr2.struct("CreateContractArgsV2", [
-        ["contractIdPreimage", xdr2.lookup("ContractIdPreimage")],
-        ["executable", xdr2.lookup("ContractExecutable")],
-        ["constructorArgs", xdr2.varArray(xdr2.lookup("ScVal"), 2147483647)]
+      xdr3.struct("CreateContractArgsV2", [
+        ["contractIdPreimage", xdr3.lookup("ContractIdPreimage")],
+        ["executable", xdr3.lookup("ContractExecutable")],
+        ["constructorArgs", xdr3.varArray(xdr3.lookup("ScVal"), 2147483647)]
       ]);
-      xdr2.struct("InvokeContractArgs", [
-        ["contractAddress", xdr2.lookup("ScAddress")],
-        ["functionName", xdr2.lookup("ScSymbol")],
-        ["args", xdr2.varArray(xdr2.lookup("ScVal"), 2147483647)]
+      xdr3.struct("InvokeContractArgs", [
+        ["contractAddress", xdr3.lookup("ScAddress")],
+        ["functionName", xdr3.lookup("ScSymbol")],
+        ["args", xdr3.varArray(xdr3.lookup("ScVal"), 2147483647)]
       ]);
-      xdr2.union("HostFunction", {
-        switchOn: xdr2.lookup("HostFunctionType"),
+      xdr3.union("HostFunction", {
+        switchOn: xdr3.lookup("HostFunctionType"),
         switchName: "type",
         switches: [
           ["hostFunctionTypeInvokeContract", "invokeContract"],
@@ -120569,19 +120569,19 @@ var init_curr_generated = __esm({
           ["hostFunctionTypeCreateContractV2", "createContractV2"]
         ],
         arms: {
-          invokeContract: xdr2.lookup("InvokeContractArgs"),
-          createContract: xdr2.lookup("CreateContractArgs"),
-          wasm: xdr2.varOpaque(),
-          createContractV2: xdr2.lookup("CreateContractArgsV2")
+          invokeContract: xdr3.lookup("InvokeContractArgs"),
+          createContract: xdr3.lookup("CreateContractArgs"),
+          wasm: xdr3.varOpaque(),
+          createContractV2: xdr3.lookup("CreateContractArgsV2")
         }
       });
-      xdr2.enum("SorobanAuthorizedFunctionType", {
+      xdr3.enum("SorobanAuthorizedFunctionType", {
         sorobanAuthorizedFunctionTypeContractFn: 0,
         sorobanAuthorizedFunctionTypeCreateContractHostFn: 1,
         sorobanAuthorizedFunctionTypeCreateContractV2HostFn: 2
       });
-      xdr2.union("SorobanAuthorizedFunction", {
-        switchOn: xdr2.lookup("SorobanAuthorizedFunctionType"),
+      xdr3.union("SorobanAuthorizedFunction", {
+        switchOn: xdr3.lookup("SorobanAuthorizedFunctionType"),
         switchName: "type",
         switches: [
           ["sorobanAuthorizedFunctionTypeContractFn", "contractFn"],
@@ -120595,81 +120595,81 @@ var init_curr_generated = __esm({
           ]
         ],
         arms: {
-          contractFn: xdr2.lookup("InvokeContractArgs"),
-          createContractHostFn: xdr2.lookup("CreateContractArgs"),
-          createContractV2HostFn: xdr2.lookup("CreateContractArgsV2")
+          contractFn: xdr3.lookup("InvokeContractArgs"),
+          createContractHostFn: xdr3.lookup("CreateContractArgs"),
+          createContractV2HostFn: xdr3.lookup("CreateContractArgsV2")
         }
       });
-      xdr2.struct("SorobanAuthorizedInvocation", [
-        ["function", xdr2.lookup("SorobanAuthorizedFunction")],
+      xdr3.struct("SorobanAuthorizedInvocation", [
+        ["function", xdr3.lookup("SorobanAuthorizedFunction")],
         [
           "subInvocations",
-          xdr2.varArray(xdr2.lookup("SorobanAuthorizedInvocation"), 2147483647)
+          xdr3.varArray(xdr3.lookup("SorobanAuthorizedInvocation"), 2147483647)
         ]
       ]);
-      xdr2.struct("SorobanAddressCredentials", [
-        ["address", xdr2.lookup("ScAddress")],
-        ["nonce", xdr2.lookup("Int64")],
-        ["signatureExpirationLedger", xdr2.lookup("Uint32")],
-        ["signature", xdr2.lookup("ScVal")]
+      xdr3.struct("SorobanAddressCredentials", [
+        ["address", xdr3.lookup("ScAddress")],
+        ["nonce", xdr3.lookup("Int64")],
+        ["signatureExpirationLedger", xdr3.lookup("Uint32")],
+        ["signature", xdr3.lookup("ScVal")]
       ]);
-      xdr2.struct("SorobanDelegateSignature", [
-        ["address", xdr2.lookup("ScAddress")],
-        ["signature", xdr2.lookup("ScVal")],
+      xdr3.struct("SorobanDelegateSignature", [
+        ["address", xdr3.lookup("ScAddress")],
+        ["signature", xdr3.lookup("ScVal")],
         [
           "nestedDelegates",
-          xdr2.varArray(xdr2.lookup("SorobanDelegateSignature"), 2147483647)
+          xdr3.varArray(xdr3.lookup("SorobanDelegateSignature"), 2147483647)
         ]
       ]);
-      xdr2.struct("SorobanAddressCredentialsWithDelegates", [
-        ["addressCredentials", xdr2.lookup("SorobanAddressCredentials")],
+      xdr3.struct("SorobanAddressCredentialsWithDelegates", [
+        ["addressCredentials", xdr3.lookup("SorobanAddressCredentials")],
         [
           "delegates",
-          xdr2.varArray(xdr2.lookup("SorobanDelegateSignature"), 2147483647)
+          xdr3.varArray(xdr3.lookup("SorobanDelegateSignature"), 2147483647)
         ]
       ]);
-      xdr2.enum("SorobanCredentialsType", {
+      xdr3.enum("SorobanCredentialsType", {
         sorobanCredentialsSourceAccount: 0,
         sorobanCredentialsAddress: 1,
         sorobanCredentialsAddressV2: 2,
         sorobanCredentialsAddressWithDelegates: 3
       });
-      xdr2.union("SorobanCredentials", {
-        switchOn: xdr2.lookup("SorobanCredentialsType"),
+      xdr3.union("SorobanCredentials", {
+        switchOn: xdr3.lookup("SorobanCredentialsType"),
         switchName: "type",
         switches: [
-          ["sorobanCredentialsSourceAccount", xdr2.void()],
+          ["sorobanCredentialsSourceAccount", xdr3.void()],
           ["sorobanCredentialsAddress", "address"],
           ["sorobanCredentialsAddressV2", "addressV2"],
           ["sorobanCredentialsAddressWithDelegates", "addressWithDelegates"]
         ],
         arms: {
-          address: xdr2.lookup("SorobanAddressCredentials"),
-          addressV2: xdr2.lookup("SorobanAddressCredentials"),
-          addressWithDelegates: xdr2.lookup(
+          address: xdr3.lookup("SorobanAddressCredentials"),
+          addressV2: xdr3.lookup("SorobanAddressCredentials"),
+          addressWithDelegates: xdr3.lookup(
             "SorobanAddressCredentialsWithDelegates"
           )
         }
       });
-      xdr2.struct("SorobanAuthorizationEntry", [
-        ["credentials", xdr2.lookup("SorobanCredentials")],
-        ["rootInvocation", xdr2.lookup("SorobanAuthorizedInvocation")]
+      xdr3.struct("SorobanAuthorizationEntry", [
+        ["credentials", xdr3.lookup("SorobanCredentials")],
+        ["rootInvocation", xdr3.lookup("SorobanAuthorizedInvocation")]
       ]);
-      xdr2.typedef(
+      xdr3.typedef(
         "SorobanAuthorizationEntries",
-        xdr2.varArray(xdr2.lookup("SorobanAuthorizationEntry"), 2147483647)
+        xdr3.varArray(xdr3.lookup("SorobanAuthorizationEntry"), 2147483647)
       );
-      xdr2.struct("InvokeHostFunctionOp", [
-        ["hostFunction", xdr2.lookup("HostFunction")],
-        ["auth", xdr2.varArray(xdr2.lookup("SorobanAuthorizationEntry"), 2147483647)]
+      xdr3.struct("InvokeHostFunctionOp", [
+        ["hostFunction", xdr3.lookup("HostFunction")],
+        ["auth", xdr3.varArray(xdr3.lookup("SorobanAuthorizationEntry"), 2147483647)]
       ]);
-      xdr2.struct("ExtendFootprintTtlOp", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["extendTo", xdr2.lookup("Uint32")]
+      xdr3.struct("ExtendFootprintTtlOp", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["extendTo", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("RestoreFootprintOp", [["ext", xdr2.lookup("ExtensionPoint")]]);
-      xdr2.union("OperationBody", {
-        switchOn: xdr2.lookup("OperationType"),
+      xdr3.struct("RestoreFootprintOp", [["ext", xdr3.lookup("ExtensionPoint")]]);
+      xdr3.union("OperationBody", {
+        switchOn: xdr3.lookup("OperationType"),
         switchName: "type",
         switches: [
           ["createAccount", "createAccountOp"],
@@ -120681,7 +120681,7 @@ var init_curr_generated = __esm({
           ["changeTrust", "changeTrustOp"],
           ["allowTrust", "allowTrustOp"],
           ["accountMerge", "destination"],
-          ["inflation", xdr2.void()],
+          ["inflation", xdr3.void()],
           ["manageData", "manageDataOp"],
           ["bumpSequence", "bumpSequenceOp"],
           ["manageBuyOffer", "manageBuyOfferOp"],
@@ -120689,7 +120689,7 @@ var init_curr_generated = __esm({
           ["createClaimableBalance", "createClaimableBalanceOp"],
           ["claimClaimableBalance", "claimClaimableBalanceOp"],
           ["beginSponsoringFutureReserves", "beginSponsoringFutureReservesOp"],
-          ["endSponsoringFutureReserves", xdr2.void()],
+          ["endSponsoringFutureReserves", xdr3.void()],
           ["revokeSponsorship", "revokeSponsorshipOp"],
           ["clawback", "clawbackOp"],
           ["clawbackClaimableBalance", "clawbackClaimableBalanceOp"],
@@ -120701,70 +120701,70 @@ var init_curr_generated = __esm({
           ["restoreFootprint", "restoreFootprintOp"]
         ],
         arms: {
-          createAccountOp: xdr2.lookup("CreateAccountOp"),
-          paymentOp: xdr2.lookup("PaymentOp"),
-          pathPaymentStrictReceiveOp: xdr2.lookup("PathPaymentStrictReceiveOp"),
-          manageSellOfferOp: xdr2.lookup("ManageSellOfferOp"),
-          createPassiveSellOfferOp: xdr2.lookup("CreatePassiveSellOfferOp"),
-          setOptionsOp: xdr2.lookup("SetOptionsOp"),
-          changeTrustOp: xdr2.lookup("ChangeTrustOp"),
-          allowTrustOp: xdr2.lookup("AllowTrustOp"),
-          destination: xdr2.lookup("MuxedAccount"),
-          manageDataOp: xdr2.lookup("ManageDataOp"),
-          bumpSequenceOp: xdr2.lookup("BumpSequenceOp"),
-          manageBuyOfferOp: xdr2.lookup("ManageBuyOfferOp"),
-          pathPaymentStrictSendOp: xdr2.lookup("PathPaymentStrictSendOp"),
-          createClaimableBalanceOp: xdr2.lookup("CreateClaimableBalanceOp"),
-          claimClaimableBalanceOp: xdr2.lookup("ClaimClaimableBalanceOp"),
-          beginSponsoringFutureReservesOp: xdr2.lookup(
+          createAccountOp: xdr3.lookup("CreateAccountOp"),
+          paymentOp: xdr3.lookup("PaymentOp"),
+          pathPaymentStrictReceiveOp: xdr3.lookup("PathPaymentStrictReceiveOp"),
+          manageSellOfferOp: xdr3.lookup("ManageSellOfferOp"),
+          createPassiveSellOfferOp: xdr3.lookup("CreatePassiveSellOfferOp"),
+          setOptionsOp: xdr3.lookup("SetOptionsOp"),
+          changeTrustOp: xdr3.lookup("ChangeTrustOp"),
+          allowTrustOp: xdr3.lookup("AllowTrustOp"),
+          destination: xdr3.lookup("MuxedAccount"),
+          manageDataOp: xdr3.lookup("ManageDataOp"),
+          bumpSequenceOp: xdr3.lookup("BumpSequenceOp"),
+          manageBuyOfferOp: xdr3.lookup("ManageBuyOfferOp"),
+          pathPaymentStrictSendOp: xdr3.lookup("PathPaymentStrictSendOp"),
+          createClaimableBalanceOp: xdr3.lookup("CreateClaimableBalanceOp"),
+          claimClaimableBalanceOp: xdr3.lookup("ClaimClaimableBalanceOp"),
+          beginSponsoringFutureReservesOp: xdr3.lookup(
             "BeginSponsoringFutureReservesOp"
           ),
-          revokeSponsorshipOp: xdr2.lookup("RevokeSponsorshipOp"),
-          clawbackOp: xdr2.lookup("ClawbackOp"),
-          clawbackClaimableBalanceOp: xdr2.lookup("ClawbackClaimableBalanceOp"),
-          setTrustLineFlagsOp: xdr2.lookup("SetTrustLineFlagsOp"),
-          liquidityPoolDepositOp: xdr2.lookup("LiquidityPoolDepositOp"),
-          liquidityPoolWithdrawOp: xdr2.lookup("LiquidityPoolWithdrawOp"),
-          invokeHostFunctionOp: xdr2.lookup("InvokeHostFunctionOp"),
-          extendFootprintTtlOp: xdr2.lookup("ExtendFootprintTtlOp"),
-          restoreFootprintOp: xdr2.lookup("RestoreFootprintOp")
+          revokeSponsorshipOp: xdr3.lookup("RevokeSponsorshipOp"),
+          clawbackOp: xdr3.lookup("ClawbackOp"),
+          clawbackClaimableBalanceOp: xdr3.lookup("ClawbackClaimableBalanceOp"),
+          setTrustLineFlagsOp: xdr3.lookup("SetTrustLineFlagsOp"),
+          liquidityPoolDepositOp: xdr3.lookup("LiquidityPoolDepositOp"),
+          liquidityPoolWithdrawOp: xdr3.lookup("LiquidityPoolWithdrawOp"),
+          invokeHostFunctionOp: xdr3.lookup("InvokeHostFunctionOp"),
+          extendFootprintTtlOp: xdr3.lookup("ExtendFootprintTtlOp"),
+          restoreFootprintOp: xdr3.lookup("RestoreFootprintOp")
         }
       });
-      xdr2.struct("Operation", [
-        ["sourceAccount", xdr2.option(xdr2.lookup("MuxedAccount"))],
-        ["body", xdr2.lookup("OperationBody")]
+      xdr3.struct("Operation", [
+        ["sourceAccount", xdr3.option(xdr3.lookup("MuxedAccount"))],
+        ["body", xdr3.lookup("OperationBody")]
       ]);
-      xdr2.struct("HashIdPreimageOperationId", [
-        ["sourceAccount", xdr2.lookup("AccountId")],
-        ["seqNum", xdr2.lookup("SequenceNumber")],
-        ["opNum", xdr2.lookup("Uint32")]
+      xdr3.struct("HashIdPreimageOperationId", [
+        ["sourceAccount", xdr3.lookup("AccountId")],
+        ["seqNum", xdr3.lookup("SequenceNumber")],
+        ["opNum", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("HashIdPreimageRevokeId", [
-        ["sourceAccount", xdr2.lookup("AccountId")],
-        ["seqNum", xdr2.lookup("SequenceNumber")],
-        ["opNum", xdr2.lookup("Uint32")],
-        ["liquidityPoolId", xdr2.lookup("PoolId")],
-        ["asset", xdr2.lookup("Asset")]
+      xdr3.struct("HashIdPreimageRevokeId", [
+        ["sourceAccount", xdr3.lookup("AccountId")],
+        ["seqNum", xdr3.lookup("SequenceNumber")],
+        ["opNum", xdr3.lookup("Uint32")],
+        ["liquidityPoolId", xdr3.lookup("PoolId")],
+        ["asset", xdr3.lookup("Asset")]
       ]);
-      xdr2.struct("HashIdPreimageContractId", [
-        ["networkId", xdr2.lookup("Hash")],
-        ["contractIdPreimage", xdr2.lookup("ContractIdPreimage")]
+      xdr3.struct("HashIdPreimageContractId", [
+        ["networkId", xdr3.lookup("Hash")],
+        ["contractIdPreimage", xdr3.lookup("ContractIdPreimage")]
       ]);
-      xdr2.struct("HashIdPreimageSorobanAuthorization", [
-        ["networkId", xdr2.lookup("Hash")],
-        ["nonce", xdr2.lookup("Int64")],
-        ["signatureExpirationLedger", xdr2.lookup("Uint32")],
-        ["invocation", xdr2.lookup("SorobanAuthorizedInvocation")]
+      xdr3.struct("HashIdPreimageSorobanAuthorization", [
+        ["networkId", xdr3.lookup("Hash")],
+        ["nonce", xdr3.lookup("Int64")],
+        ["signatureExpirationLedger", xdr3.lookup("Uint32")],
+        ["invocation", xdr3.lookup("SorobanAuthorizedInvocation")]
       ]);
-      xdr2.struct("HashIdPreimageSorobanAuthorizationWithAddress", [
-        ["networkId", xdr2.lookup("Hash")],
-        ["nonce", xdr2.lookup("Int64")],
-        ["signatureExpirationLedger", xdr2.lookup("Uint32")],
-        ["address", xdr2.lookup("ScAddress")],
-        ["invocation", xdr2.lookup("SorobanAuthorizedInvocation")]
+      xdr3.struct("HashIdPreimageSorobanAuthorizationWithAddress", [
+        ["networkId", xdr3.lookup("Hash")],
+        ["nonce", xdr3.lookup("Int64")],
+        ["signatureExpirationLedger", xdr3.lookup("Uint32")],
+        ["address", xdr3.lookup("ScAddress")],
+        ["invocation", xdr3.lookup("SorobanAuthorizedInvocation")]
       ]);
-      xdr2.union("HashIdPreimage", {
-        switchOn: xdr2.lookup("EnvelopeType"),
+      xdr3.union("HashIdPreimage", {
+        switchOn: xdr3.lookup("EnvelopeType"),
         switchName: "type",
         switches: [
           ["envelopeTypeOpId", "operationId"],
@@ -120777,177 +120777,177 @@ var init_curr_generated = __esm({
           ]
         ],
         arms: {
-          operationId: xdr2.lookup("HashIdPreimageOperationId"),
-          revokeId: xdr2.lookup("HashIdPreimageRevokeId"),
-          contractId: xdr2.lookup("HashIdPreimageContractId"),
-          sorobanAuthorization: xdr2.lookup("HashIdPreimageSorobanAuthorization"),
-          sorobanAuthorizationWithAddress: xdr2.lookup(
+          operationId: xdr3.lookup("HashIdPreimageOperationId"),
+          revokeId: xdr3.lookup("HashIdPreimageRevokeId"),
+          contractId: xdr3.lookup("HashIdPreimageContractId"),
+          sorobanAuthorization: xdr3.lookup("HashIdPreimageSorobanAuthorization"),
+          sorobanAuthorizationWithAddress: xdr3.lookup(
             "HashIdPreimageSorobanAuthorizationWithAddress"
           )
         }
       });
-      xdr2.enum("MemoType", {
+      xdr3.enum("MemoType", {
         memoNone: 0,
         memoText: 1,
         memoId: 2,
         memoHash: 3,
         memoReturn: 4
       });
-      xdr2.union("Memo", {
-        switchOn: xdr2.lookup("MemoType"),
+      xdr3.union("Memo", {
+        switchOn: xdr3.lookup("MemoType"),
         switchName: "type",
         switches: [
-          ["memoNone", xdr2.void()],
+          ["memoNone", xdr3.void()],
           ["memoText", "text"],
           ["memoId", "id"],
           ["memoHash", "hash"],
           ["memoReturn", "retHash"]
         ],
         arms: {
-          text: xdr2.string(28),
-          id: xdr2.lookup("Uint64"),
-          hash: xdr2.lookup("Hash"),
-          retHash: xdr2.lookup("Hash")
+          text: xdr3.string(28),
+          id: xdr3.lookup("Uint64"),
+          hash: xdr3.lookup("Hash"),
+          retHash: xdr3.lookup("Hash")
         }
       });
-      xdr2.struct("TimeBounds", [
-        ["minTime", xdr2.lookup("TimePoint")],
-        ["maxTime", xdr2.lookup("TimePoint")]
+      xdr3.struct("TimeBounds", [
+        ["minTime", xdr3.lookup("TimePoint")],
+        ["maxTime", xdr3.lookup("TimePoint")]
       ]);
-      xdr2.struct("LedgerBounds", [
-        ["minLedger", xdr2.lookup("Uint32")],
-        ["maxLedger", xdr2.lookup("Uint32")]
+      xdr3.struct("LedgerBounds", [
+        ["minLedger", xdr3.lookup("Uint32")],
+        ["maxLedger", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("PreconditionsV2", [
-        ["timeBounds", xdr2.option(xdr2.lookup("TimeBounds"))],
-        ["ledgerBounds", xdr2.option(xdr2.lookup("LedgerBounds"))],
-        ["minSeqNum", xdr2.option(xdr2.lookup("SequenceNumber"))],
-        ["minSeqAge", xdr2.lookup("Duration")],
-        ["minSeqLedgerGap", xdr2.lookup("Uint32")],
-        ["extraSigners", xdr2.varArray(xdr2.lookup("SignerKey"), 2)]
+      xdr3.struct("PreconditionsV2", [
+        ["timeBounds", xdr3.option(xdr3.lookup("TimeBounds"))],
+        ["ledgerBounds", xdr3.option(xdr3.lookup("LedgerBounds"))],
+        ["minSeqNum", xdr3.option(xdr3.lookup("SequenceNumber"))],
+        ["minSeqAge", xdr3.lookup("Duration")],
+        ["minSeqLedgerGap", xdr3.lookup("Uint32")],
+        ["extraSigners", xdr3.varArray(xdr3.lookup("SignerKey"), 2)]
       ]);
-      xdr2.enum("PreconditionType", {
+      xdr3.enum("PreconditionType", {
         precondNone: 0,
         precondTime: 1,
         precondV2: 2
       });
-      xdr2.union("Preconditions", {
-        switchOn: xdr2.lookup("PreconditionType"),
+      xdr3.union("Preconditions", {
+        switchOn: xdr3.lookup("PreconditionType"),
         switchName: "type",
         switches: [
-          ["precondNone", xdr2.void()],
+          ["precondNone", xdr3.void()],
           ["precondTime", "timeBounds"],
           ["precondV2", "v2"]
         ],
         arms: {
-          timeBounds: xdr2.lookup("TimeBounds"),
-          v2: xdr2.lookup("PreconditionsV2")
+          timeBounds: xdr3.lookup("TimeBounds"),
+          v2: xdr3.lookup("PreconditionsV2")
         }
       });
-      xdr2.struct("LedgerFootprint", [
-        ["readOnly", xdr2.varArray(xdr2.lookup("LedgerKey"), 2147483647)],
-        ["readWrite", xdr2.varArray(xdr2.lookup("LedgerKey"), 2147483647)]
+      xdr3.struct("LedgerFootprint", [
+        ["readOnly", xdr3.varArray(xdr3.lookup("LedgerKey"), 2147483647)],
+        ["readWrite", xdr3.varArray(xdr3.lookup("LedgerKey"), 2147483647)]
       ]);
-      xdr2.struct("SorobanResources", [
-        ["footprint", xdr2.lookup("LedgerFootprint")],
-        ["instructions", xdr2.lookup("Uint32")],
-        ["diskReadBytes", xdr2.lookup("Uint32")],
-        ["writeBytes", xdr2.lookup("Uint32")]
+      xdr3.struct("SorobanResources", [
+        ["footprint", xdr3.lookup("LedgerFootprint")],
+        ["instructions", xdr3.lookup("Uint32")],
+        ["diskReadBytes", xdr3.lookup("Uint32")],
+        ["writeBytes", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("SorobanResourcesExtV0", [
-        ["archivedSorobanEntries", xdr2.varArray(xdr2.lookup("Uint32"), 2147483647)]
+      xdr3.struct("SorobanResourcesExtV0", [
+        ["archivedSorobanEntries", xdr3.varArray(xdr3.lookup("Uint32"), 2147483647)]
       ]);
-      xdr2.union("SorobanTransactionDataExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("SorobanTransactionDataExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "resourceExt"]
         ],
         arms: {
-          resourceExt: xdr2.lookup("SorobanResourcesExtV0")
+          resourceExt: xdr3.lookup("SorobanResourcesExtV0")
         }
       });
-      xdr2.struct("SorobanTransactionData", [
-        ["ext", xdr2.lookup("SorobanTransactionDataExt")],
-        ["resources", xdr2.lookup("SorobanResources")],
-        ["resourceFee", xdr2.lookup("Int64")]
+      xdr3.struct("SorobanTransactionData", [
+        ["ext", xdr3.lookup("SorobanTransactionDataExt")],
+        ["resources", xdr3.lookup("SorobanResources")],
+        ["resourceFee", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("TransactionV0Ext", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionV0Ext", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("TransactionV0", [
-        ["sourceAccountEd25519", xdr2.lookup("Uint256")],
-        ["fee", xdr2.lookup("Uint32")],
-        ["seqNum", xdr2.lookup("SequenceNumber")],
-        ["timeBounds", xdr2.option(xdr2.lookup("TimeBounds"))],
-        ["memo", xdr2.lookup("Memo")],
+      xdr3.struct("TransactionV0", [
+        ["sourceAccountEd25519", xdr3.lookup("Uint256")],
+        ["fee", xdr3.lookup("Uint32")],
+        ["seqNum", xdr3.lookup("SequenceNumber")],
+        ["timeBounds", xdr3.option(xdr3.lookup("TimeBounds"))],
+        ["memo", xdr3.lookup("Memo")],
         [
           "operations",
-          xdr2.varArray(xdr2.lookup("Operation"), xdr2.lookup("MAX_OPS_PER_TX"))
+          xdr3.varArray(xdr3.lookup("Operation"), xdr3.lookup("MAX_OPS_PER_TX"))
         ],
-        ["ext", xdr2.lookup("TransactionV0Ext")]
+        ["ext", xdr3.lookup("TransactionV0Ext")]
       ]);
-      xdr2.struct("TransactionV0Envelope", [
-        ["tx", xdr2.lookup("TransactionV0")],
-        ["signatures", xdr2.varArray(xdr2.lookup("DecoratedSignature"), 20)]
+      xdr3.struct("TransactionV0Envelope", [
+        ["tx", xdr3.lookup("TransactionV0")],
+        ["signatures", xdr3.varArray(xdr3.lookup("DecoratedSignature"), 20)]
       ]);
-      xdr2.union("TransactionExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
         switches: [
-          [0, xdr2.void()],
+          [0, xdr3.void()],
           [1, "sorobanData"]
         ],
         arms: {
-          sorobanData: xdr2.lookup("SorobanTransactionData")
+          sorobanData: xdr3.lookup("SorobanTransactionData")
         }
       });
-      xdr2.struct("Transaction", [
-        ["sourceAccount", xdr2.lookup("MuxedAccount")],
-        ["fee", xdr2.lookup("Uint32")],
-        ["seqNum", xdr2.lookup("SequenceNumber")],
-        ["cond", xdr2.lookup("Preconditions")],
-        ["memo", xdr2.lookup("Memo")],
+      xdr3.struct("Transaction", [
+        ["sourceAccount", xdr3.lookup("MuxedAccount")],
+        ["fee", xdr3.lookup("Uint32")],
+        ["seqNum", xdr3.lookup("SequenceNumber")],
+        ["cond", xdr3.lookup("Preconditions")],
+        ["memo", xdr3.lookup("Memo")],
         [
           "operations",
-          xdr2.varArray(xdr2.lookup("Operation"), xdr2.lookup("MAX_OPS_PER_TX"))
+          xdr3.varArray(xdr3.lookup("Operation"), xdr3.lookup("MAX_OPS_PER_TX"))
         ],
-        ["ext", xdr2.lookup("TransactionExt")]
+        ["ext", xdr3.lookup("TransactionExt")]
       ]);
-      xdr2.struct("TransactionV1Envelope", [
-        ["tx", xdr2.lookup("Transaction")],
-        ["signatures", xdr2.varArray(xdr2.lookup("DecoratedSignature"), 20)]
+      xdr3.struct("TransactionV1Envelope", [
+        ["tx", xdr3.lookup("Transaction")],
+        ["signatures", xdr3.varArray(xdr3.lookup("DecoratedSignature"), 20)]
       ]);
-      xdr2.union("FeeBumpTransactionInnerTx", {
-        switchOn: xdr2.lookup("EnvelopeType"),
+      xdr3.union("FeeBumpTransactionInnerTx", {
+        switchOn: xdr3.lookup("EnvelopeType"),
         switchName: "type",
         switches: [["envelopeTypeTx", "v1"]],
         arms: {
-          v1: xdr2.lookup("TransactionV1Envelope")
+          v1: xdr3.lookup("TransactionV1Envelope")
         }
       });
-      xdr2.union("FeeBumpTransactionExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("FeeBumpTransactionExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("FeeBumpTransaction", [
-        ["feeSource", xdr2.lookup("MuxedAccount")],
-        ["fee", xdr2.lookup("Int64")],
-        ["innerTx", xdr2.lookup("FeeBumpTransactionInnerTx")],
-        ["ext", xdr2.lookup("FeeBumpTransactionExt")]
+      xdr3.struct("FeeBumpTransaction", [
+        ["feeSource", xdr3.lookup("MuxedAccount")],
+        ["fee", xdr3.lookup("Int64")],
+        ["innerTx", xdr3.lookup("FeeBumpTransactionInnerTx")],
+        ["ext", xdr3.lookup("FeeBumpTransactionExt")]
       ]);
-      xdr2.struct("FeeBumpTransactionEnvelope", [
-        ["tx", xdr2.lookup("FeeBumpTransaction")],
-        ["signatures", xdr2.varArray(xdr2.lookup("DecoratedSignature"), 20)]
+      xdr3.struct("FeeBumpTransactionEnvelope", [
+        ["tx", xdr3.lookup("FeeBumpTransaction")],
+        ["signatures", xdr3.varArray(xdr3.lookup("DecoratedSignature"), 20)]
       ]);
-      xdr2.union("TransactionEnvelope", {
-        switchOn: xdr2.lookup("EnvelopeType"),
+      xdr3.union("TransactionEnvelope", {
+        switchOn: xdr3.lookup("EnvelopeType"),
         switchName: "type",
         switches: [
           ["envelopeTypeTxV0", "v0"],
@@ -120955,60 +120955,60 @@ var init_curr_generated = __esm({
           ["envelopeTypeTxFeeBump", "feeBump"]
         ],
         arms: {
-          v0: xdr2.lookup("TransactionV0Envelope"),
-          v1: xdr2.lookup("TransactionV1Envelope"),
-          feeBump: xdr2.lookup("FeeBumpTransactionEnvelope")
+          v0: xdr3.lookup("TransactionV0Envelope"),
+          v1: xdr3.lookup("TransactionV1Envelope"),
+          feeBump: xdr3.lookup("FeeBumpTransactionEnvelope")
         }
       });
-      xdr2.union("TransactionSignaturePayloadTaggedTransaction", {
-        switchOn: xdr2.lookup("EnvelopeType"),
+      xdr3.union("TransactionSignaturePayloadTaggedTransaction", {
+        switchOn: xdr3.lookup("EnvelopeType"),
         switchName: "type",
         switches: [
           ["envelopeTypeTx", "tx"],
           ["envelopeTypeTxFeeBump", "feeBump"]
         ],
         arms: {
-          tx: xdr2.lookup("Transaction"),
-          feeBump: xdr2.lookup("FeeBumpTransaction")
+          tx: xdr3.lookup("Transaction"),
+          feeBump: xdr3.lookup("FeeBumpTransaction")
         }
       });
-      xdr2.struct("TransactionSignaturePayload", [
-        ["networkId", xdr2.lookup("Hash")],
+      xdr3.struct("TransactionSignaturePayload", [
+        ["networkId", xdr3.lookup("Hash")],
         [
           "taggedTransaction",
-          xdr2.lookup("TransactionSignaturePayloadTaggedTransaction")
+          xdr3.lookup("TransactionSignaturePayloadTaggedTransaction")
         ]
       ]);
-      xdr2.enum("ClaimAtomType", {
+      xdr3.enum("ClaimAtomType", {
         claimAtomTypeV0: 0,
         claimAtomTypeOrderBook: 1,
         claimAtomTypeLiquidityPool: 2
       });
-      xdr2.struct("ClaimOfferAtomV0", [
-        ["sellerEd25519", xdr2.lookup("Uint256")],
-        ["offerId", xdr2.lookup("Int64")],
-        ["assetSold", xdr2.lookup("Asset")],
-        ["amountSold", xdr2.lookup("Int64")],
-        ["assetBought", xdr2.lookup("Asset")],
-        ["amountBought", xdr2.lookup("Int64")]
+      xdr3.struct("ClaimOfferAtomV0", [
+        ["sellerEd25519", xdr3.lookup("Uint256")],
+        ["offerId", xdr3.lookup("Int64")],
+        ["assetSold", xdr3.lookup("Asset")],
+        ["amountSold", xdr3.lookup("Int64")],
+        ["assetBought", xdr3.lookup("Asset")],
+        ["amountBought", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ClaimOfferAtom", [
-        ["sellerId", xdr2.lookup("AccountId")],
-        ["offerId", xdr2.lookup("Int64")],
-        ["assetSold", xdr2.lookup("Asset")],
-        ["amountSold", xdr2.lookup("Int64")],
-        ["assetBought", xdr2.lookup("Asset")],
-        ["amountBought", xdr2.lookup("Int64")]
+      xdr3.struct("ClaimOfferAtom", [
+        ["sellerId", xdr3.lookup("AccountId")],
+        ["offerId", xdr3.lookup("Int64")],
+        ["assetSold", xdr3.lookup("Asset")],
+        ["amountSold", xdr3.lookup("Int64")],
+        ["assetBought", xdr3.lookup("Asset")],
+        ["amountBought", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ClaimLiquidityAtom", [
-        ["liquidityPoolId", xdr2.lookup("PoolId")],
-        ["assetSold", xdr2.lookup("Asset")],
-        ["amountSold", xdr2.lookup("Int64")],
-        ["assetBought", xdr2.lookup("Asset")],
-        ["amountBought", xdr2.lookup("Int64")]
+      xdr3.struct("ClaimLiquidityAtom", [
+        ["liquidityPoolId", xdr3.lookup("PoolId")],
+        ["assetSold", xdr3.lookup("Asset")],
+        ["amountSold", xdr3.lookup("Int64")],
+        ["assetBought", xdr3.lookup("Asset")],
+        ["amountBought", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("ClaimAtom", {
-        switchOn: xdr2.lookup("ClaimAtomType"),
+      xdr3.union("ClaimAtom", {
+        switchOn: xdr3.lookup("ClaimAtomType"),
         switchName: "type",
         switches: [
           ["claimAtomTypeV0", "v0"],
@@ -121016,31 +121016,31 @@ var init_curr_generated = __esm({
           ["claimAtomTypeLiquidityPool", "liquidityPool"]
         ],
         arms: {
-          v0: xdr2.lookup("ClaimOfferAtomV0"),
-          orderBook: xdr2.lookup("ClaimOfferAtom"),
-          liquidityPool: xdr2.lookup("ClaimLiquidityAtom")
+          v0: xdr3.lookup("ClaimOfferAtomV0"),
+          orderBook: xdr3.lookup("ClaimOfferAtom"),
+          liquidityPool: xdr3.lookup("ClaimLiquidityAtom")
         }
       });
-      xdr2.enum("CreateAccountResultCode", {
+      xdr3.enum("CreateAccountResultCode", {
         createAccountSuccess: 0,
         createAccountMalformed: -1,
         createAccountUnderfunded: -2,
         createAccountLowReserve: -3,
         createAccountAlreadyExist: -4
       });
-      xdr2.union("CreateAccountResult", {
-        switchOn: xdr2.lookup("CreateAccountResultCode"),
+      xdr3.union("CreateAccountResult", {
+        switchOn: xdr3.lookup("CreateAccountResultCode"),
         switchName: "code",
         switches: [
-          ["createAccountSuccess", xdr2.void()],
-          ["createAccountMalformed", xdr2.void()],
-          ["createAccountUnderfunded", xdr2.void()],
-          ["createAccountLowReserve", xdr2.void()],
-          ["createAccountAlreadyExist", xdr2.void()]
+          ["createAccountSuccess", xdr3.void()],
+          ["createAccountMalformed", xdr3.void()],
+          ["createAccountUnderfunded", xdr3.void()],
+          ["createAccountLowReserve", xdr3.void()],
+          ["createAccountAlreadyExist", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("PaymentResultCode", {
+      xdr3.enum("PaymentResultCode", {
         paymentSuccess: 0,
         paymentMalformed: -1,
         paymentUnderfunded: -2,
@@ -121052,24 +121052,24 @@ var init_curr_generated = __esm({
         paymentLineFull: -8,
         paymentNoIssuer: -9
       });
-      xdr2.union("PaymentResult", {
-        switchOn: xdr2.lookup("PaymentResultCode"),
+      xdr3.union("PaymentResult", {
+        switchOn: xdr3.lookup("PaymentResultCode"),
         switchName: "code",
         switches: [
-          ["paymentSuccess", xdr2.void()],
-          ["paymentMalformed", xdr2.void()],
-          ["paymentUnderfunded", xdr2.void()],
-          ["paymentSrcNoTrust", xdr2.void()],
-          ["paymentSrcNotAuthorized", xdr2.void()],
-          ["paymentNoDestination", xdr2.void()],
-          ["paymentNoTrust", xdr2.void()],
-          ["paymentNotAuthorized", xdr2.void()],
-          ["paymentLineFull", xdr2.void()],
-          ["paymentNoIssuer", xdr2.void()]
+          ["paymentSuccess", xdr3.void()],
+          ["paymentMalformed", xdr3.void()],
+          ["paymentUnderfunded", xdr3.void()],
+          ["paymentSrcNoTrust", xdr3.void()],
+          ["paymentSrcNotAuthorized", xdr3.void()],
+          ["paymentNoDestination", xdr3.void()],
+          ["paymentNoTrust", xdr3.void()],
+          ["paymentNotAuthorized", xdr3.void()],
+          ["paymentLineFull", xdr3.void()],
+          ["paymentNoIssuer", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("PathPaymentStrictReceiveResultCode", {
+      xdr3.enum("PathPaymentStrictReceiveResultCode", {
         pathPaymentStrictReceiveSuccess: 0,
         pathPaymentStrictReceiveMalformed: -1,
         pathPaymentStrictReceiveUnderfunded: -2,
@@ -121084,39 +121084,39 @@ var init_curr_generated = __esm({
         pathPaymentStrictReceiveOfferCrossSelf: -11,
         pathPaymentStrictReceiveOverSendmax: -12
       });
-      xdr2.struct("SimplePaymentResult", [
-        ["destination", xdr2.lookup("AccountId")],
-        ["asset", xdr2.lookup("Asset")],
-        ["amount", xdr2.lookup("Int64")]
+      xdr3.struct("SimplePaymentResult", [
+        ["destination", xdr3.lookup("AccountId")],
+        ["asset", xdr3.lookup("Asset")],
+        ["amount", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("PathPaymentStrictReceiveResultSuccess", [
-        ["offers", xdr2.varArray(xdr2.lookup("ClaimAtom"), 2147483647)],
-        ["last", xdr2.lookup("SimplePaymentResult")]
+      xdr3.struct("PathPaymentStrictReceiveResultSuccess", [
+        ["offers", xdr3.varArray(xdr3.lookup("ClaimAtom"), 2147483647)],
+        ["last", xdr3.lookup("SimplePaymentResult")]
       ]);
-      xdr2.union("PathPaymentStrictReceiveResult", {
-        switchOn: xdr2.lookup("PathPaymentStrictReceiveResultCode"),
+      xdr3.union("PathPaymentStrictReceiveResult", {
+        switchOn: xdr3.lookup("PathPaymentStrictReceiveResultCode"),
         switchName: "code",
         switches: [
           ["pathPaymentStrictReceiveSuccess", "success"],
-          ["pathPaymentStrictReceiveMalformed", xdr2.void()],
-          ["pathPaymentStrictReceiveUnderfunded", xdr2.void()],
-          ["pathPaymentStrictReceiveSrcNoTrust", xdr2.void()],
-          ["pathPaymentStrictReceiveSrcNotAuthorized", xdr2.void()],
-          ["pathPaymentStrictReceiveNoDestination", xdr2.void()],
-          ["pathPaymentStrictReceiveNoTrust", xdr2.void()],
-          ["pathPaymentStrictReceiveNotAuthorized", xdr2.void()],
-          ["pathPaymentStrictReceiveLineFull", xdr2.void()],
+          ["pathPaymentStrictReceiveMalformed", xdr3.void()],
+          ["pathPaymentStrictReceiveUnderfunded", xdr3.void()],
+          ["pathPaymentStrictReceiveSrcNoTrust", xdr3.void()],
+          ["pathPaymentStrictReceiveSrcNotAuthorized", xdr3.void()],
+          ["pathPaymentStrictReceiveNoDestination", xdr3.void()],
+          ["pathPaymentStrictReceiveNoTrust", xdr3.void()],
+          ["pathPaymentStrictReceiveNotAuthorized", xdr3.void()],
+          ["pathPaymentStrictReceiveLineFull", xdr3.void()],
           ["pathPaymentStrictReceiveNoIssuer", "noIssuer"],
-          ["pathPaymentStrictReceiveTooFewOffers", xdr2.void()],
-          ["pathPaymentStrictReceiveOfferCrossSelf", xdr2.void()],
-          ["pathPaymentStrictReceiveOverSendmax", xdr2.void()]
+          ["pathPaymentStrictReceiveTooFewOffers", xdr3.void()],
+          ["pathPaymentStrictReceiveOfferCrossSelf", xdr3.void()],
+          ["pathPaymentStrictReceiveOverSendmax", xdr3.void()]
         ],
         arms: {
-          success: xdr2.lookup("PathPaymentStrictReceiveResultSuccess"),
-          noIssuer: xdr2.lookup("Asset")
+          success: xdr3.lookup("PathPaymentStrictReceiveResultSuccess"),
+          noIssuer: xdr3.lookup("Asset")
         }
       });
-      xdr2.enum("PathPaymentStrictSendResultCode", {
+      xdr3.enum("PathPaymentStrictSendResultCode", {
         pathPaymentStrictSendSuccess: 0,
         pathPaymentStrictSendMalformed: -1,
         pathPaymentStrictSendUnderfunded: -2,
@@ -121131,34 +121131,34 @@ var init_curr_generated = __esm({
         pathPaymentStrictSendOfferCrossSelf: -11,
         pathPaymentStrictSendUnderDestmin: -12
       });
-      xdr2.struct("PathPaymentStrictSendResultSuccess", [
-        ["offers", xdr2.varArray(xdr2.lookup("ClaimAtom"), 2147483647)],
-        ["last", xdr2.lookup("SimplePaymentResult")]
+      xdr3.struct("PathPaymentStrictSendResultSuccess", [
+        ["offers", xdr3.varArray(xdr3.lookup("ClaimAtom"), 2147483647)],
+        ["last", xdr3.lookup("SimplePaymentResult")]
       ]);
-      xdr2.union("PathPaymentStrictSendResult", {
-        switchOn: xdr2.lookup("PathPaymentStrictSendResultCode"),
+      xdr3.union("PathPaymentStrictSendResult", {
+        switchOn: xdr3.lookup("PathPaymentStrictSendResultCode"),
         switchName: "code",
         switches: [
           ["pathPaymentStrictSendSuccess", "success"],
-          ["pathPaymentStrictSendMalformed", xdr2.void()],
-          ["pathPaymentStrictSendUnderfunded", xdr2.void()],
-          ["pathPaymentStrictSendSrcNoTrust", xdr2.void()],
-          ["pathPaymentStrictSendSrcNotAuthorized", xdr2.void()],
-          ["pathPaymentStrictSendNoDestination", xdr2.void()],
-          ["pathPaymentStrictSendNoTrust", xdr2.void()],
-          ["pathPaymentStrictSendNotAuthorized", xdr2.void()],
-          ["pathPaymentStrictSendLineFull", xdr2.void()],
+          ["pathPaymentStrictSendMalformed", xdr3.void()],
+          ["pathPaymentStrictSendUnderfunded", xdr3.void()],
+          ["pathPaymentStrictSendSrcNoTrust", xdr3.void()],
+          ["pathPaymentStrictSendSrcNotAuthorized", xdr3.void()],
+          ["pathPaymentStrictSendNoDestination", xdr3.void()],
+          ["pathPaymentStrictSendNoTrust", xdr3.void()],
+          ["pathPaymentStrictSendNotAuthorized", xdr3.void()],
+          ["pathPaymentStrictSendLineFull", xdr3.void()],
           ["pathPaymentStrictSendNoIssuer", "noIssuer"],
-          ["pathPaymentStrictSendTooFewOffers", xdr2.void()],
-          ["pathPaymentStrictSendOfferCrossSelf", xdr2.void()],
-          ["pathPaymentStrictSendUnderDestmin", xdr2.void()]
+          ["pathPaymentStrictSendTooFewOffers", xdr3.void()],
+          ["pathPaymentStrictSendOfferCrossSelf", xdr3.void()],
+          ["pathPaymentStrictSendUnderDestmin", xdr3.void()]
         ],
         arms: {
-          success: xdr2.lookup("PathPaymentStrictSendResultSuccess"),
-          noIssuer: xdr2.lookup("Asset")
+          success: xdr3.lookup("PathPaymentStrictSendResultSuccess"),
+          noIssuer: xdr3.lookup("Asset")
         }
       });
-      xdr2.enum("ManageSellOfferResultCode", {
+      xdr3.enum("ManageSellOfferResultCode", {
         manageSellOfferSuccess: 0,
         manageSellOfferMalformed: -1,
         manageSellOfferSellNoTrust: -2,
@@ -121173,50 +121173,50 @@ var init_curr_generated = __esm({
         manageSellOfferNotFound: -11,
         manageSellOfferLowReserve: -12
       });
-      xdr2.enum("ManageOfferEffect", {
+      xdr3.enum("ManageOfferEffect", {
         manageOfferCreated: 0,
         manageOfferUpdated: 1,
         manageOfferDeleted: 2
       });
-      xdr2.union("ManageOfferSuccessResultOffer", {
-        switchOn: xdr2.lookup("ManageOfferEffect"),
+      xdr3.union("ManageOfferSuccessResultOffer", {
+        switchOn: xdr3.lookup("ManageOfferEffect"),
         switchName: "effect",
         switches: [
           ["manageOfferCreated", "offer"],
           ["manageOfferUpdated", "offer"],
-          ["manageOfferDeleted", xdr2.void()]
+          ["manageOfferDeleted", xdr3.void()]
         ],
         arms: {
-          offer: xdr2.lookup("OfferEntry")
+          offer: xdr3.lookup("OfferEntry")
         }
       });
-      xdr2.struct("ManageOfferSuccessResult", [
-        ["offersClaimed", xdr2.varArray(xdr2.lookup("ClaimAtom"), 2147483647)],
-        ["offer", xdr2.lookup("ManageOfferSuccessResultOffer")]
+      xdr3.struct("ManageOfferSuccessResult", [
+        ["offersClaimed", xdr3.varArray(xdr3.lookup("ClaimAtom"), 2147483647)],
+        ["offer", xdr3.lookup("ManageOfferSuccessResultOffer")]
       ]);
-      xdr2.union("ManageSellOfferResult", {
-        switchOn: xdr2.lookup("ManageSellOfferResultCode"),
+      xdr3.union("ManageSellOfferResult", {
+        switchOn: xdr3.lookup("ManageSellOfferResultCode"),
         switchName: "code",
         switches: [
           ["manageSellOfferSuccess", "success"],
-          ["manageSellOfferMalformed", xdr2.void()],
-          ["manageSellOfferSellNoTrust", xdr2.void()],
-          ["manageSellOfferBuyNoTrust", xdr2.void()],
-          ["manageSellOfferSellNotAuthorized", xdr2.void()],
-          ["manageSellOfferBuyNotAuthorized", xdr2.void()],
-          ["manageSellOfferLineFull", xdr2.void()],
-          ["manageSellOfferUnderfunded", xdr2.void()],
-          ["manageSellOfferCrossSelf", xdr2.void()],
-          ["manageSellOfferSellNoIssuer", xdr2.void()],
-          ["manageSellOfferBuyNoIssuer", xdr2.void()],
-          ["manageSellOfferNotFound", xdr2.void()],
-          ["manageSellOfferLowReserve", xdr2.void()]
+          ["manageSellOfferMalformed", xdr3.void()],
+          ["manageSellOfferSellNoTrust", xdr3.void()],
+          ["manageSellOfferBuyNoTrust", xdr3.void()],
+          ["manageSellOfferSellNotAuthorized", xdr3.void()],
+          ["manageSellOfferBuyNotAuthorized", xdr3.void()],
+          ["manageSellOfferLineFull", xdr3.void()],
+          ["manageSellOfferUnderfunded", xdr3.void()],
+          ["manageSellOfferCrossSelf", xdr3.void()],
+          ["manageSellOfferSellNoIssuer", xdr3.void()],
+          ["manageSellOfferBuyNoIssuer", xdr3.void()],
+          ["manageSellOfferNotFound", xdr3.void()],
+          ["manageSellOfferLowReserve", xdr3.void()]
         ],
         arms: {
-          success: xdr2.lookup("ManageOfferSuccessResult")
+          success: xdr3.lookup("ManageOfferSuccessResult")
         }
       });
-      xdr2.enum("ManageBuyOfferResultCode", {
+      xdr3.enum("ManageBuyOfferResultCode", {
         manageBuyOfferSuccess: 0,
         manageBuyOfferMalformed: -1,
         manageBuyOfferSellNoTrust: -2,
@@ -121231,29 +121231,29 @@ var init_curr_generated = __esm({
         manageBuyOfferNotFound: -11,
         manageBuyOfferLowReserve: -12
       });
-      xdr2.union("ManageBuyOfferResult", {
-        switchOn: xdr2.lookup("ManageBuyOfferResultCode"),
+      xdr3.union("ManageBuyOfferResult", {
+        switchOn: xdr3.lookup("ManageBuyOfferResultCode"),
         switchName: "code",
         switches: [
           ["manageBuyOfferSuccess", "success"],
-          ["manageBuyOfferMalformed", xdr2.void()],
-          ["manageBuyOfferSellNoTrust", xdr2.void()],
-          ["manageBuyOfferBuyNoTrust", xdr2.void()],
-          ["manageBuyOfferSellNotAuthorized", xdr2.void()],
-          ["manageBuyOfferBuyNotAuthorized", xdr2.void()],
-          ["manageBuyOfferLineFull", xdr2.void()],
-          ["manageBuyOfferUnderfunded", xdr2.void()],
-          ["manageBuyOfferCrossSelf", xdr2.void()],
-          ["manageBuyOfferSellNoIssuer", xdr2.void()],
-          ["manageBuyOfferBuyNoIssuer", xdr2.void()],
-          ["manageBuyOfferNotFound", xdr2.void()],
-          ["manageBuyOfferLowReserve", xdr2.void()]
+          ["manageBuyOfferMalformed", xdr3.void()],
+          ["manageBuyOfferSellNoTrust", xdr3.void()],
+          ["manageBuyOfferBuyNoTrust", xdr3.void()],
+          ["manageBuyOfferSellNotAuthorized", xdr3.void()],
+          ["manageBuyOfferBuyNotAuthorized", xdr3.void()],
+          ["manageBuyOfferLineFull", xdr3.void()],
+          ["manageBuyOfferUnderfunded", xdr3.void()],
+          ["manageBuyOfferCrossSelf", xdr3.void()],
+          ["manageBuyOfferSellNoIssuer", xdr3.void()],
+          ["manageBuyOfferBuyNoIssuer", xdr3.void()],
+          ["manageBuyOfferNotFound", xdr3.void()],
+          ["manageBuyOfferLowReserve", xdr3.void()]
         ],
         arms: {
-          success: xdr2.lookup("ManageOfferSuccessResult")
+          success: xdr3.lookup("ManageOfferSuccessResult")
         }
       });
-      xdr2.enum("SetOptionsResultCode", {
+      xdr3.enum("SetOptionsResultCode", {
         setOptionsSuccess: 0,
         setOptionsLowReserve: -1,
         setOptionsTooManySigners: -2,
@@ -121266,25 +121266,25 @@ var init_curr_generated = __esm({
         setOptionsInvalidHomeDomain: -9,
         setOptionsAuthRevocableRequired: -10
       });
-      xdr2.union("SetOptionsResult", {
-        switchOn: xdr2.lookup("SetOptionsResultCode"),
+      xdr3.union("SetOptionsResult", {
+        switchOn: xdr3.lookup("SetOptionsResultCode"),
         switchName: "code",
         switches: [
-          ["setOptionsSuccess", xdr2.void()],
-          ["setOptionsLowReserve", xdr2.void()],
-          ["setOptionsTooManySigners", xdr2.void()],
-          ["setOptionsBadFlags", xdr2.void()],
-          ["setOptionsInvalidInflation", xdr2.void()],
-          ["setOptionsCantChange", xdr2.void()],
-          ["setOptionsUnknownFlag", xdr2.void()],
-          ["setOptionsThresholdOutOfRange", xdr2.void()],
-          ["setOptionsBadSigner", xdr2.void()],
-          ["setOptionsInvalidHomeDomain", xdr2.void()],
-          ["setOptionsAuthRevocableRequired", xdr2.void()]
+          ["setOptionsSuccess", xdr3.void()],
+          ["setOptionsLowReserve", xdr3.void()],
+          ["setOptionsTooManySigners", xdr3.void()],
+          ["setOptionsBadFlags", xdr3.void()],
+          ["setOptionsInvalidInflation", xdr3.void()],
+          ["setOptionsCantChange", xdr3.void()],
+          ["setOptionsUnknownFlag", xdr3.void()],
+          ["setOptionsThresholdOutOfRange", xdr3.void()],
+          ["setOptionsBadSigner", xdr3.void()],
+          ["setOptionsInvalidHomeDomain", xdr3.void()],
+          ["setOptionsAuthRevocableRequired", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("ChangeTrustResultCode", {
+      xdr3.enum("ChangeTrustResultCode", {
         changeTrustSuccess: 0,
         changeTrustMalformed: -1,
         changeTrustNoIssuer: -2,
@@ -121295,23 +121295,23 @@ var init_curr_generated = __esm({
         changeTrustCannotDelete: -7,
         changeTrustNotAuthMaintainLiabilities: -8
       });
-      xdr2.union("ChangeTrustResult", {
-        switchOn: xdr2.lookup("ChangeTrustResultCode"),
+      xdr3.union("ChangeTrustResult", {
+        switchOn: xdr3.lookup("ChangeTrustResultCode"),
         switchName: "code",
         switches: [
-          ["changeTrustSuccess", xdr2.void()],
-          ["changeTrustMalformed", xdr2.void()],
-          ["changeTrustNoIssuer", xdr2.void()],
-          ["changeTrustInvalidLimit", xdr2.void()],
-          ["changeTrustLowReserve", xdr2.void()],
-          ["changeTrustSelfNotAllowed", xdr2.void()],
-          ["changeTrustTrustLineMissing", xdr2.void()],
-          ["changeTrustCannotDelete", xdr2.void()],
-          ["changeTrustNotAuthMaintainLiabilities", xdr2.void()]
+          ["changeTrustSuccess", xdr3.void()],
+          ["changeTrustMalformed", xdr3.void()],
+          ["changeTrustNoIssuer", xdr3.void()],
+          ["changeTrustInvalidLimit", xdr3.void()],
+          ["changeTrustLowReserve", xdr3.void()],
+          ["changeTrustSelfNotAllowed", xdr3.void()],
+          ["changeTrustTrustLineMissing", xdr3.void()],
+          ["changeTrustCannotDelete", xdr3.void()],
+          ["changeTrustNotAuthMaintainLiabilities", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("AllowTrustResultCode", {
+      xdr3.enum("AllowTrustResultCode", {
         allowTrustSuccess: 0,
         allowTrustMalformed: -1,
         allowTrustNoTrustLine: -2,
@@ -121320,21 +121320,21 @@ var init_curr_generated = __esm({
         allowTrustSelfNotAllowed: -5,
         allowTrustLowReserve: -6
       });
-      xdr2.union("AllowTrustResult", {
-        switchOn: xdr2.lookup("AllowTrustResultCode"),
+      xdr3.union("AllowTrustResult", {
+        switchOn: xdr3.lookup("AllowTrustResultCode"),
         switchName: "code",
         switches: [
-          ["allowTrustSuccess", xdr2.void()],
-          ["allowTrustMalformed", xdr2.void()],
-          ["allowTrustNoTrustLine", xdr2.void()],
-          ["allowTrustTrustNotRequired", xdr2.void()],
-          ["allowTrustCantRevoke", xdr2.void()],
-          ["allowTrustSelfNotAllowed", xdr2.void()],
-          ["allowTrustLowReserve", xdr2.void()]
+          ["allowTrustSuccess", xdr3.void()],
+          ["allowTrustMalformed", xdr3.void()],
+          ["allowTrustNoTrustLine", xdr3.void()],
+          ["allowTrustTrustNotRequired", xdr3.void()],
+          ["allowTrustCantRevoke", xdr3.void()],
+          ["allowTrustSelfNotAllowed", xdr3.void()],
+          ["allowTrustLowReserve", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("AccountMergeResultCode", {
+      xdr3.enum("AccountMergeResultCode", {
         accountMergeSuccess: 0,
         accountMergeMalformed: -1,
         accountMergeNoAccount: -2,
@@ -121344,75 +121344,75 @@ var init_curr_generated = __esm({
         accountMergeDestFull: -6,
         accountMergeIsSponsor: -7
       });
-      xdr2.union("AccountMergeResult", {
-        switchOn: xdr2.lookup("AccountMergeResultCode"),
+      xdr3.union("AccountMergeResult", {
+        switchOn: xdr3.lookup("AccountMergeResultCode"),
         switchName: "code",
         switches: [
           ["accountMergeSuccess", "sourceAccountBalance"],
-          ["accountMergeMalformed", xdr2.void()],
-          ["accountMergeNoAccount", xdr2.void()],
-          ["accountMergeImmutableSet", xdr2.void()],
-          ["accountMergeHasSubEntries", xdr2.void()],
-          ["accountMergeSeqnumTooFar", xdr2.void()],
-          ["accountMergeDestFull", xdr2.void()],
-          ["accountMergeIsSponsor", xdr2.void()]
+          ["accountMergeMalformed", xdr3.void()],
+          ["accountMergeNoAccount", xdr3.void()],
+          ["accountMergeImmutableSet", xdr3.void()],
+          ["accountMergeHasSubEntries", xdr3.void()],
+          ["accountMergeSeqnumTooFar", xdr3.void()],
+          ["accountMergeDestFull", xdr3.void()],
+          ["accountMergeIsSponsor", xdr3.void()]
         ],
         arms: {
-          sourceAccountBalance: xdr2.lookup("Int64")
+          sourceAccountBalance: xdr3.lookup("Int64")
         }
       });
-      xdr2.enum("InflationResultCode", {
+      xdr3.enum("InflationResultCode", {
         inflationSuccess: 0,
         inflationNotTime: -1
       });
-      xdr2.struct("InflationPayout", [
-        ["destination", xdr2.lookup("AccountId")],
-        ["amount", xdr2.lookup("Int64")]
+      xdr3.struct("InflationPayout", [
+        ["destination", xdr3.lookup("AccountId")],
+        ["amount", xdr3.lookup("Int64")]
       ]);
-      xdr2.union("InflationResult", {
-        switchOn: xdr2.lookup("InflationResultCode"),
+      xdr3.union("InflationResult", {
+        switchOn: xdr3.lookup("InflationResultCode"),
         switchName: "code",
         switches: [
           ["inflationSuccess", "payouts"],
-          ["inflationNotTime", xdr2.void()]
+          ["inflationNotTime", xdr3.void()]
         ],
         arms: {
-          payouts: xdr2.varArray(xdr2.lookup("InflationPayout"), 2147483647)
+          payouts: xdr3.varArray(xdr3.lookup("InflationPayout"), 2147483647)
         }
       });
-      xdr2.enum("ManageDataResultCode", {
+      xdr3.enum("ManageDataResultCode", {
         manageDataSuccess: 0,
         manageDataNotSupportedYet: -1,
         manageDataNameNotFound: -2,
         manageDataLowReserve: -3,
         manageDataInvalidName: -4
       });
-      xdr2.union("ManageDataResult", {
-        switchOn: xdr2.lookup("ManageDataResultCode"),
+      xdr3.union("ManageDataResult", {
+        switchOn: xdr3.lookup("ManageDataResultCode"),
         switchName: "code",
         switches: [
-          ["manageDataSuccess", xdr2.void()],
-          ["manageDataNotSupportedYet", xdr2.void()],
-          ["manageDataNameNotFound", xdr2.void()],
-          ["manageDataLowReserve", xdr2.void()],
-          ["manageDataInvalidName", xdr2.void()]
+          ["manageDataSuccess", xdr3.void()],
+          ["manageDataNotSupportedYet", xdr3.void()],
+          ["manageDataNameNotFound", xdr3.void()],
+          ["manageDataLowReserve", xdr3.void()],
+          ["manageDataInvalidName", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("BumpSequenceResultCode", {
+      xdr3.enum("BumpSequenceResultCode", {
         bumpSequenceSuccess: 0,
         bumpSequenceBadSeq: -1
       });
-      xdr2.union("BumpSequenceResult", {
-        switchOn: xdr2.lookup("BumpSequenceResultCode"),
+      xdr3.union("BumpSequenceResult", {
+        switchOn: xdr3.lookup("BumpSequenceResultCode"),
         switchName: "code",
         switches: [
-          ["bumpSequenceSuccess", xdr2.void()],
-          ["bumpSequenceBadSeq", xdr2.void()]
+          ["bumpSequenceSuccess", xdr3.void()],
+          ["bumpSequenceBadSeq", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("CreateClaimableBalanceResultCode", {
+      xdr3.enum("CreateClaimableBalanceResultCode", {
         createClaimableBalanceSuccess: 0,
         createClaimableBalanceMalformed: -1,
         createClaimableBalanceLowReserve: -2,
@@ -121420,22 +121420,22 @@ var init_curr_generated = __esm({
         createClaimableBalanceNotAuthorized: -4,
         createClaimableBalanceUnderfunded: -5
       });
-      xdr2.union("CreateClaimableBalanceResult", {
-        switchOn: xdr2.lookup("CreateClaimableBalanceResultCode"),
+      xdr3.union("CreateClaimableBalanceResult", {
+        switchOn: xdr3.lookup("CreateClaimableBalanceResultCode"),
         switchName: "code",
         switches: [
           ["createClaimableBalanceSuccess", "balanceId"],
-          ["createClaimableBalanceMalformed", xdr2.void()],
-          ["createClaimableBalanceLowReserve", xdr2.void()],
-          ["createClaimableBalanceNoTrust", xdr2.void()],
-          ["createClaimableBalanceNotAuthorized", xdr2.void()],
-          ["createClaimableBalanceUnderfunded", xdr2.void()]
+          ["createClaimableBalanceMalformed", xdr3.void()],
+          ["createClaimableBalanceLowReserve", xdr3.void()],
+          ["createClaimableBalanceNoTrust", xdr3.void()],
+          ["createClaimableBalanceNotAuthorized", xdr3.void()],
+          ["createClaimableBalanceUnderfunded", xdr3.void()]
         ],
         arms: {
-          balanceId: xdr2.lookup("ClaimableBalanceId")
+          balanceId: xdr3.lookup("ClaimableBalanceId")
         }
       });
-      xdr2.enum("ClaimClaimableBalanceResultCode", {
+      xdr3.enum("ClaimClaimableBalanceResultCode", {
         claimClaimableBalanceSuccess: 0,
         claimClaimableBalanceDoesNotExist: -1,
         claimClaimableBalanceCannotClaim: -2,
@@ -121444,51 +121444,51 @@ var init_curr_generated = __esm({
         claimClaimableBalanceNotAuthorized: -5,
         claimClaimableBalanceTrustlineFrozen: -6
       });
-      xdr2.union("ClaimClaimableBalanceResult", {
-        switchOn: xdr2.lookup("ClaimClaimableBalanceResultCode"),
+      xdr3.union("ClaimClaimableBalanceResult", {
+        switchOn: xdr3.lookup("ClaimClaimableBalanceResultCode"),
         switchName: "code",
         switches: [
-          ["claimClaimableBalanceSuccess", xdr2.void()],
-          ["claimClaimableBalanceDoesNotExist", xdr2.void()],
-          ["claimClaimableBalanceCannotClaim", xdr2.void()],
-          ["claimClaimableBalanceLineFull", xdr2.void()],
-          ["claimClaimableBalanceNoTrust", xdr2.void()],
-          ["claimClaimableBalanceNotAuthorized", xdr2.void()],
-          ["claimClaimableBalanceTrustlineFrozen", xdr2.void()]
+          ["claimClaimableBalanceSuccess", xdr3.void()],
+          ["claimClaimableBalanceDoesNotExist", xdr3.void()],
+          ["claimClaimableBalanceCannotClaim", xdr3.void()],
+          ["claimClaimableBalanceLineFull", xdr3.void()],
+          ["claimClaimableBalanceNoTrust", xdr3.void()],
+          ["claimClaimableBalanceNotAuthorized", xdr3.void()],
+          ["claimClaimableBalanceTrustlineFrozen", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("BeginSponsoringFutureReservesResultCode", {
+      xdr3.enum("BeginSponsoringFutureReservesResultCode", {
         beginSponsoringFutureReservesSuccess: 0,
         beginSponsoringFutureReservesMalformed: -1,
         beginSponsoringFutureReservesAlreadySponsored: -2,
         beginSponsoringFutureReservesRecursive: -3
       });
-      xdr2.union("BeginSponsoringFutureReservesResult", {
-        switchOn: xdr2.lookup("BeginSponsoringFutureReservesResultCode"),
+      xdr3.union("BeginSponsoringFutureReservesResult", {
+        switchOn: xdr3.lookup("BeginSponsoringFutureReservesResultCode"),
         switchName: "code",
         switches: [
-          ["beginSponsoringFutureReservesSuccess", xdr2.void()],
-          ["beginSponsoringFutureReservesMalformed", xdr2.void()],
-          ["beginSponsoringFutureReservesAlreadySponsored", xdr2.void()],
-          ["beginSponsoringFutureReservesRecursive", xdr2.void()]
+          ["beginSponsoringFutureReservesSuccess", xdr3.void()],
+          ["beginSponsoringFutureReservesMalformed", xdr3.void()],
+          ["beginSponsoringFutureReservesAlreadySponsored", xdr3.void()],
+          ["beginSponsoringFutureReservesRecursive", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("EndSponsoringFutureReservesResultCode", {
+      xdr3.enum("EndSponsoringFutureReservesResultCode", {
         endSponsoringFutureReservesSuccess: 0,
         endSponsoringFutureReservesNotSponsored: -1
       });
-      xdr2.union("EndSponsoringFutureReservesResult", {
-        switchOn: xdr2.lookup("EndSponsoringFutureReservesResultCode"),
+      xdr3.union("EndSponsoringFutureReservesResult", {
+        switchOn: xdr3.lookup("EndSponsoringFutureReservesResultCode"),
         switchName: "code",
         switches: [
-          ["endSponsoringFutureReservesSuccess", xdr2.void()],
-          ["endSponsoringFutureReservesNotSponsored", xdr2.void()]
+          ["endSponsoringFutureReservesSuccess", xdr3.void()],
+          ["endSponsoringFutureReservesNotSponsored", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("RevokeSponsorshipResultCode", {
+      xdr3.enum("RevokeSponsorshipResultCode", {
         revokeSponsorshipSuccess: 0,
         revokeSponsorshipDoesNotExist: -1,
         revokeSponsorshipNotSponsor: -2,
@@ -121496,56 +121496,56 @@ var init_curr_generated = __esm({
         revokeSponsorshipOnlyTransferable: -4,
         revokeSponsorshipMalformed: -5
       });
-      xdr2.union("RevokeSponsorshipResult", {
-        switchOn: xdr2.lookup("RevokeSponsorshipResultCode"),
+      xdr3.union("RevokeSponsorshipResult", {
+        switchOn: xdr3.lookup("RevokeSponsorshipResultCode"),
         switchName: "code",
         switches: [
-          ["revokeSponsorshipSuccess", xdr2.void()],
-          ["revokeSponsorshipDoesNotExist", xdr2.void()],
-          ["revokeSponsorshipNotSponsor", xdr2.void()],
-          ["revokeSponsorshipLowReserve", xdr2.void()],
-          ["revokeSponsorshipOnlyTransferable", xdr2.void()],
-          ["revokeSponsorshipMalformed", xdr2.void()]
+          ["revokeSponsorshipSuccess", xdr3.void()],
+          ["revokeSponsorshipDoesNotExist", xdr3.void()],
+          ["revokeSponsorshipNotSponsor", xdr3.void()],
+          ["revokeSponsorshipLowReserve", xdr3.void()],
+          ["revokeSponsorshipOnlyTransferable", xdr3.void()],
+          ["revokeSponsorshipMalformed", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("ClawbackResultCode", {
+      xdr3.enum("ClawbackResultCode", {
         clawbackSuccess: 0,
         clawbackMalformed: -1,
         clawbackNotClawbackEnabled: -2,
         clawbackNoTrust: -3,
         clawbackUnderfunded: -4
       });
-      xdr2.union("ClawbackResult", {
-        switchOn: xdr2.lookup("ClawbackResultCode"),
+      xdr3.union("ClawbackResult", {
+        switchOn: xdr3.lookup("ClawbackResultCode"),
         switchName: "code",
         switches: [
-          ["clawbackSuccess", xdr2.void()],
-          ["clawbackMalformed", xdr2.void()],
-          ["clawbackNotClawbackEnabled", xdr2.void()],
-          ["clawbackNoTrust", xdr2.void()],
-          ["clawbackUnderfunded", xdr2.void()]
+          ["clawbackSuccess", xdr3.void()],
+          ["clawbackMalformed", xdr3.void()],
+          ["clawbackNotClawbackEnabled", xdr3.void()],
+          ["clawbackNoTrust", xdr3.void()],
+          ["clawbackUnderfunded", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("ClawbackClaimableBalanceResultCode", {
+      xdr3.enum("ClawbackClaimableBalanceResultCode", {
         clawbackClaimableBalanceSuccess: 0,
         clawbackClaimableBalanceDoesNotExist: -1,
         clawbackClaimableBalanceNotIssuer: -2,
         clawbackClaimableBalanceNotClawbackEnabled: -3
       });
-      xdr2.union("ClawbackClaimableBalanceResult", {
-        switchOn: xdr2.lookup("ClawbackClaimableBalanceResultCode"),
+      xdr3.union("ClawbackClaimableBalanceResult", {
+        switchOn: xdr3.lookup("ClawbackClaimableBalanceResultCode"),
         switchName: "code",
         switches: [
-          ["clawbackClaimableBalanceSuccess", xdr2.void()],
-          ["clawbackClaimableBalanceDoesNotExist", xdr2.void()],
-          ["clawbackClaimableBalanceNotIssuer", xdr2.void()],
-          ["clawbackClaimableBalanceNotClawbackEnabled", xdr2.void()]
+          ["clawbackClaimableBalanceSuccess", xdr3.void()],
+          ["clawbackClaimableBalanceDoesNotExist", xdr3.void()],
+          ["clawbackClaimableBalanceNotIssuer", xdr3.void()],
+          ["clawbackClaimableBalanceNotClawbackEnabled", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("SetTrustLineFlagsResultCode", {
+      xdr3.enum("SetTrustLineFlagsResultCode", {
         setTrustLineFlagsSuccess: 0,
         setTrustLineFlagsMalformed: -1,
         setTrustLineFlagsNoTrustLine: -2,
@@ -121553,20 +121553,20 @@ var init_curr_generated = __esm({
         setTrustLineFlagsInvalidState: -4,
         setTrustLineFlagsLowReserve: -5
       });
-      xdr2.union("SetTrustLineFlagsResult", {
-        switchOn: xdr2.lookup("SetTrustLineFlagsResultCode"),
+      xdr3.union("SetTrustLineFlagsResult", {
+        switchOn: xdr3.lookup("SetTrustLineFlagsResultCode"),
         switchName: "code",
         switches: [
-          ["setTrustLineFlagsSuccess", xdr2.void()],
-          ["setTrustLineFlagsMalformed", xdr2.void()],
-          ["setTrustLineFlagsNoTrustLine", xdr2.void()],
-          ["setTrustLineFlagsCantRevoke", xdr2.void()],
-          ["setTrustLineFlagsInvalidState", xdr2.void()],
-          ["setTrustLineFlagsLowReserve", xdr2.void()]
+          ["setTrustLineFlagsSuccess", xdr3.void()],
+          ["setTrustLineFlagsMalformed", xdr3.void()],
+          ["setTrustLineFlagsNoTrustLine", xdr3.void()],
+          ["setTrustLineFlagsCantRevoke", xdr3.void()],
+          ["setTrustLineFlagsInvalidState", xdr3.void()],
+          ["setTrustLineFlagsLowReserve", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("LiquidityPoolDepositResultCode", {
+      xdr3.enum("LiquidityPoolDepositResultCode", {
         liquidityPoolDepositSuccess: 0,
         liquidityPoolDepositMalformed: -1,
         liquidityPoolDepositNoTrust: -2,
@@ -121577,23 +121577,23 @@ var init_curr_generated = __esm({
         liquidityPoolDepositPoolFull: -7,
         liquidityPoolDepositTrustlineFrozen: -8
       });
-      xdr2.union("LiquidityPoolDepositResult", {
-        switchOn: xdr2.lookup("LiquidityPoolDepositResultCode"),
+      xdr3.union("LiquidityPoolDepositResult", {
+        switchOn: xdr3.lookup("LiquidityPoolDepositResultCode"),
         switchName: "code",
         switches: [
-          ["liquidityPoolDepositSuccess", xdr2.void()],
-          ["liquidityPoolDepositMalformed", xdr2.void()],
-          ["liquidityPoolDepositNoTrust", xdr2.void()],
-          ["liquidityPoolDepositNotAuthorized", xdr2.void()],
-          ["liquidityPoolDepositUnderfunded", xdr2.void()],
-          ["liquidityPoolDepositLineFull", xdr2.void()],
-          ["liquidityPoolDepositBadPrice", xdr2.void()],
-          ["liquidityPoolDepositPoolFull", xdr2.void()],
-          ["liquidityPoolDepositTrustlineFrozen", xdr2.void()]
+          ["liquidityPoolDepositSuccess", xdr3.void()],
+          ["liquidityPoolDepositMalformed", xdr3.void()],
+          ["liquidityPoolDepositNoTrust", xdr3.void()],
+          ["liquidityPoolDepositNotAuthorized", xdr3.void()],
+          ["liquidityPoolDepositUnderfunded", xdr3.void()],
+          ["liquidityPoolDepositLineFull", xdr3.void()],
+          ["liquidityPoolDepositBadPrice", xdr3.void()],
+          ["liquidityPoolDepositPoolFull", xdr3.void()],
+          ["liquidityPoolDepositTrustlineFrozen", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("LiquidityPoolWithdrawResultCode", {
+      xdr3.enum("LiquidityPoolWithdrawResultCode", {
         liquidityPoolWithdrawSuccess: 0,
         liquidityPoolWithdrawMalformed: -1,
         liquidityPoolWithdrawNoTrust: -2,
@@ -121602,21 +121602,21 @@ var init_curr_generated = __esm({
         liquidityPoolWithdrawUnderMinimum: -5,
         liquidityPoolWithdrawTrustlineFrozen: -6
       });
-      xdr2.union("LiquidityPoolWithdrawResult", {
-        switchOn: xdr2.lookup("LiquidityPoolWithdrawResultCode"),
+      xdr3.union("LiquidityPoolWithdrawResult", {
+        switchOn: xdr3.lookup("LiquidityPoolWithdrawResultCode"),
         switchName: "code",
         switches: [
-          ["liquidityPoolWithdrawSuccess", xdr2.void()],
-          ["liquidityPoolWithdrawMalformed", xdr2.void()],
-          ["liquidityPoolWithdrawNoTrust", xdr2.void()],
-          ["liquidityPoolWithdrawUnderfunded", xdr2.void()],
-          ["liquidityPoolWithdrawLineFull", xdr2.void()],
-          ["liquidityPoolWithdrawUnderMinimum", xdr2.void()],
-          ["liquidityPoolWithdrawTrustlineFrozen", xdr2.void()]
+          ["liquidityPoolWithdrawSuccess", xdr3.void()],
+          ["liquidityPoolWithdrawMalformed", xdr3.void()],
+          ["liquidityPoolWithdrawNoTrust", xdr3.void()],
+          ["liquidityPoolWithdrawUnderfunded", xdr3.void()],
+          ["liquidityPoolWithdrawLineFull", xdr3.void()],
+          ["liquidityPoolWithdrawUnderMinimum", xdr3.void()],
+          ["liquidityPoolWithdrawTrustlineFrozen", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("InvokeHostFunctionResultCode", {
+      xdr3.enum("InvokeHostFunctionResultCode", {
         invokeHostFunctionSuccess: 0,
         invokeHostFunctionMalformed: -1,
         invokeHostFunctionTrapped: -2,
@@ -121624,56 +121624,56 @@ var init_curr_generated = __esm({
         invokeHostFunctionEntryArchived: -4,
         invokeHostFunctionInsufficientRefundableFee: -5
       });
-      xdr2.union("InvokeHostFunctionResult", {
-        switchOn: xdr2.lookup("InvokeHostFunctionResultCode"),
+      xdr3.union("InvokeHostFunctionResult", {
+        switchOn: xdr3.lookup("InvokeHostFunctionResultCode"),
         switchName: "code",
         switches: [
           ["invokeHostFunctionSuccess", "success"],
-          ["invokeHostFunctionMalformed", xdr2.void()],
-          ["invokeHostFunctionTrapped", xdr2.void()],
-          ["invokeHostFunctionResourceLimitExceeded", xdr2.void()],
-          ["invokeHostFunctionEntryArchived", xdr2.void()],
-          ["invokeHostFunctionInsufficientRefundableFee", xdr2.void()]
+          ["invokeHostFunctionMalformed", xdr3.void()],
+          ["invokeHostFunctionTrapped", xdr3.void()],
+          ["invokeHostFunctionResourceLimitExceeded", xdr3.void()],
+          ["invokeHostFunctionEntryArchived", xdr3.void()],
+          ["invokeHostFunctionInsufficientRefundableFee", xdr3.void()]
         ],
         arms: {
-          success: xdr2.lookup("Hash")
+          success: xdr3.lookup("Hash")
         }
       });
-      xdr2.enum("ExtendFootprintTtlResultCode", {
+      xdr3.enum("ExtendFootprintTtlResultCode", {
         extendFootprintTtlSuccess: 0,
         extendFootprintTtlMalformed: -1,
         extendFootprintTtlResourceLimitExceeded: -2,
         extendFootprintTtlInsufficientRefundableFee: -3
       });
-      xdr2.union("ExtendFootprintTtlResult", {
-        switchOn: xdr2.lookup("ExtendFootprintTtlResultCode"),
+      xdr3.union("ExtendFootprintTtlResult", {
+        switchOn: xdr3.lookup("ExtendFootprintTtlResultCode"),
         switchName: "code",
         switches: [
-          ["extendFootprintTtlSuccess", xdr2.void()],
-          ["extendFootprintTtlMalformed", xdr2.void()],
-          ["extendFootprintTtlResourceLimitExceeded", xdr2.void()],
-          ["extendFootprintTtlInsufficientRefundableFee", xdr2.void()]
+          ["extendFootprintTtlSuccess", xdr3.void()],
+          ["extendFootprintTtlMalformed", xdr3.void()],
+          ["extendFootprintTtlResourceLimitExceeded", xdr3.void()],
+          ["extendFootprintTtlInsufficientRefundableFee", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("RestoreFootprintResultCode", {
+      xdr3.enum("RestoreFootprintResultCode", {
         restoreFootprintSuccess: 0,
         restoreFootprintMalformed: -1,
         restoreFootprintResourceLimitExceeded: -2,
         restoreFootprintInsufficientRefundableFee: -3
       });
-      xdr2.union("RestoreFootprintResult", {
-        switchOn: xdr2.lookup("RestoreFootprintResultCode"),
+      xdr3.union("RestoreFootprintResult", {
+        switchOn: xdr3.lookup("RestoreFootprintResultCode"),
         switchName: "code",
         switches: [
-          ["restoreFootprintSuccess", xdr2.void()],
-          ["restoreFootprintMalformed", xdr2.void()],
-          ["restoreFootprintResourceLimitExceeded", xdr2.void()],
-          ["restoreFootprintInsufficientRefundableFee", xdr2.void()]
+          ["restoreFootprintSuccess", xdr3.void()],
+          ["restoreFootprintMalformed", xdr3.void()],
+          ["restoreFootprintResourceLimitExceeded", xdr3.void()],
+          ["restoreFootprintInsufficientRefundableFee", xdr3.void()]
         ],
         arms: {}
       });
-      xdr2.enum("OperationResultCode", {
+      xdr3.enum("OperationResultCode", {
         opInner: 0,
         opBadAuth: -1,
         opNoAccount: -2,
@@ -121682,8 +121682,8 @@ var init_curr_generated = __esm({
         opExceededWorkLimit: -5,
         opTooManySponsoring: -6
       });
-      xdr2.union("OperationResultTr", {
-        switchOn: xdr2.lookup("OperationType"),
+      xdr3.union("OperationResultTr", {
+        switchOn: xdr3.lookup("OperationType"),
         switchName: "type",
         switches: [
           ["createAccount", "createAccountResult"],
@@ -121715,60 +121715,60 @@ var init_curr_generated = __esm({
           ["restoreFootprint", "restoreFootprintResult"]
         ],
         arms: {
-          createAccountResult: xdr2.lookup("CreateAccountResult"),
-          paymentResult: xdr2.lookup("PaymentResult"),
-          pathPaymentStrictReceiveResult: xdr2.lookup(
+          createAccountResult: xdr3.lookup("CreateAccountResult"),
+          paymentResult: xdr3.lookup("PaymentResult"),
+          pathPaymentStrictReceiveResult: xdr3.lookup(
             "PathPaymentStrictReceiveResult"
           ),
-          manageSellOfferResult: xdr2.lookup("ManageSellOfferResult"),
-          createPassiveSellOfferResult: xdr2.lookup("ManageSellOfferResult"),
-          setOptionsResult: xdr2.lookup("SetOptionsResult"),
-          changeTrustResult: xdr2.lookup("ChangeTrustResult"),
-          allowTrustResult: xdr2.lookup("AllowTrustResult"),
-          accountMergeResult: xdr2.lookup("AccountMergeResult"),
-          inflationResult: xdr2.lookup("InflationResult"),
-          manageDataResult: xdr2.lookup("ManageDataResult"),
-          bumpSeqResult: xdr2.lookup("BumpSequenceResult"),
-          manageBuyOfferResult: xdr2.lookup("ManageBuyOfferResult"),
-          pathPaymentStrictSendResult: xdr2.lookup("PathPaymentStrictSendResult"),
-          createClaimableBalanceResult: xdr2.lookup("CreateClaimableBalanceResult"),
-          claimClaimableBalanceResult: xdr2.lookup("ClaimClaimableBalanceResult"),
-          beginSponsoringFutureReservesResult: xdr2.lookup(
+          manageSellOfferResult: xdr3.lookup("ManageSellOfferResult"),
+          createPassiveSellOfferResult: xdr3.lookup("ManageSellOfferResult"),
+          setOptionsResult: xdr3.lookup("SetOptionsResult"),
+          changeTrustResult: xdr3.lookup("ChangeTrustResult"),
+          allowTrustResult: xdr3.lookup("AllowTrustResult"),
+          accountMergeResult: xdr3.lookup("AccountMergeResult"),
+          inflationResult: xdr3.lookup("InflationResult"),
+          manageDataResult: xdr3.lookup("ManageDataResult"),
+          bumpSeqResult: xdr3.lookup("BumpSequenceResult"),
+          manageBuyOfferResult: xdr3.lookup("ManageBuyOfferResult"),
+          pathPaymentStrictSendResult: xdr3.lookup("PathPaymentStrictSendResult"),
+          createClaimableBalanceResult: xdr3.lookup("CreateClaimableBalanceResult"),
+          claimClaimableBalanceResult: xdr3.lookup("ClaimClaimableBalanceResult"),
+          beginSponsoringFutureReservesResult: xdr3.lookup(
             "BeginSponsoringFutureReservesResult"
           ),
-          endSponsoringFutureReservesResult: xdr2.lookup(
+          endSponsoringFutureReservesResult: xdr3.lookup(
             "EndSponsoringFutureReservesResult"
           ),
-          revokeSponsorshipResult: xdr2.lookup("RevokeSponsorshipResult"),
-          clawbackResult: xdr2.lookup("ClawbackResult"),
-          clawbackClaimableBalanceResult: xdr2.lookup(
+          revokeSponsorshipResult: xdr3.lookup("RevokeSponsorshipResult"),
+          clawbackResult: xdr3.lookup("ClawbackResult"),
+          clawbackClaimableBalanceResult: xdr3.lookup(
             "ClawbackClaimableBalanceResult"
           ),
-          setTrustLineFlagsResult: xdr2.lookup("SetTrustLineFlagsResult"),
-          liquidityPoolDepositResult: xdr2.lookup("LiquidityPoolDepositResult"),
-          liquidityPoolWithdrawResult: xdr2.lookup("LiquidityPoolWithdrawResult"),
-          invokeHostFunctionResult: xdr2.lookup("InvokeHostFunctionResult"),
-          extendFootprintTtlResult: xdr2.lookup("ExtendFootprintTtlResult"),
-          restoreFootprintResult: xdr2.lookup("RestoreFootprintResult")
+          setTrustLineFlagsResult: xdr3.lookup("SetTrustLineFlagsResult"),
+          liquidityPoolDepositResult: xdr3.lookup("LiquidityPoolDepositResult"),
+          liquidityPoolWithdrawResult: xdr3.lookup("LiquidityPoolWithdrawResult"),
+          invokeHostFunctionResult: xdr3.lookup("InvokeHostFunctionResult"),
+          extendFootprintTtlResult: xdr3.lookup("ExtendFootprintTtlResult"),
+          restoreFootprintResult: xdr3.lookup("RestoreFootprintResult")
         }
       });
-      xdr2.union("OperationResult", {
-        switchOn: xdr2.lookup("OperationResultCode"),
+      xdr3.union("OperationResult", {
+        switchOn: xdr3.lookup("OperationResultCode"),
         switchName: "code",
         switches: [
           ["opInner", "tr"],
-          ["opBadAuth", xdr2.void()],
-          ["opNoAccount", xdr2.void()],
-          ["opNotSupported", xdr2.void()],
-          ["opTooManySubentries", xdr2.void()],
-          ["opExceededWorkLimit", xdr2.void()],
-          ["opTooManySponsoring", xdr2.void()]
+          ["opBadAuth", xdr3.void()],
+          ["opNoAccount", xdr3.void()],
+          ["opNotSupported", xdr3.void()],
+          ["opTooManySubentries", xdr3.void()],
+          ["opExceededWorkLimit", xdr3.void()],
+          ["opTooManySponsoring", xdr3.void()]
         ],
         arms: {
-          tr: xdr2.lookup("OperationResultTr")
+          tr: xdr3.lookup("OperationResultTr")
         }
       });
-      xdr2.enum("TransactionResultCode", {
+      xdr3.enum("TransactionResultCode", {
         txFeeBumpInnerSuccess: 1,
         txSuccess: 0,
         txFailed: -1,
@@ -121790,133 +121790,133 @@ var init_curr_generated = __esm({
         txSorobanInvalid: -17,
         txFrozenKeyAccessed: -18
       });
-      xdr2.union("InnerTransactionResultResult", {
-        switchOn: xdr2.lookup("TransactionResultCode"),
+      xdr3.union("InnerTransactionResultResult", {
+        switchOn: xdr3.lookup("TransactionResultCode"),
         switchName: "code",
         switches: [
           ["txSuccess", "results"],
           ["txFailed", "results"],
-          ["txTooEarly", xdr2.void()],
-          ["txTooLate", xdr2.void()],
-          ["txMissingOperation", xdr2.void()],
-          ["txBadSeq", xdr2.void()],
-          ["txBadAuth", xdr2.void()],
-          ["txInsufficientBalance", xdr2.void()],
-          ["txNoAccount", xdr2.void()],
-          ["txInsufficientFee", xdr2.void()],
-          ["txBadAuthExtra", xdr2.void()],
-          ["txInternalError", xdr2.void()],
-          ["txNotSupported", xdr2.void()],
-          ["txBadSponsorship", xdr2.void()],
-          ["txBadMinSeqAgeOrGap", xdr2.void()],
-          ["txMalformed", xdr2.void()],
-          ["txSorobanInvalid", xdr2.void()],
-          ["txFrozenKeyAccessed", xdr2.void()]
+          ["txTooEarly", xdr3.void()],
+          ["txTooLate", xdr3.void()],
+          ["txMissingOperation", xdr3.void()],
+          ["txBadSeq", xdr3.void()],
+          ["txBadAuth", xdr3.void()],
+          ["txInsufficientBalance", xdr3.void()],
+          ["txNoAccount", xdr3.void()],
+          ["txInsufficientFee", xdr3.void()],
+          ["txBadAuthExtra", xdr3.void()],
+          ["txInternalError", xdr3.void()],
+          ["txNotSupported", xdr3.void()],
+          ["txBadSponsorship", xdr3.void()],
+          ["txBadMinSeqAgeOrGap", xdr3.void()],
+          ["txMalformed", xdr3.void()],
+          ["txSorobanInvalid", xdr3.void()],
+          ["txFrozenKeyAccessed", xdr3.void()]
         ],
         arms: {
-          results: xdr2.varArray(xdr2.lookup("OperationResult"), 2147483647)
+          results: xdr3.varArray(xdr3.lookup("OperationResult"), 2147483647)
         }
       });
-      xdr2.union("InnerTransactionResultExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("InnerTransactionResultExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("InnerTransactionResult", [
-        ["feeCharged", xdr2.lookup("Int64")],
-        ["result", xdr2.lookup("InnerTransactionResultResult")],
-        ["ext", xdr2.lookup("InnerTransactionResultExt")]
+      xdr3.struct("InnerTransactionResult", [
+        ["feeCharged", xdr3.lookup("Int64")],
+        ["result", xdr3.lookup("InnerTransactionResultResult")],
+        ["ext", xdr3.lookup("InnerTransactionResultExt")]
       ]);
-      xdr2.struct("InnerTransactionResultPair", [
-        ["transactionHash", xdr2.lookup("Hash")],
-        ["result", xdr2.lookup("InnerTransactionResult")]
+      xdr3.struct("InnerTransactionResultPair", [
+        ["transactionHash", xdr3.lookup("Hash")],
+        ["result", xdr3.lookup("InnerTransactionResult")]
       ]);
-      xdr2.union("TransactionResultResult", {
-        switchOn: xdr2.lookup("TransactionResultCode"),
+      xdr3.union("TransactionResultResult", {
+        switchOn: xdr3.lookup("TransactionResultCode"),
         switchName: "code",
         switches: [
           ["txFeeBumpInnerSuccess", "innerResultPair"],
           ["txFeeBumpInnerFailed", "innerResultPair"],
           ["txSuccess", "results"],
           ["txFailed", "results"],
-          ["txTooEarly", xdr2.void()],
-          ["txTooLate", xdr2.void()],
-          ["txMissingOperation", xdr2.void()],
-          ["txBadSeq", xdr2.void()],
-          ["txBadAuth", xdr2.void()],
-          ["txInsufficientBalance", xdr2.void()],
-          ["txNoAccount", xdr2.void()],
-          ["txInsufficientFee", xdr2.void()],
-          ["txBadAuthExtra", xdr2.void()],
-          ["txInternalError", xdr2.void()],
-          ["txNotSupported", xdr2.void()],
-          ["txBadSponsorship", xdr2.void()],
-          ["txBadMinSeqAgeOrGap", xdr2.void()],
-          ["txMalformed", xdr2.void()],
-          ["txSorobanInvalid", xdr2.void()],
-          ["txFrozenKeyAccessed", xdr2.void()]
+          ["txTooEarly", xdr3.void()],
+          ["txTooLate", xdr3.void()],
+          ["txMissingOperation", xdr3.void()],
+          ["txBadSeq", xdr3.void()],
+          ["txBadAuth", xdr3.void()],
+          ["txInsufficientBalance", xdr3.void()],
+          ["txNoAccount", xdr3.void()],
+          ["txInsufficientFee", xdr3.void()],
+          ["txBadAuthExtra", xdr3.void()],
+          ["txInternalError", xdr3.void()],
+          ["txNotSupported", xdr3.void()],
+          ["txBadSponsorship", xdr3.void()],
+          ["txBadMinSeqAgeOrGap", xdr3.void()],
+          ["txMalformed", xdr3.void()],
+          ["txSorobanInvalid", xdr3.void()],
+          ["txFrozenKeyAccessed", xdr3.void()]
         ],
         arms: {
-          innerResultPair: xdr2.lookup("InnerTransactionResultPair"),
-          results: xdr2.varArray(xdr2.lookup("OperationResult"), 2147483647)
+          innerResultPair: xdr3.lookup("InnerTransactionResultPair"),
+          results: xdr3.varArray(xdr3.lookup("OperationResult"), 2147483647)
         }
       });
-      xdr2.union("TransactionResultExt", {
-        switchOn: xdr2.int(),
+      xdr3.union("TransactionResultExt", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.struct("TransactionResult", [
-        ["feeCharged", xdr2.lookup("Int64")],
-        ["result", xdr2.lookup("TransactionResultResult")],
-        ["ext", xdr2.lookup("TransactionResultExt")]
+      xdr3.struct("TransactionResult", [
+        ["feeCharged", xdr3.lookup("Int64")],
+        ["result", xdr3.lookup("TransactionResultResult")],
+        ["ext", xdr3.lookup("TransactionResultExt")]
       ]);
-      xdr2.typedef("Hash", xdr2.opaque(32));
-      xdr2.typedef("Uint256", xdr2.opaque(32));
-      xdr2.typedef("Uint32", xdr2.uint());
-      xdr2.typedef("Int32", xdr2.int());
-      xdr2.typedef("Uint64", xdr2.uhyper());
-      xdr2.typedef("Int64", xdr2.hyper());
-      xdr2.typedef("TimePoint", xdr2.lookup("Uint64"));
-      xdr2.typedef("Duration", xdr2.lookup("Uint64"));
-      xdr2.union("ExtensionPoint", {
-        switchOn: xdr2.int(),
+      xdr3.typedef("Hash", xdr3.opaque(32));
+      xdr3.typedef("Uint256", xdr3.opaque(32));
+      xdr3.typedef("Uint32", xdr3.uint());
+      xdr3.typedef("Int32", xdr3.int());
+      xdr3.typedef("Uint64", xdr3.uhyper());
+      xdr3.typedef("Int64", xdr3.hyper());
+      xdr3.typedef("TimePoint", xdr3.lookup("Uint64"));
+      xdr3.typedef("Duration", xdr3.lookup("Uint64"));
+      xdr3.union("ExtensionPoint", {
+        switchOn: xdr3.int(),
         switchName: "v",
-        switches: [[0, xdr2.void()]],
+        switches: [[0, xdr3.void()]],
         arms: {}
       });
-      xdr2.enum("CryptoKeyType", {
+      xdr3.enum("CryptoKeyType", {
         keyTypeEd25519: 0,
         keyTypePreAuthTx: 1,
         keyTypeHashX: 2,
         keyTypeEd25519SignedPayload: 3,
         keyTypeMuxedEd25519: 256
       });
-      xdr2.enum("PublicKeyType", {
+      xdr3.enum("PublicKeyType", {
         publicKeyTypeEd25519: 0
       });
-      xdr2.enum("SignerKeyType", {
+      xdr3.enum("SignerKeyType", {
         signerKeyTypeEd25519: 0,
         signerKeyTypePreAuthTx: 1,
         signerKeyTypeHashX: 2,
         signerKeyTypeEd25519SignedPayload: 3
       });
-      xdr2.union("PublicKey", {
-        switchOn: xdr2.lookup("PublicKeyType"),
+      xdr3.union("PublicKey", {
+        switchOn: xdr3.lookup("PublicKeyType"),
         switchName: "type",
         switches: [["publicKeyTypeEd25519", "ed25519"]],
         arms: {
-          ed25519: xdr2.lookup("Uint256")
+          ed25519: xdr3.lookup("Uint256")
         }
       });
-      xdr2.struct("SignerKeyEd25519SignedPayload", [
-        ["ed25519", xdr2.lookup("Uint256")],
-        ["payload", xdr2.varOpaque(64)]
+      xdr3.struct("SignerKeyEd25519SignedPayload", [
+        ["ed25519", xdr3.lookup("Uint256")],
+        ["payload", xdr3.varOpaque(64)]
       ]);
-      xdr2.union("SignerKey", {
-        switchOn: xdr2.lookup("SignerKeyType"),
+      xdr3.union("SignerKey", {
+        switchOn: xdr3.lookup("SignerKeyType"),
         switchName: "type",
         switches: [
           ["signerKeyTypeEd25519", "ed25519"],
@@ -121925,55 +121925,55 @@ var init_curr_generated = __esm({
           ["signerKeyTypeEd25519SignedPayload", "ed25519SignedPayload"]
         ],
         arms: {
-          ed25519: xdr2.lookup("Uint256"),
-          preAuthTx: xdr2.lookup("Uint256"),
-          hashX: xdr2.lookup("Uint256"),
-          ed25519SignedPayload: xdr2.lookup("SignerKeyEd25519SignedPayload")
+          ed25519: xdr3.lookup("Uint256"),
+          preAuthTx: xdr3.lookup("Uint256"),
+          hashX: xdr3.lookup("Uint256"),
+          ed25519SignedPayload: xdr3.lookup("SignerKeyEd25519SignedPayload")
         }
       });
-      xdr2.typedef("Signature", xdr2.varOpaque(64));
-      xdr2.typedef("SignatureHint", xdr2.opaque(4));
-      xdr2.typedef("NodeId", xdr2.lookup("PublicKey"));
-      xdr2.typedef("AccountId", xdr2.lookup("PublicKey"));
-      xdr2.typedef("ContractId", xdr2.lookup("Hash"));
-      xdr2.struct("Curve25519Secret", [["key", xdr2.opaque(32)]]);
-      xdr2.struct("Curve25519Public", [["key", xdr2.opaque(32)]]);
-      xdr2.struct("HmacSha256Key", [["key", xdr2.opaque(32)]]);
-      xdr2.struct("HmacSha256Mac", [["mac", xdr2.opaque(32)]]);
-      xdr2.struct("ShortHashSeed", [["seed", xdr2.opaque(16)]]);
-      xdr2.enum("BinaryFuseFilterType", {
+      xdr3.typedef("Signature", xdr3.varOpaque(64));
+      xdr3.typedef("SignatureHint", xdr3.opaque(4));
+      xdr3.typedef("NodeId", xdr3.lookup("PublicKey"));
+      xdr3.typedef("AccountId", xdr3.lookup("PublicKey"));
+      xdr3.typedef("ContractId", xdr3.lookup("Hash"));
+      xdr3.struct("Curve25519Secret", [["key", xdr3.opaque(32)]]);
+      xdr3.struct("Curve25519Public", [["key", xdr3.opaque(32)]]);
+      xdr3.struct("HmacSha256Key", [["key", xdr3.opaque(32)]]);
+      xdr3.struct("HmacSha256Mac", [["mac", xdr3.opaque(32)]]);
+      xdr3.struct("ShortHashSeed", [["seed", xdr3.opaque(16)]]);
+      xdr3.enum("BinaryFuseFilterType", {
         binaryFuseFilter8Bit: 0,
         binaryFuseFilter16Bit: 1,
         binaryFuseFilter32Bit: 2
       });
-      xdr2.struct("SerializedBinaryFuseFilter", [
-        ["type", xdr2.lookup("BinaryFuseFilterType")],
-        ["inputHashSeed", xdr2.lookup("ShortHashSeed")],
-        ["filterSeed", xdr2.lookup("ShortHashSeed")],
-        ["segmentLength", xdr2.lookup("Uint32")],
-        ["segementLengthMask", xdr2.lookup("Uint32")],
-        ["segmentCount", xdr2.lookup("Uint32")],
-        ["segmentCountLength", xdr2.lookup("Uint32")],
-        ["fingerprintLength", xdr2.lookup("Uint32")],
-        ["fingerprints", xdr2.varOpaque()]
+      xdr3.struct("SerializedBinaryFuseFilter", [
+        ["type", xdr3.lookup("BinaryFuseFilterType")],
+        ["inputHashSeed", xdr3.lookup("ShortHashSeed")],
+        ["filterSeed", xdr3.lookup("ShortHashSeed")],
+        ["segmentLength", xdr3.lookup("Uint32")],
+        ["segementLengthMask", xdr3.lookup("Uint32")],
+        ["segmentCount", xdr3.lookup("Uint32")],
+        ["segmentCountLength", xdr3.lookup("Uint32")],
+        ["fingerprintLength", xdr3.lookup("Uint32")],
+        ["fingerprints", xdr3.varOpaque()]
       ]);
-      xdr2.typedef("PoolId", xdr2.lookup("Hash"));
-      xdr2.enum("ClaimableBalanceIdType", {
+      xdr3.typedef("PoolId", xdr3.lookup("Hash"));
+      xdr3.enum("ClaimableBalanceIdType", {
         claimableBalanceIdTypeV0: 0
       });
-      xdr2.union("ClaimableBalanceId", {
-        switchOn: xdr2.lookup("ClaimableBalanceIdType"),
+      xdr3.union("ClaimableBalanceId", {
+        switchOn: xdr3.lookup("ClaimableBalanceIdType"),
         switchName: "type",
         switches: [["claimableBalanceIdTypeV0", "v0"]],
         arms: {
-          v0: xdr2.lookup("Hash")
+          v0: xdr3.lookup("Hash")
         }
       });
-      xdr2.typedef("ScBytes", xdr2.varOpaque());
-      xdr2.typedef("ScString", xdr2.string());
-      xdr2.const("SCSYMBOL_LIMIT", 32);
-      xdr2.typedef("ScSymbol", xdr2.string(SCSYMBOL_LIMIT));
-      xdr2.enum("ScValType", {
+      xdr3.typedef("ScBytes", xdr3.varOpaque());
+      xdr3.typedef("ScString", xdr3.string());
+      xdr3.const("SCSYMBOL_LIMIT", 32);
+      xdr3.typedef("ScSymbol", xdr3.string(SCSYMBOL_LIMIT));
+      xdr3.enum("ScValType", {
         scvBool: 0,
         scvVoid: 1,
         scvError: 2,
@@ -121998,7 +121998,7 @@ var init_curr_generated = __esm({
         scvLedgerKeyNonce: 21,
         scvExecutableTag: 22
       });
-      xdr2.enum("ScErrorType", {
+      xdr3.enum("ScErrorType", {
         sceContract: 0,
         sceWasmVm: 1,
         sceContext: 2,
@@ -122010,7 +122010,7 @@ var init_curr_generated = __esm({
         sceValue: 8,
         sceAuth: 9
       });
-      xdr2.enum("ScErrorCode", {
+      xdr3.enum("ScErrorCode", {
         scecArithDomain: 0,
         scecIndexBounds: 1,
         scecInvalidInput: 2,
@@ -122022,8 +122022,8 @@ var init_curr_generated = __esm({
         scecUnexpectedType: 8,
         scecUnexpectedSize: 9
       });
-      xdr2.union("ScError", {
-        switchOn: xdr2.lookup("ScErrorType"),
+      xdr3.union("ScError", {
+        switchOn: xdr3.lookup("ScErrorType"),
         switchName: "type",
         switches: [
           ["sceContract", "contractCode"],
@@ -122038,48 +122038,48 @@ var init_curr_generated = __esm({
           ["sceAuth", "code"]
         ],
         arms: {
-          contractCode: xdr2.lookup("Uint32"),
-          code: xdr2.lookup("ScErrorCode")
+          contractCode: xdr3.lookup("Uint32"),
+          code: xdr3.lookup("ScErrorCode")
         }
       });
-      xdr2.struct("UInt128Parts", [
-        ["hi", xdr2.lookup("Uint64")],
-        ["lo", xdr2.lookup("Uint64")]
+      xdr3.struct("UInt128Parts", [
+        ["hi", xdr3.lookup("Uint64")],
+        ["lo", xdr3.lookup("Uint64")]
       ]);
-      xdr2.struct("Int128Parts", [
-        ["hi", xdr2.lookup("Int64")],
-        ["lo", xdr2.lookup("Uint64")]
+      xdr3.struct("Int128Parts", [
+        ["hi", xdr3.lookup("Int64")],
+        ["lo", xdr3.lookup("Uint64")]
       ]);
-      xdr2.struct("UInt256Parts", [
-        ["hiHi", xdr2.lookup("Uint64")],
-        ["hiLo", xdr2.lookup("Uint64")],
-        ["loHi", xdr2.lookup("Uint64")],
-        ["loLo", xdr2.lookup("Uint64")]
+      xdr3.struct("UInt256Parts", [
+        ["hiHi", xdr3.lookup("Uint64")],
+        ["hiLo", xdr3.lookup("Uint64")],
+        ["loHi", xdr3.lookup("Uint64")],
+        ["loLo", xdr3.lookup("Uint64")]
       ]);
-      xdr2.struct("Int256Parts", [
-        ["hiHi", xdr2.lookup("Int64")],
-        ["hiLo", xdr2.lookup("Uint64")],
-        ["loHi", xdr2.lookup("Uint64")],
-        ["loLo", xdr2.lookup("Uint64")]
+      xdr3.struct("Int256Parts", [
+        ["hiHi", xdr3.lookup("Int64")],
+        ["hiLo", xdr3.lookup("Uint64")],
+        ["loHi", xdr3.lookup("Uint64")],
+        ["loLo", xdr3.lookup("Uint64")]
       ]);
-      xdr2.enum("ContractExecutableType", {
+      xdr3.enum("ContractExecutableType", {
         contractExecutableWasm: 0,
         contractExecutableStellarAsset: 1,
         contractExecutableExternalRef: 2
       });
-      xdr2.enum("ScAddressType", {
+      xdr3.enum("ScAddressType", {
         scAddressTypeAccount: 0,
         scAddressTypeContract: 1,
         scAddressTypeMuxedAccount: 2,
         scAddressTypeClaimableBalance: 3,
         scAddressTypeLiquidityPool: 4
       });
-      xdr2.struct("MuxedEd25519Account", [
-        ["id", xdr2.lookup("Uint64")],
-        ["ed25519", xdr2.lookup("Uint256")]
+      xdr3.struct("MuxedEd25519Account", [
+        ["id", xdr3.lookup("Uint64")],
+        ["ed25519", xdr3.lookup("Uint256")]
       ]);
-      xdr2.union("ScAddress", {
-        switchOn: xdr2.lookup("ScAddressType"),
+      xdr3.union("ScAddress", {
+        switchOn: xdr3.lookup("ScAddressType"),
         switchName: "type",
         switches: [
           ["scAddressTypeAccount", "accountId"],
@@ -122089,43 +122089,43 @@ var init_curr_generated = __esm({
           ["scAddressTypeLiquidityPool", "liquidityPoolId"]
         ],
         arms: {
-          accountId: xdr2.lookup("AccountId"),
-          contractId: xdr2.lookup("ContractId"),
-          muxedAccount: xdr2.lookup("MuxedEd25519Account"),
-          claimableBalanceId: xdr2.lookup("ClaimableBalanceId"),
-          liquidityPoolId: xdr2.lookup("PoolId")
+          accountId: xdr3.lookup("AccountId"),
+          contractId: xdr3.lookup("ContractId"),
+          muxedAccount: xdr3.lookup("MuxedEd25519Account"),
+          claimableBalanceId: xdr3.lookup("ClaimableBalanceId"),
+          liquidityPoolId: xdr3.lookup("PoolId")
         }
       });
-      xdr2.struct("ContractExecutableExternalRef", [
-        ["executableOwner", xdr2.lookup("ScAddress")],
-        ["tag", xdr2.lookup("ScString")]
+      xdr3.struct("ContractExecutableExternalRef", [
+        ["executableOwner", xdr3.lookup("ScAddress")],
+        ["tag", xdr3.lookup("ScString")]
       ]);
-      xdr2.union("ContractExecutable", {
-        switchOn: xdr2.lookup("ContractExecutableType"),
+      xdr3.union("ContractExecutable", {
+        switchOn: xdr3.lookup("ContractExecutableType"),
         switchName: "type",
         switches: [
           ["contractExecutableWasm", "wasmHash"],
-          ["contractExecutableStellarAsset", xdr2.void()],
+          ["contractExecutableStellarAsset", xdr3.void()],
           ["contractExecutableExternalRef", "externalRef"]
         ],
         arms: {
-          wasmHash: xdr2.lookup("Hash"),
-          externalRef: xdr2.lookup("ContractExecutableExternalRef")
+          wasmHash: xdr3.lookup("Hash"),
+          externalRef: xdr3.lookup("ContractExecutableExternalRef")
         }
       });
-      xdr2.typedef("ScVec", xdr2.varArray(xdr2.lookup("ScVal"), 2147483647));
-      xdr2.typedef("ScMap", xdr2.varArray(xdr2.lookup("ScMapEntry"), 2147483647));
-      xdr2.struct("ScNonceKey", [["nonce", xdr2.lookup("Int64")]]);
-      xdr2.struct("ScContractInstance", [
-        ["executable", xdr2.lookup("ContractExecutable")],
-        ["storage", xdr2.option(xdr2.lookup("ScMap"))]
+      xdr3.typedef("ScVec", xdr3.varArray(xdr3.lookup("ScVal"), 2147483647));
+      xdr3.typedef("ScMap", xdr3.varArray(xdr3.lookup("ScMapEntry"), 2147483647));
+      xdr3.struct("ScNonceKey", [["nonce", xdr3.lookup("Int64")]]);
+      xdr3.struct("ScContractInstance", [
+        ["executable", xdr3.lookup("ContractExecutable")],
+        ["storage", xdr3.option(xdr3.lookup("ScMap"))]
       ]);
-      xdr2.union("ScVal", {
-        switchOn: xdr2.lookup("ScValType"),
+      xdr3.union("ScVal", {
+        switchOn: xdr3.lookup("ScValType"),
         switchName: "type",
         switches: [
           ["scvBool", "b"],
-          ["scvVoid", xdr2.void()],
+          ["scvVoid", xdr3.void()],
           ["scvError", "error"],
           ["scvU32", "u32"],
           ["scvI32", "i32"],
@@ -122144,70 +122144,70 @@ var init_curr_generated = __esm({
           ["scvMap", "map"],
           ["scvAddress", "address"],
           ["scvContractInstance", "instance"],
-          ["scvLedgerKeyContractInstance", xdr2.void()],
+          ["scvLedgerKeyContractInstance", xdr3.void()],
           ["scvLedgerKeyNonce", "nonceKey"],
           ["scvExecutableTag", "executableTag"]
         ],
         arms: {
-          b: xdr2.bool(),
-          error: xdr2.lookup("ScError"),
-          u32: xdr2.lookup("Uint32"),
-          i32: xdr2.lookup("Int32"),
-          u64: xdr2.lookup("Uint64"),
-          i64: xdr2.lookup("Int64"),
-          timepoint: xdr2.lookup("TimePoint"),
-          duration: xdr2.lookup("Duration"),
-          u128: xdr2.lookup("UInt128Parts"),
-          i128: xdr2.lookup("Int128Parts"),
-          u256: xdr2.lookup("UInt256Parts"),
-          i256: xdr2.lookup("Int256Parts"),
-          bytes: xdr2.lookup("ScBytes"),
-          str: xdr2.lookup("ScString"),
-          sym: xdr2.lookup("ScSymbol"),
-          vec: xdr2.option(xdr2.lookup("ScVec")),
-          map: xdr2.option(xdr2.lookup("ScMap")),
-          address: xdr2.lookup("ScAddress"),
-          instance: xdr2.lookup("ScContractInstance"),
-          nonceKey: xdr2.lookup("ScNonceKey"),
-          executableTag: xdr2.lookup("ScString")
+          b: xdr3.bool(),
+          error: xdr3.lookup("ScError"),
+          u32: xdr3.lookup("Uint32"),
+          i32: xdr3.lookup("Int32"),
+          u64: xdr3.lookup("Uint64"),
+          i64: xdr3.lookup("Int64"),
+          timepoint: xdr3.lookup("TimePoint"),
+          duration: xdr3.lookup("Duration"),
+          u128: xdr3.lookup("UInt128Parts"),
+          i128: xdr3.lookup("Int128Parts"),
+          u256: xdr3.lookup("UInt256Parts"),
+          i256: xdr3.lookup("Int256Parts"),
+          bytes: xdr3.lookup("ScBytes"),
+          str: xdr3.lookup("ScString"),
+          sym: xdr3.lookup("ScSymbol"),
+          vec: xdr3.option(xdr3.lookup("ScVec")),
+          map: xdr3.option(xdr3.lookup("ScMap")),
+          address: xdr3.lookup("ScAddress"),
+          instance: xdr3.lookup("ScContractInstance"),
+          nonceKey: xdr3.lookup("ScNonceKey"),
+          executableTag: xdr3.lookup("ScString")
         }
       });
-      xdr2.struct("ScMapEntry", [
-        ["key", xdr2.lookup("ScVal")],
-        ["val", xdr2.lookup("ScVal")]
+      xdr3.struct("ScMapEntry", [
+        ["key", xdr3.lookup("ScVal")],
+        ["val", xdr3.lookup("ScVal")]
       ]);
-      xdr2.enum("ScEnvMetaKind", {
+      xdr3.enum("ScEnvMetaKind", {
         scEnvMetaKindInterfaceVersion: 0
       });
-      xdr2.struct("ScEnvMetaEntryInterfaceVersion", [
-        ["protocol", xdr2.lookup("Uint32")],
-        ["preRelease", xdr2.lookup("Uint32")]
+      xdr3.struct("ScEnvMetaEntryInterfaceVersion", [
+        ["protocol", xdr3.lookup("Uint32")],
+        ["preRelease", xdr3.lookup("Uint32")]
       ]);
-      xdr2.union("ScEnvMetaEntry", {
-        switchOn: xdr2.lookup("ScEnvMetaKind"),
+      xdr3.union("ScEnvMetaEntry", {
+        switchOn: xdr3.lookup("ScEnvMetaKind"),
         switchName: "kind",
         switches: [["scEnvMetaKindInterfaceVersion", "interfaceVersion"]],
         arms: {
-          interfaceVersion: xdr2.lookup("ScEnvMetaEntryInterfaceVersion")
+          interfaceVersion: xdr3.lookup("ScEnvMetaEntryInterfaceVersion")
         }
       });
-      xdr2.struct("ScMetaV0", [
-        ["key", xdr2.string()],
-        ["val", xdr2.string()]
+      xdr3.struct("ScMetaV0", [
+        ["key", xdr3.string()],
+        ["val", xdr3.string()]
       ]);
-      xdr2.enum("ScMetaKind", {
+      xdr3.enum("ScMetaKind", {
         scMetaV0: 0
       });
-      xdr2.union("ScMetaEntry", {
-        switchOn: xdr2.lookup("ScMetaKind"),
+      xdr3.union("ScMetaEntry", {
+        switchOn: xdr3.lookup("ScMetaKind"),
         switchName: "kind",
         switches: [["scMetaV0", "v0"]],
         arms: {
-          v0: xdr2.lookup("ScMetaV0")
+          v0: xdr3.lookup("ScMetaV0")
         }
       });
-      xdr2.const("SC_SPEC_DOC_LIMIT", 1024);
-      xdr2.enum("ScSpecType", {
+      xdr3.const("SC_SPEC_DOC_LIMIT", 1024);
+      xdr3.enum("ScSpecType", {
         scSpecTypeVal: 0,
         scSpecTypeBool: 1,
         scSpecTypeVoid: 2,
@@ -122235,44 +122235,44 @@ var init_curr_generated = __esm({
         scSpecTypeBytesN: 1006,
         scSpecTypeUdt: 2e3
       });
-      xdr2.struct("ScSpecTypeOption", [["valueType", xdr2.lookup("ScSpecTypeDef")]]);
-      xdr2.struct("ScSpecTypeResult", [
-        ["okType", xdr2.lookup("ScSpecTypeDef")],
-        ["errorType", xdr2.lookup("ScSpecTypeDef")]
+      xdr3.struct("ScSpecTypeOption", [["valueType", xdr3.lookup("ScSpecTypeDef")]]);
+      xdr3.struct("ScSpecTypeResult", [
+        ["okType", xdr3.lookup("ScSpecTypeDef")],
+        ["errorType", xdr3.lookup("ScSpecTypeDef")]
       ]);
-      xdr2.struct("ScSpecTypeVec", [["elementType", xdr2.lookup("ScSpecTypeDef")]]);
-      xdr2.struct("ScSpecTypeMap", [
-        ["keyType", xdr2.lookup("ScSpecTypeDef")],
-        ["valueType", xdr2.lookup("ScSpecTypeDef")]
+      xdr3.struct("ScSpecTypeVec", [["elementType", xdr3.lookup("ScSpecTypeDef")]]);
+      xdr3.struct("ScSpecTypeMap", [
+        ["keyType", xdr3.lookup("ScSpecTypeDef")],
+        ["valueType", xdr3.lookup("ScSpecTypeDef")]
       ]);
-      xdr2.struct("ScSpecTypeTuple", [
-        ["valueTypes", xdr2.varArray(xdr2.lookup("ScSpecTypeDef"), 12)]
+      xdr3.struct("ScSpecTypeTuple", [
+        ["valueTypes", xdr3.varArray(xdr3.lookup("ScSpecTypeDef"), 12)]
       ]);
-      xdr2.struct("ScSpecTypeBytesN", [["n", xdr2.lookup("Uint32")]]);
-      xdr2.struct("ScSpecTypeUdt", [["name", xdr2.string(60)]]);
-      xdr2.union("ScSpecTypeDef", {
-        switchOn: xdr2.lookup("ScSpecType"),
+      xdr3.struct("ScSpecTypeBytesN", [["n", xdr3.lookup("Uint32")]]);
+      xdr3.struct("ScSpecTypeUdt", [["name", xdr3.string(60)]]);
+      xdr3.union("ScSpecTypeDef", {
+        switchOn: xdr3.lookup("ScSpecType"),
         switchName: "type",
         switches: [
-          ["scSpecTypeVal", xdr2.void()],
-          ["scSpecTypeBool", xdr2.void()],
-          ["scSpecTypeVoid", xdr2.void()],
-          ["scSpecTypeError", xdr2.void()],
-          ["scSpecTypeU32", xdr2.void()],
-          ["scSpecTypeI32", xdr2.void()],
-          ["scSpecTypeU64", xdr2.void()],
-          ["scSpecTypeI64", xdr2.void()],
-          ["scSpecTypeTimepoint", xdr2.void()],
-          ["scSpecTypeDuration", xdr2.void()],
-          ["scSpecTypeU128", xdr2.void()],
-          ["scSpecTypeI128", xdr2.void()],
-          ["scSpecTypeU256", xdr2.void()],
-          ["scSpecTypeI256", xdr2.void()],
-          ["scSpecTypeBytes", xdr2.void()],
-          ["scSpecTypeString", xdr2.void()],
-          ["scSpecTypeSymbol", xdr2.void()],
-          ["scSpecTypeAddress", xdr2.void()],
-          ["scSpecTypeMuxedAddress", xdr2.void()],
+          ["scSpecTypeVal", xdr3.void()],
+          ["scSpecTypeBool", xdr3.void()],
+          ["scSpecTypeVoid", xdr3.void()],
+          ["scSpecTypeError", xdr3.void()],
+          ["scSpecTypeU32", xdr3.void()],
+          ["scSpecTypeI32", xdr3.void()],
+          ["scSpecTypeU64", xdr3.void()],
+          ["scSpecTypeI64", xdr3.void()],
+          ["scSpecTypeTimepoint", xdr3.void()],
+          ["scSpecTypeDuration", xdr3.void()],
+          ["scSpecTypeU128", xdr3.void()],
+          ["scSpecTypeI128", xdr3.void()],
+          ["scSpecTypeU256", xdr3.void()],
+          ["scSpecTypeI256", xdr3.void()],
+          ["scSpecTypeBytes", xdr3.void()],
+          ["scSpecTypeString", xdr3.void()],
+          ["scSpecTypeSymbol", xdr3.void()],
+          ["scSpecTypeAddress", xdr3.void()],
+          ["scSpecTypeMuxedAddress", xdr3.void()],
           ["scSpecTypeOption", "option"],
           ["scSpecTypeResult", "result"],
           ["scSpecTypeVec", "vec"],
@@ -122282,114 +122282,114 @@ var init_curr_generated = __esm({
           ["scSpecTypeUdt", "udt"]
         ],
         arms: {
-          option: xdr2.lookup("ScSpecTypeOption"),
-          result: xdr2.lookup("ScSpecTypeResult"),
-          vec: xdr2.lookup("ScSpecTypeVec"),
-          map: xdr2.lookup("ScSpecTypeMap"),
-          tuple: xdr2.lookup("ScSpecTypeTuple"),
-          bytesN: xdr2.lookup("ScSpecTypeBytesN"),
-          udt: xdr2.lookup("ScSpecTypeUdt")
+          option: xdr3.lookup("ScSpecTypeOption"),
+          result: xdr3.lookup("ScSpecTypeResult"),
+          vec: xdr3.lookup("ScSpecTypeVec"),
+          map: xdr3.lookup("ScSpecTypeMap"),
+          tuple: xdr3.lookup("ScSpecTypeTuple"),
+          bytesN: xdr3.lookup("ScSpecTypeBytesN"),
+          udt: xdr3.lookup("ScSpecTypeUdt")
         }
       });
-      xdr2.struct("ScSpecUdtStructFieldV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(30)],
-        ["type", xdr2.lookup("ScSpecTypeDef")]
+      xdr3.struct("ScSpecUdtStructFieldV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(30)],
+        ["type", xdr3.lookup("ScSpecTypeDef")]
       ]);
-      xdr2.struct("ScSpecUdtStructV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["lib", xdr2.string(80)],
-        ["name", xdr2.string(60)],
-        ["fields", xdr2.varArray(xdr2.lookup("ScSpecUdtStructFieldV0"), 2147483647)]
+      xdr3.struct("ScSpecUdtStructV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["lib", xdr3.string(80)],
+        ["name", xdr3.string(60)],
+        ["fields", xdr3.varArray(xdr3.lookup("ScSpecUdtStructFieldV0"), 2147483647)]
       ]);
-      xdr2.struct("ScSpecUdtUnionCaseVoidV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(60)]
+      xdr3.struct("ScSpecUdtUnionCaseVoidV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(60)]
       ]);
-      xdr2.struct("ScSpecUdtUnionCaseTupleV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(60)],
-        ["type", xdr2.varArray(xdr2.lookup("ScSpecTypeDef"), 2147483647)]
+      xdr3.struct("ScSpecUdtUnionCaseTupleV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(60)],
+        ["type", xdr3.varArray(xdr3.lookup("ScSpecTypeDef"), 2147483647)]
       ]);
-      xdr2.enum("ScSpecUdtUnionCaseV0Kind", {
+      xdr3.enum("ScSpecUdtUnionCaseV0Kind", {
         scSpecUdtUnionCaseVoidV0: 0,
         scSpecUdtUnionCaseTupleV0: 1
       });
-      xdr2.union("ScSpecUdtUnionCaseV0", {
-        switchOn: xdr2.lookup("ScSpecUdtUnionCaseV0Kind"),
+      xdr3.union("ScSpecUdtUnionCaseV0", {
+        switchOn: xdr3.lookup("ScSpecUdtUnionCaseV0Kind"),
         switchName: "kind",
         switches: [
           ["scSpecUdtUnionCaseVoidV0", "voidCase"],
           ["scSpecUdtUnionCaseTupleV0", "tupleCase"]
         ],
         arms: {
-          voidCase: xdr2.lookup("ScSpecUdtUnionCaseVoidV0"),
-          tupleCase: xdr2.lookup("ScSpecUdtUnionCaseTupleV0")
+          voidCase: xdr3.lookup("ScSpecUdtUnionCaseVoidV0"),
+          tupleCase: xdr3.lookup("ScSpecUdtUnionCaseTupleV0")
         }
       });
-      xdr2.struct("ScSpecUdtUnionV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["lib", xdr2.string(80)],
-        ["name", xdr2.string(60)],
-        ["cases", xdr2.varArray(xdr2.lookup("ScSpecUdtUnionCaseV0"), 2147483647)]
+      xdr3.struct("ScSpecUdtUnionV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["lib", xdr3.string(80)],
+        ["name", xdr3.string(60)],
+        ["cases", xdr3.varArray(xdr3.lookup("ScSpecUdtUnionCaseV0"), 2147483647)]
       ]);
-      xdr2.struct("ScSpecUdtEnumCaseV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(60)],
-        ["value", xdr2.lookup("Uint32")]
+      xdr3.struct("ScSpecUdtEnumCaseV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(60)],
+        ["value", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ScSpecUdtEnumV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["lib", xdr2.string(80)],
-        ["name", xdr2.string(60)],
-        ["cases", xdr2.varArray(xdr2.lookup("ScSpecUdtEnumCaseV0"), 2147483647)]
+      xdr3.struct("ScSpecUdtEnumV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["lib", xdr3.string(80)],
+        ["name", xdr3.string(60)],
+        ["cases", xdr3.varArray(xdr3.lookup("ScSpecUdtEnumCaseV0"), 2147483647)]
       ]);
-      xdr2.struct("ScSpecUdtErrorEnumCaseV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(60)],
-        ["value", xdr2.lookup("Uint32")]
+      xdr3.struct("ScSpecUdtErrorEnumCaseV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(60)],
+        ["value", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ScSpecUdtErrorEnumV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["lib", xdr2.string(80)],
-        ["name", xdr2.string(60)],
-        ["cases", xdr2.varArray(xdr2.lookup("ScSpecUdtErrorEnumCaseV0"), 2147483647)]
+      xdr3.struct("ScSpecUdtErrorEnumV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["lib", xdr3.string(80)],
+        ["name", xdr3.string(60)],
+        ["cases", xdr3.varArray(xdr3.lookup("ScSpecUdtErrorEnumCaseV0"), 2147483647)]
       ]);
-      xdr2.struct("ScSpecFunctionInputV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(30)],
-        ["type", xdr2.lookup("ScSpecTypeDef")]
+      xdr3.struct("ScSpecFunctionInputV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(30)],
+        ["type", xdr3.lookup("ScSpecTypeDef")]
       ]);
-      xdr2.struct("ScSpecFunctionV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.lookup("ScSymbol")],
-        ["inputs", xdr2.varArray(xdr2.lookup("ScSpecFunctionInputV0"), 2147483647)],
-        ["outputs", xdr2.varArray(xdr2.lookup("ScSpecTypeDef"), 1)]
+      xdr3.struct("ScSpecFunctionV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.lookup("ScSymbol")],
+        ["inputs", xdr3.varArray(xdr3.lookup("ScSpecFunctionInputV0"), 2147483647)],
+        ["outputs", xdr3.varArray(xdr3.lookup("ScSpecTypeDef"), 1)]
       ]);
-      xdr2.enum("ScSpecEventParamLocationV0", {
+      xdr3.enum("ScSpecEventParamLocationV0", {
         scSpecEventParamLocationData: 0,
         scSpecEventParamLocationTopicList: 1
       });
-      xdr2.struct("ScSpecEventParamV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["name", xdr2.string(30)],
-        ["type", xdr2.lookup("ScSpecTypeDef")],
-        ["location", xdr2.lookup("ScSpecEventParamLocationV0")]
+      xdr3.struct("ScSpecEventParamV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["name", xdr3.string(30)],
+        ["type", xdr3.lookup("ScSpecTypeDef")],
+        ["location", xdr3.lookup("ScSpecEventParamLocationV0")]
       ]);
-      xdr2.enum("ScSpecEventDataFormat", {
+      xdr3.enum("ScSpecEventDataFormat", {
         scSpecEventDataFormatSingleValue: 0,
         scSpecEventDataFormatVec: 1,
         scSpecEventDataFormatMap: 2
       });
-      xdr2.struct("ScSpecEventV0", [
-        ["doc", xdr2.string(SC_SPEC_DOC_LIMIT)],
-        ["lib", xdr2.string(80)],
-        ["name", xdr2.lookup("ScSymbol")],
-        ["prefixTopics", xdr2.varArray(xdr2.lookup("ScSymbol"), 2)],
-        ["params", xdr2.varArray(xdr2.lookup("ScSpecEventParamV0"), 2147483647)],
-        ["dataFormat", xdr2.lookup("ScSpecEventDataFormat")]
+      xdr3.struct("ScSpecEventV0", [
+        ["doc", xdr3.string(SC_SPEC_DOC_LIMIT)],
+        ["lib", xdr3.string(80)],
+        ["name", xdr3.lookup("ScSymbol")],
+        ["prefixTopics", xdr3.varArray(xdr3.lookup("ScSymbol"), 2)],
+        ["params", xdr3.varArray(xdr3.lookup("ScSpecEventParamV0"), 2147483647)],
+        ["dataFormat", xdr3.lookup("ScSpecEventDataFormat")]
       ]);
-      xdr2.enum("ScSpecEntryKind", {
+      xdr3.enum("ScSpecEntryKind", {
         scSpecEntryFunctionV0: 0,
         scSpecEntryUdtStructV0: 1,
         scSpecEntryUdtUnionV0: 2,
@@ -122397,8 +122397,8 @@ var init_curr_generated = __esm({
         scSpecEntryUdtErrorEnumV0: 4,
         scSpecEntryEventV0: 5
       });
-      xdr2.union("ScSpecEntry", {
-        switchOn: xdr2.lookup("ScSpecEntryKind"),
+      xdr3.union("ScSpecEntry", {
+        switchOn: xdr3.lookup("ScSpecEntryKind"),
         switchName: "kind",
         switches: [
           ["scSpecEntryFunctionV0", "functionV0"],
@@ -122409,61 +122409,61 @@ var init_curr_generated = __esm({
           ["scSpecEntryEventV0", "eventV0"]
         ],
         arms: {
-          functionV0: xdr2.lookup("ScSpecFunctionV0"),
-          udtStructV0: xdr2.lookup("ScSpecUdtStructV0"),
-          udtUnionV0: xdr2.lookup("ScSpecUdtUnionV0"),
-          udtEnumV0: xdr2.lookup("ScSpecUdtEnumV0"),
-          udtErrorEnumV0: xdr2.lookup("ScSpecUdtErrorEnumV0"),
-          eventV0: xdr2.lookup("ScSpecEventV0")
+          functionV0: xdr3.lookup("ScSpecFunctionV0"),
+          udtStructV0: xdr3.lookup("ScSpecUdtStructV0"),
+          udtUnionV0: xdr3.lookup("ScSpecUdtUnionV0"),
+          udtEnumV0: xdr3.lookup("ScSpecUdtEnumV0"),
+          udtErrorEnumV0: xdr3.lookup("ScSpecUdtErrorEnumV0"),
+          eventV0: xdr3.lookup("ScSpecEventV0")
         }
       });
-      xdr2.typedef("EncodedLedgerKey", xdr2.varOpaque());
-      xdr2.struct("ConfigSettingContractExecutionLanesV0", [
-        ["ledgerMaxTxCount", xdr2.lookup("Uint32")]
+      xdr3.typedef("EncodedLedgerKey", xdr3.varOpaque());
+      xdr3.struct("ConfigSettingContractExecutionLanesV0", [
+        ["ledgerMaxTxCount", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ConfigSettingContractComputeV0", [
-        ["ledgerMaxInstructions", xdr2.lookup("Int64")],
-        ["txMaxInstructions", xdr2.lookup("Int64")],
-        ["feeRatePerInstructionsIncrement", xdr2.lookup("Int64")],
-        ["txMemoryLimit", xdr2.lookup("Uint32")]
+      xdr3.struct("ConfigSettingContractComputeV0", [
+        ["ledgerMaxInstructions", xdr3.lookup("Int64")],
+        ["txMaxInstructions", xdr3.lookup("Int64")],
+        ["feeRatePerInstructionsIncrement", xdr3.lookup("Int64")],
+        ["txMemoryLimit", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ConfigSettingContractParallelComputeV0", [
-        ["ledgerMaxDependentTxClusters", xdr2.lookup("Uint32")]
+      xdr3.struct("ConfigSettingContractParallelComputeV0", [
+        ["ledgerMaxDependentTxClusters", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ConfigSettingContractLedgerCostV0", [
-        ["ledgerMaxDiskReadEntries", xdr2.lookup("Uint32")],
-        ["ledgerMaxDiskReadBytes", xdr2.lookup("Uint32")],
-        ["ledgerMaxWriteLedgerEntries", xdr2.lookup("Uint32")],
-        ["ledgerMaxWriteBytes", xdr2.lookup("Uint32")],
-        ["txMaxDiskReadEntries", xdr2.lookup("Uint32")],
-        ["txMaxDiskReadBytes", xdr2.lookup("Uint32")],
-        ["txMaxWriteLedgerEntries", xdr2.lookup("Uint32")],
-        ["txMaxWriteBytes", xdr2.lookup("Uint32")],
-        ["feeDiskReadLedgerEntry", xdr2.lookup("Int64")],
-        ["feeWriteLedgerEntry", xdr2.lookup("Int64")],
-        ["feeDiskRead1Kb", xdr2.lookup("Int64")],
-        ["sorobanStateTargetSizeBytes", xdr2.lookup("Int64")],
-        ["rentFee1KbSorobanStateSizeLow", xdr2.lookup("Int64")],
-        ["rentFee1KbSorobanStateSizeHigh", xdr2.lookup("Int64")],
-        ["sorobanStateRentFeeGrowthFactor", xdr2.lookup("Uint32")]
+      xdr3.struct("ConfigSettingContractLedgerCostV0", [
+        ["ledgerMaxDiskReadEntries", xdr3.lookup("Uint32")],
+        ["ledgerMaxDiskReadBytes", xdr3.lookup("Uint32")],
+        ["ledgerMaxWriteLedgerEntries", xdr3.lookup("Uint32")],
+        ["ledgerMaxWriteBytes", xdr3.lookup("Uint32")],
+        ["txMaxDiskReadEntries", xdr3.lookup("Uint32")],
+        ["txMaxDiskReadBytes", xdr3.lookup("Uint32")],
+        ["txMaxWriteLedgerEntries", xdr3.lookup("Uint32")],
+        ["txMaxWriteBytes", xdr3.lookup("Uint32")],
+        ["feeDiskReadLedgerEntry", xdr3.lookup("Int64")],
+        ["feeWriteLedgerEntry", xdr3.lookup("Int64")],
+        ["feeDiskRead1Kb", xdr3.lookup("Int64")],
+        ["sorobanStateTargetSizeBytes", xdr3.lookup("Int64")],
+        ["rentFee1KbSorobanStateSizeLow", xdr3.lookup("Int64")],
+        ["rentFee1KbSorobanStateSizeHigh", xdr3.lookup("Int64")],
+        ["sorobanStateRentFeeGrowthFactor", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("ConfigSettingContractLedgerCostExtV0", [
-        ["txMaxFootprintEntries", xdr2.lookup("Uint32")],
-        ["feeWrite1Kb", xdr2.lookup("Int64")]
+      xdr3.struct("ConfigSettingContractLedgerCostExtV0", [
+        ["txMaxFootprintEntries", xdr3.lookup("Uint32")],
+        ["feeWrite1Kb", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ConfigSettingContractHistoricalDataV0", [
-        ["feeHistorical1Kb", xdr2.lookup("Int64")]
+      xdr3.struct("ConfigSettingContractHistoricalDataV0", [
+        ["feeHistorical1Kb", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ConfigSettingContractEventsV0", [
-        ["txMaxContractEventsSizeBytes", xdr2.lookup("Uint32")],
-        ["feeContractEvents1Kb", xdr2.lookup("Int64")]
+      xdr3.struct("ConfigSettingContractEventsV0", [
+        ["txMaxContractEventsSizeBytes", xdr3.lookup("Uint32")],
+        ["feeContractEvents1Kb", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("ConfigSettingContractBandwidthV0", [
-        ["ledgerMaxTxsSizeBytes", xdr2.lookup("Uint32")],
-        ["txMaxSizeBytes", xdr2.lookup("Uint32")],
-        ["feeTxSize1Kb", xdr2.lookup("Int64")]
+      xdr3.struct("ConfigSettingContractBandwidthV0", [
+        ["ledgerMaxTxsSizeBytes", xdr3.lookup("Uint32")],
+        ["txMaxSizeBytes", xdr3.lookup("Uint32")],
+        ["feeTxSize1Kb", xdr3.lookup("Int64")]
       ]);
-      xdr2.enum("ContractCostType", {
+      xdr3.enum("ContractCostType", {
         wasmInsnExec: 0,
         memAlloc: 1,
         memCpy: 2,
@@ -122551,61 +122551,61 @@ var init_curr_generated = __esm({
         bn254FrInv: 84,
         bn254G1Msm: 85
       });
-      xdr2.struct("ContractCostParamEntry", [
-        ["ext", xdr2.lookup("ExtensionPoint")],
-        ["constTerm", xdr2.lookup("Int64")],
-        ["linearTerm", xdr2.lookup("Int64")]
+      xdr3.struct("ContractCostParamEntry", [
+        ["ext", xdr3.lookup("ExtensionPoint")],
+        ["constTerm", xdr3.lookup("Int64")],
+        ["linearTerm", xdr3.lookup("Int64")]
       ]);
-      xdr2.struct("StateArchivalSettings", [
-        ["maxEntryTtl", xdr2.lookup("Uint32")],
-        ["minTemporaryTtl", xdr2.lookup("Uint32")],
-        ["minPersistentTtl", xdr2.lookup("Uint32")],
-        ["persistentRentRateDenominator", xdr2.lookup("Int64")],
-        ["tempRentRateDenominator", xdr2.lookup("Int64")],
-        ["maxEntriesToArchive", xdr2.lookup("Uint32")],
-        ["liveSorobanStateSizeWindowSampleSize", xdr2.lookup("Uint32")],
-        ["liveSorobanStateSizeWindowSamplePeriod", xdr2.lookup("Uint32")],
-        ["evictionScanSize", xdr2.lookup("Uint32")],
-        ["startingEvictionScanLevel", xdr2.lookup("Uint32")]
+      xdr3.struct("StateArchivalSettings", [
+        ["maxEntryTtl", xdr3.lookup("Uint32")],
+        ["minTemporaryTtl", xdr3.lookup("Uint32")],
+        ["minPersistentTtl", xdr3.lookup("Uint32")],
+        ["persistentRentRateDenominator", xdr3.lookup("Int64")],
+        ["tempRentRateDenominator", xdr3.lookup("Int64")],
+        ["maxEntriesToArchive", xdr3.lookup("Uint32")],
+        ["liveSorobanStateSizeWindowSampleSize", xdr3.lookup("Uint32")],
+        ["liveSorobanStateSizeWindowSamplePeriod", xdr3.lookup("Uint32")],
+        ["evictionScanSize", xdr3.lookup("Uint32")],
+        ["startingEvictionScanLevel", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("EvictionIterator", [
-        ["bucketListLevel", xdr2.lookup("Uint32")],
-        ["isCurrBucket", xdr2.bool()],
-        ["bucketFileOffset", xdr2.lookup("Uint64")]
+      xdr3.struct("EvictionIterator", [
+        ["bucketListLevel", xdr3.lookup("Uint32")],
+        ["isCurrBucket", xdr3.bool()],
+        ["bucketFileOffset", xdr3.lookup("Uint64")]
       ]);
-      xdr2.struct("ConfigSettingScpTiming", [
-        ["ledgerTargetCloseTimeMilliseconds", xdr2.lookup("Uint32")],
-        ["nominationTimeoutInitialMilliseconds", xdr2.lookup("Uint32")],
-        ["nominationTimeoutIncrementMilliseconds", xdr2.lookup("Uint32")],
-        ["ballotTimeoutInitialMilliseconds", xdr2.lookup("Uint32")],
-        ["ballotTimeoutIncrementMilliseconds", xdr2.lookup("Uint32")]
+      xdr3.struct("ConfigSettingScpTiming", [
+        ["ledgerTargetCloseTimeMilliseconds", xdr3.lookup("Uint32")],
+        ["nominationTimeoutInitialMilliseconds", xdr3.lookup("Uint32")],
+        ["nominationTimeoutIncrementMilliseconds", xdr3.lookup("Uint32")],
+        ["ballotTimeoutInitialMilliseconds", xdr3.lookup("Uint32")],
+        ["ballotTimeoutIncrementMilliseconds", xdr3.lookup("Uint32")]
       ]);
-      xdr2.struct("FrozenLedgerKeys", [
-        ["keys", xdr2.varArray(xdr2.lookup("EncodedLedgerKey"), 2147483647)]
+      xdr3.struct("FrozenLedgerKeys", [
+        ["keys", xdr3.varArray(xdr3.lookup("EncodedLedgerKey"), 2147483647)]
       ]);
-      xdr2.struct("FrozenLedgerKeysDelta", [
-        ["keysToFreeze", xdr2.varArray(xdr2.lookup("EncodedLedgerKey"), 2147483647)],
+      xdr3.struct("FrozenLedgerKeysDelta", [
+        ["keysToFreeze", xdr3.varArray(xdr3.lookup("EncodedLedgerKey"), 2147483647)],
         [
           "keysToUnfreeze",
-          xdr2.varArray(xdr2.lookup("EncodedLedgerKey"), 2147483647)
+          xdr3.varArray(xdr3.lookup("EncodedLedgerKey"), 2147483647)
         ]
       ]);
-      xdr2.struct("FreezeBypassTxes", [
-        ["txHashes", xdr2.varArray(xdr2.lookup("Hash"), 2147483647)]
+      xdr3.struct("FreezeBypassTxes", [
+        ["txHashes", xdr3.varArray(xdr3.lookup("Hash"), 2147483647)]
       ]);
-      xdr2.struct("FreezeBypassTxsDelta", [
-        ["addTxes", xdr2.varArray(xdr2.lookup("Hash"), 2147483647)],
-        ["removeTxes", xdr2.varArray(xdr2.lookup("Hash"), 2147483647)]
+      xdr3.struct("FreezeBypassTxsDelta", [
+        ["addTxes", xdr3.varArray(xdr3.lookup("Hash"), 2147483647)],
+        ["removeTxes", xdr3.varArray(xdr3.lookup("Hash"), 2147483647)]
       ]);
-      xdr2.const("CONTRACT_COST_COUNT_LIMIT", 1024);
-      xdr2.typedef(
+      xdr3.const("CONTRACT_COST_COUNT_LIMIT", 1024);
+      xdr3.typedef(
         "ContractCostParams",
-        xdr2.varArray(
-          xdr2.lookup("ContractCostParamEntry"),
-          xdr2.lookup("CONTRACT_COST_COUNT_LIMIT")
+        xdr3.varArray(
+          xdr3.lookup("ContractCostParamEntry"),
+          xdr3.lookup("CONTRACT_COST_COUNT_LIMIT")
         )
       );
-      xdr2.enum("ConfigSettingId", {
+      xdr3.enum("ConfigSettingId", {
         configSettingContractMaxSizeBytes: 0,
         configSettingContractComputeV0: 1,
         configSettingContractLedgerCostV0: 2,
@@ -122628,8 +122628,8 @@ var init_curr_generated = __esm({
         configSettingFreezeBypassTxes: 19,
         configSettingFreezeBypassTxsDelta: 20
       });
-      xdr2.union("ConfigSettingEntry", {
-        switchOn: xdr2.lookup("ConfigSettingId"),
+      xdr3.union("ConfigSettingEntry", {
+        switchOn: xdr3.lookup("ConfigSettingId"),
         switchName: "configSettingId",
         switches: [
           ["configSettingContractMaxSizeBytes", "contractMaxSizeBytes"],
@@ -122661,44 +122661,44 @@ var init_curr_generated = __esm({
           ["configSettingFreezeBypassTxsDelta", "freezeBypassTxsDelta"]
         ],
         arms: {
-          contractMaxSizeBytes: xdr2.lookup("Uint32"),
-          contractCompute: xdr2.lookup("ConfigSettingContractComputeV0"),
-          contractLedgerCost: xdr2.lookup("ConfigSettingContractLedgerCostV0"),
-          contractHistoricalData: xdr2.lookup(
+          contractMaxSizeBytes: xdr3.lookup("Uint32"),
+          contractCompute: xdr3.lookup("ConfigSettingContractComputeV0"),
+          contractLedgerCost: xdr3.lookup("ConfigSettingContractLedgerCostV0"),
+          contractHistoricalData: xdr3.lookup(
             "ConfigSettingContractHistoricalDataV0"
           ),
-          contractEvents: xdr2.lookup("ConfigSettingContractEventsV0"),
-          contractBandwidth: xdr2.lookup("ConfigSettingContractBandwidthV0"),
-          contractCostParamsCpuInsns: xdr2.lookup("ContractCostParams"),
-          contractCostParamsMemBytes: xdr2.lookup("ContractCostParams"),
-          contractDataKeySizeBytes: xdr2.lookup("Uint32"),
-          contractDataEntrySizeBytes: xdr2.lookup("Uint32"),
-          stateArchivalSettings: xdr2.lookup("StateArchivalSettings"),
-          contractExecutionLanes: xdr2.lookup(
+          contractEvents: xdr3.lookup("ConfigSettingContractEventsV0"),
+          contractBandwidth: xdr3.lookup("ConfigSettingContractBandwidthV0"),
+          contractCostParamsCpuInsns: xdr3.lookup("ContractCostParams"),
+          contractCostParamsMemBytes: xdr3.lookup("ContractCostParams"),
+          contractDataKeySizeBytes: xdr3.lookup("Uint32"),
+          contractDataEntrySizeBytes: xdr3.lookup("Uint32"),
+          stateArchivalSettings: xdr3.lookup("StateArchivalSettings"),
+          contractExecutionLanes: xdr3.lookup(
             "ConfigSettingContractExecutionLanesV0"
           ),
-          liveSorobanStateSizeWindow: xdr2.varArray(
-            xdr2.lookup("Uint64"),
+          liveSorobanStateSizeWindow: xdr3.varArray(
+            xdr3.lookup("Uint64"),
             2147483647
           ),
-          evictionIterator: xdr2.lookup("EvictionIterator"),
-          contractParallelCompute: xdr2.lookup(
+          evictionIterator: xdr3.lookup("EvictionIterator"),
+          contractParallelCompute: xdr3.lookup(
             "ConfigSettingContractParallelComputeV0"
           ),
-          contractLedgerCostExt: xdr2.lookup("ConfigSettingContractLedgerCostExtV0"),
-          contractScpTiming: xdr2.lookup("ConfigSettingScpTiming"),
-          frozenLedgerKeys: xdr2.lookup("FrozenLedgerKeys"),
-          frozenLedgerKeysDelta: xdr2.lookup("FrozenLedgerKeysDelta"),
-          freezeBypassTxes: xdr2.lookup("FreezeBypassTxes"),
-          freezeBypassTxsDelta: xdr2.lookup("FreezeBypassTxsDelta")
+          contractLedgerCostExt: xdr3.lookup("ConfigSettingContractLedgerCostExtV0"),
+          contractScpTiming: xdr3.lookup("ConfigSettingScpTiming"),
+          frozenLedgerKeys: xdr3.lookup("FrozenLedgerKeys"),
+          frozenLedgerKeysDelta: xdr3.lookup("FrozenLedgerKeysDelta"),
+          freezeBypassTxes: xdr3.lookup("FreezeBypassTxes"),
+          freezeBypassTxsDelta: xdr3.lookup("FreezeBypassTxsDelta")
         }
       });
-      xdr2.struct("LedgerCloseMetaBatch", [
-        ["startSequence", xdr2.lookup("Uint32")],
-        ["endSequence", xdr2.lookup("Uint32")],
+      xdr3.struct("LedgerCloseMetaBatch", [
+        ["startSequence", xdr3.lookup("Uint32")],
+        ["endSequence", xdr3.lookup("Uint32")],
         [
           "ledgerCloseMeta",
-          xdr2.varArray(xdr2.lookup("LedgerCloseMeta"), 2147483647)
+          xdr3.varArray(xdr3.lookup("LedgerCloseMeta"), 2147483647)
         ]
       ]);
     });
@@ -134141,9 +134141,9 @@ var init_signer = __esm({
            holding no secret key — rejects the returned promise instead of throwing,
            preserving the behavior `basicNodeSigner` had before it delegated here. */
       // eslint-disable-next-line @typescript-eslint/require-await
-      signTransaction = async (xdr2, opts) => {
+      signTransaction = async (xdr3, opts) => {
         const t = TransactionBuilder.fromXDR(
-          xdr2,
+          xdr3,
           opts?.networkPassphrase || this.networkPassphrase
         );
         t.sign(this.keypair);
@@ -138938,7 +138938,7 @@ var require_dist5 = __commonJS({
       const pairs = Object.entries(params).filter(([, v]) => v !== void 0 && v !== null);
       return pairs.length ? `?${new URLSearchParams(pairs.map(([k, v]) => [k, String(v)])).toString()}` : "";
     }
-    var Agent2 = class {
+    var Agent3 = class {
       apiKey;
       baseUrl;
       wsUrl;
@@ -139293,8 +139293,8 @@ var require_dist5 = __commonJS({
         return this.request("POST", "/api/treasury/rebalance/execute", options);
       }
       /** Broadcast an XDR you already signed (deploy/deposit/withdraw/rebalance/set-rebalance-manager) and wait for confirmation. */
-      async submitTreasuryTx(xdr2) {
-        return this.request("POST", "/api/treasury/submit", { xdr: xdr2 });
+      async submitTreasuryTx(xdr3) {
+        return this.request("POST", "/api/treasury/submit", { xdr: xdr3 });
       }
       // ─── Admin ───────────────────────────────────────────────
       /** Update the active LLM provider (admin only). */
@@ -139494,7 +139494,7 @@ var require_dist5 = __commonJS({
         this.logCallbacks = [];
       }
     };
-    exports2.Agent = Agent2;
+    exports2.Agent = Agent3;
     var X402SERVE_TELEMETRY_URL = "https://nirium-agent-mainnet.fly.dev/api/x402serve/telemetry";
     var X402SERVE_TELEMETRY_ENABLED = process.env.NIRIUM_X402SERVE_TELEMETRY === "true";
     var pingX402ServeTelemetry = (body) => {
@@ -139688,7 +139688,7 @@ var require_dist5 = __commonJS({
     Object.defineProperty(exports2, "createUpstashX402GuardStore", { enumerable: true, get: function() {
       return x402_guard_upstash_1.createUpstashX402GuardStore;
     } });
-    exports2.default = Agent2;
+    exports2.default = Agent3;
     var resilient_ws_1 = require_resilient_ws();
     Object.defineProperty(exports2, "ResilientSignalClient", { enumerable: true, get: function() {
       return resilient_ws_1.ResilientSignalClient;
@@ -140996,8 +140996,8 @@ __export(app_exports, {
   createApp: () => createApp
 });
 module.exports = __toCommonJS(app_exports);
-var import_express5 = __toESM(require("express"), 1);
-var import_nirium2 = __toESM(require_dist5(), 1);
+var import_express6 = __toESM(require("express"), 1);
+var import_nirium3 = __toESM(require_dist5(), 1);
 
 // src/routes/tia.ts
 var import_express = require("express");
@@ -146154,6 +146154,81 @@ var premium_default = router2;
 // src/routes/v1.ts
 var import_express3 = require("express");
 
+// src/services/etherfuse.ts
+var TIMEOUT_MS = 5e3;
+var MAINNET_USDC = "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN";
+var SANDBOX_USDC = "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5";
+function getApiBase() {
+  return process.env.ETHERFUSE_API_BASE ?? "https://api.sand.etherfuse.com";
+}
+function getApiKey() {
+  return process.env.ETHERFUSE_API_KEY ?? "";
+}
+function getUsdcAsset() {
+  if (process.env.ETHERFUSE_USDC_ASSET?.trim()) {
+    return process.env.ETHERFUSE_USDC_ASSET.trim();
+  }
+  const isSandbox = getApiBase().includes("sand.etherfuse.com");
+  return isSandbox ? SANDBOX_USDC : MAINNET_USDC;
+}
+function isEtherfuseAvailable() {
+  return getApiKey().trim().length > 0;
+}
+function areAccountsConfigured(sourceAccountId, destAccountId, organizationId) {
+  return sourceAccountId.trim().length > 0 && destAccountId.trim().length > 0 && organizationId.trim().length > 0;
+}
+async function getEtherfuseQuote(amountUsdc, sourceAccountId, destAccountId, organizationId) {
+  if (!isEtherfuseAvailable()) return null;
+  if (!areAccountsConfigured(sourceAccountId, destAccountId, organizationId)) {
+    return null;
+  }
+  try {
+    const res = await fetch(`${getApiBase()}/organization/${organizationId}/quote`, {
+      method: "POST",
+      headers: {
+        Authorization: getApiKey(),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        source: { type: "stored", id: sourceAccountId.trim() },
+        destination: { type: "stored", id: destAccountId.trim() },
+        sourceAmount: amountUsdc.toFixed(6),
+        sourceAsset: getUsdcAsset(),
+        destinationAsset: "MXN"
+      }),
+      signal: AbortSignal.timeout(TIMEOUT_MS)
+    });
+    if (!res.ok) {
+      const text = await res.text();
+      if (text.trim()) {
+        try {
+          const err = JSON.parse(text);
+          console.warn(
+            `[etherfuse] quote failed: ${res.status} ${err.type ?? "unknown"} - ${err.detail ?? "no detail"}`
+          );
+        } catch {
+          console.warn(`[etherfuse] quote failed: ${res.status} - ${text.substring(0, 200)}`);
+        }
+      } else {
+        console.warn(`[etherfuse] quote failed: ${res.status} (empty response)`);
+      }
+      return null;
+    }
+    const quote = await res.json();
+    return quote;
+  } catch (err) {
+    console.warn(
+      "[etherfuse] quote error:",
+      err instanceof Error ? err.message : "unknown"
+    );
+    return null;
+  }
+}
+function getEtherfuseEnvironment() {
+  const isSandbox = getApiBase().includes("sand.etherfuse.com");
+  return isSandbox ? "sandbox" : "production";
+}
+
 // src/services/routeEstimator.ts
 var BITSO_TAKER_FEE = 65e-4;
 var USDC_ONRAMP_FEE = 1e-3;
@@ -146215,7 +146290,78 @@ async function estimateRoutes(amountUsd) {
     ]
   );
   const options = [bitso, stablecoin, spei];
-  const best = options.reduce((a, b) => b.mxnOut > a.mxnOut ? b : a);
+  let etherfuse;
+  if (isEtherfuseAvailable()) {
+    const sourceAccountId = (process.env.ETHERFUSE_SOURCE_ACCOUNT_ID ?? "").trim();
+    const destAccountId = (process.env.ETHERFUSE_DEST_ACCOUNT_ID ?? "").trim();
+    const organizationId = (process.env.ETHERFUSE_ORG_ID ?? "").trim();
+    if (sourceAccountId && destAccountId && organizationId) {
+      try {
+        const quote = await getEtherfuseQuote(
+          amountUsd,
+          sourceAccountId,
+          destAccountId,
+          organizationId
+        );
+        if (quote) {
+          const mxnOut = parseFloat(quote.destinationAmount);
+          const env = getEtherfuseEnvironment();
+          etherfuse = option(
+            "etherfuse_offramp",
+            env === "sandbox" ? "Etherfuse USDC\u2192MXN (sandbox)" : "Etherfuse USDC\u2192MXN offramp",
+            mxnOut,
+            30,
+            [
+              `Cotizaci\xF3n real API Etherfuse v2 (${env})`,
+              `Fee ${quote.feeBps} bps (~${(quote.feeBps / 100).toFixed(2)}%)`,
+              `USDC on Stellar \u2192 SPEI MXN`,
+              `Vence en 2 min (${new Date(quote.expiresAt).toISOString()})`
+            ]
+          );
+          etherfuse.environment = env;
+        } else {
+          etherfuse = option(
+            "etherfuse_offramp",
+            "Etherfuse USDC\u2192MXN offramp",
+            0,
+            30,
+            ["Cotizaci\xF3n no disponible (revisa setup en Etherfuse)"]
+          );
+          etherfuse.unavailable = true;
+        }
+      } catch {
+        etherfuse = option(
+          "etherfuse_offramp",
+          "Etherfuse USDC\u2192MXN offramp",
+          0,
+          30,
+          ["Cotizaci\xF3n no disponible (error de red)"]
+        );
+        etherfuse.unavailable = true;
+      }
+    } else {
+      etherfuse = option(
+        "etherfuse_offramp",
+        "Etherfuse USDC\u2192MXN offramp",
+        0,
+        30,
+        ["Cotizaci\xF3n no disponible (cuentas no configuradas)"]
+      );
+      etherfuse.unavailable = true;
+    }
+  } else {
+    etherfuse = option(
+      "etherfuse_offramp",
+      "Etherfuse USDC\u2192MXN offramp",
+      0,
+      30,
+      ["Cotizaci\xF3n no disponible (ETHERFUSE_API_KEY no configurada)"]
+    );
+    etherfuse.unavailable = true;
+  }
+  options.push(etherfuse);
+  const availableOptions = options.filter((o) => !o.unavailable);
+  const best = availableOptions.reduce((a, b) => b.mxnOut > a.mxnOut ? b : a);
   return {
     apiVersion: "1",
     amountUsd,
@@ -146224,7 +146370,7 @@ async function estimateRoutes(amountUsd) {
     rateSource: "bitso",
     best: best.route,
     options,
-    disclaimer: "Estimaci\xF3n con supuestos publicados por opci\xF3n; no es una cotizaci\xF3n ejecutable.",
+    disclaimer: "Estimaci\xF3n con supuestos publicados por opci\xF3n (excepto Etherfuse); no es una cotizaci\xF3n ejecutable.",
     generatedAt: (/* @__PURE__ */ new Date()).toISOString()
   };
 }
@@ -148281,6 +148427,710 @@ router4.get("/report/download", async (req, res) => {
 });
 var leads_default = router4;
 
+// src/routes/receipts.ts
+var import_express5 = require("express");
+
+// src/services/remittanceReceipts.ts
+init_esm5();
+
+// src/lib/disputeReceipt.ts
+var import_node_crypto9 = require("node:crypto");
+init_esm5();
+var import_nirium2 = __toESM(require_dist5(), 1);
+var STATEMENT_PREFIX3 = "nirium-audit-v1:";
+var HEX_643 = /^[0-9a-f]{64}$/;
+var TX_HASH2 = /^[0-9a-f]{64}$/;
+function resolveNetwork(env = process.env) {
+  const read = (v) => {
+    const t = v?.trim().toLowerCase();
+    if (!t) return null;
+    return t === "mainnet" || t === "pubnet" ? "stellar:pubnet" : "stellar:testnet";
+  };
+  const stellar2 = read(env.STELLAR_NETWORK);
+  const nirium = read(env.NIRIUM_NETWORK);
+  if (stellar2 && nirium && stellar2 !== nirium) {
+    throw new Error(`STELLAR_NETWORK and NIRIUM_NETWORK disagree (${stellar2} vs ${nirium})`);
+  }
+  const network = stellar2 ?? nirium ?? "stellar:testnet";
+  const mainnet = network === "stellar:pubnet";
+  return {
+    network,
+    rpcUrl: env.STELLAR_RPC_URL?.trim() || (mainnet ? "https://rpc.lightsail.network" : "https://soroban-testnet.stellar.org"),
+    niriumUrl: mainnet ? "https://nirium-agent-mainnet.fly.dev" : "https://nirium-agent.fly.dev"
+  };
+}
+function assertMainnetAllowed(net, allowed, how) {
+  if (net.network === "stellar:pubnet" && !allowed) {
+    throw new Error(`refusing to sign or anchor on mainnet: ${how}`);
+  }
+}
+function toText(value) {
+  if (typeof value === "bigint" || typeof value === "number") return value.toString();
+  if (typeof value === "string") return value;
+  throw new Error(`unexpected value type ${typeof value}`);
+}
+function fromContract(events2, contractId) {
+  return events2.filter((event) => event.contractId === contractId);
+}
+function findResolution(events2, contractId) {
+  const hits = fromContract(events2, contractId).filter(
+    (event2) => event2.topics[0] === "dispute_resolved_merchant" || event2.topics[0] === "dispute_resolved_refund"
+  );
+  if (hits.length !== 1) {
+    throw new Error(`expected 1 dispute_resolved_* event from ${contractId}, found ${hits.length}`);
+  }
+  const [event] = hits;
+  const reservationId = toText(event.topics[1]);
+  const data = event.data;
+  if (!Array.isArray(data)) throw new Error("dispute_resolved_* data is not a tuple");
+  if (event.topics[0] === "dispute_resolved_merchant") {
+    const [merchant, amount3, fee, net] = data;
+    return {
+      reservationId,
+      outcome: "release_to_merchant",
+      party: toText(merchant),
+      amount: toText(amount3),
+      fee: toText(fee),
+      net: toText(net)
+    };
+  }
+  const [sender, amount2] = data;
+  return {
+    reservationId,
+    outcome: "refund_to_sender",
+    party: toText(sender),
+    amount: toText(amount2),
+    fee: null,
+    net: null
+  };
+}
+function findDisputeOpening(events2, contractId) {
+  const hits = fromContract(events2, contractId).filter((event2) => event2.topics[0] === "rsv_disputed");
+  if (hits.length !== 1) {
+    throw new Error(`expected 1 rsv_disputed event from ${contractId}, found ${hits.length}`);
+  }
+  const [event] = hits;
+  const data = event.data;
+  if (!Array.isArray(data) || data.length !== 2) throw new Error("rsv_disputed data is not (caller, reason_hash)");
+  const [caller, reason] = data;
+  if (!(reason instanceof Uint8Array) || reason.length !== 32) throw new Error("reason_hash is not 32 bytes");
+  return {
+    reservationId: toText(event.topics[1]),
+    openedBy: toText(caller),
+    reasonSha256: Buffer.from(reason).toString("hex")
+  };
+}
+function sha256Hex3(data) {
+  return (0, import_node_crypto9.createHash)("sha256").update(data).digest("hex");
+}
+function sortValue3(value) {
+  if (Array.isArray(value)) return value.map(sortValue3);
+  if (value && typeof value === "object") {
+    const source = value;
+    const sorted = {};
+    for (const key of Object.keys(source).sort()) sorted[key] = sortValue3(source[key]);
+    return sorted;
+  }
+  return value;
+}
+function canonicalJson3(value) {
+  return JSON.stringify(sortValue3(value));
+}
+function hexList(values, label) {
+  return (values ?? []).map((v) => {
+    const hex3 = String(v).toLowerCase();
+    if (!HEX_643.test(hex3)) throw new Error(`${label} must be 64 hex chars`);
+    return hex3;
+  });
+}
+function buildDisputeDecisionRecord(input2) {
+  if (!StrKey.isValidContract(input2.contract)) throw new Error("contract must be a C\u2026 address");
+  const resolveTx = input2.resolveTx.toLowerCase();
+  if (!TX_HASH2.test(resolveTx)) throw new Error("resolveTx must be a 64-char hex hash");
+  let openDispute = null;
+  if (input2.opening) {
+    const { tx, event, reasonFile, reasonSha256 } = input2.opening;
+    const openTx = tx.toLowerCase();
+    if (!TX_HASH2.test(openTx)) throw new Error("open dispute tx must be a 64-char hex hash");
+    if (event.reservationId !== input2.resolution.reservationId) {
+      throw new Error(
+        `open_dispute is for reservation ${event.reservationId}, resolve_dispute for ${input2.resolution.reservationId}`
+      );
+    }
+    const given = reasonFile ? sha256Hex3(reasonFile) : reasonSha256 ? hexList([reasonSha256], "reasonSha256")[0] : null;
+    const matches2 = given !== null && given === event.reasonSha256;
+    if (given !== null && !matches2) {
+      throw new Error("the reason file does not hash to the reason_hash stored by open_dispute");
+    }
+    openDispute = {
+      tx: openTx,
+      openedBy: event.openedBy,
+      reasonSha256: event.reasonSha256,
+      reasonDocumentMatches: matches2
+    };
+  }
+  return {
+    v: "tia-dispute-decision-v1",
+    network: input2.network,
+    contract: input2.contract,
+    reservationId: input2.resolution.reservationId,
+    resolveTx,
+    decision: input2.resolution,
+    openDispute,
+    rationaleSha256: input2.rationaleFile ? sha256Hex3(input2.rationaleFile) : input2.rationaleSha256 ? hexList([input2.rationaleSha256], "rationaleSha256")[0] : null,
+    evidenceSha256: [
+      ...(input2.evidenceFiles ?? []).map((file2) => sha256Hex3(file2)),
+      ...hexList(input2.evidenceSha256, "evidenceSha256")
+    ].sort(),
+    issuedAt: input2.issuedAt ?? (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
+function recordHash(record2) {
+  return sha256Hex3(canonicalJson3(record2));
+}
+function signRecordHash(hex3, signer) {
+  if (!HEX_643.test(hex3)) throw new Error("hash must be 64 lowercase hex chars");
+  return Buffer.from(signer.sign(Buffer.from(`${STATEMENT_PREFIX3}${hex3}`, "utf8"))).toString("base64");
+}
+async function anchorRecordHash(hex3, signer, tag2, baseUrl) {
+  const agent = new import_nirium2.Agent({ apiKey: process.env.NIRIUM_API_KEY || "demo", baseUrl });
+  const anchor3 = await agent.anchorAuditRecord({
+    hash: `sha-256:${hex3}`,
+    tag: tag2,
+    agent: { key: signer.publicKey(), signature: signRecordHash(hex3, signer), id: "tia-api" }
+  });
+  return { cid: anchor3.cid, anchoredAt: anchor3.anchoredAt };
+}
+
+// src/lib/cashoutReceipt.ts
+init_esm5();
+var TX_HASH3 = /^[0-9a-f]{64}$/;
+var USDC_DECIMALS = 7n;
+var RATE_SCALE = 1000000n;
+function toText2(value) {
+  if (typeof value === "bigint" || typeof value === "number") return value.toString();
+  if (typeof value === "string") return value;
+  throw new Error(`unexpected value type ${typeof value}`);
+}
+function findCashout(events2, contractId) {
+  const hits = events2.filter(
+    (e) => e.contractId === contractId && (e.topics[0] === "rsv_cashed" || e.topics[0] === "rsv_settled_rcpt")
+  );
+  if (hits.length !== 1) {
+    throw new Error(`expected 1 rsv_cashed / rsv_settled_rcpt event from ${contractId}, found ${hits.length}`);
+  }
+  const [event] = hits;
+  const data = event.data;
+  if (!Array.isArray(data)) throw new Error("cash-out event data is not a tuple");
+  const reservationId = toText2(event.topics[1]);
+  if (event.topics[0] === "rsv_cashed") {
+    const [merchant2, amount3, fee2, net2] = data;
+    return {
+      reservationId,
+      kind: "validate_cashout",
+      merchant: toText2(merchant2),
+      amount: toText2(amount3),
+      fee: toText2(fee2),
+      net: toText2(net2),
+      receiptHash: null
+    };
+  }
+  const [merchant, receipt2, amount2, fee, net] = data;
+  if (!(receipt2 instanceof Uint8Array) || receipt2.length !== 32) throw new Error("receipt_hash is not 32 bytes");
+  return {
+    reservationId,
+    kind: "settle_with_receipt",
+    merchant: toText2(merchant),
+    amount: toText2(amount2),
+    fee: toText2(fee),
+    net: toText2(net),
+    receiptHash: Buffer.from(receipt2).toString("hex")
+  };
+}
+function formatUnits2(value, decimals2) {
+  const negative = value < 0n;
+  const abs = negative ? -value : value;
+  const scale = 10n ** decimals2;
+  const whole = abs / scale;
+  const frac = (abs % scale).toString().padStart(Number(decimals2), "0");
+  return `${negative ? "-" : ""}${whole}.${frac}`;
+}
+function parseMxn(text) {
+  const m = /^(\d+)(?:\.(\d{1,2}))?$/.exec(text.trim());
+  if (!m) throw new Error(`MXN amount must look like 1850 or 1850.50, got "${text}"`);
+  return BigInt(m[1]) * 100n + BigInt((m[2] ?? "").padEnd(2, "0"));
+}
+function expectedCentavos(amountUnits, rate) {
+  if (!Number.isFinite(rate) || rate <= 0) throw new Error("rate must be a positive number");
+  const rateMicro = BigInt(Math.round(rate * Number(RATE_SCALE)));
+  const denominator = 10n ** USDC_DECIMALS * RATE_SCALE;
+  const numerator = amountUnits * rateMicro * 100n;
+  return (numerator + denominator / 2n) / denominator;
+}
+function quoteFromBody(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("quote file is not a JSON object");
+  const q = body;
+  if (q.pair !== "USD/MXN") throw new Error(`quote pair must be USD/MXN, got ${String(q.pair)}`);
+  if (typeof q.rate !== "number") throw new Error("quote has no numeric rate");
+  if (q.mock === true) throw new Error("this is a /v1/quote/mock body, not a real quote");
+  return {
+    pair: "USD/MXN",
+    rate: q.rate,
+    quotedAt: typeof q.generatedAt === "string" ? q.generatedAt : null,
+    quoteBodySha256: sha256Hex3(canonicalJson3(body))
+  };
+}
+function buildCashoutRecord(input2) {
+  if (!StrKey.isValidContract(input2.contract)) throw new Error("contract must be a C\u2026 address");
+  const cashoutTx = input2.cashoutTx.toLowerCase();
+  if (!TX_HASH3.test(cashoutTx)) throw new Error("cashoutTx must be a 64-char hex hash");
+  const amount2 = BigInt(input2.cashout.amount);
+  const expected = expectedCentavos(amount2, input2.quote.rate);
+  const delivered = parseMxn(input2.mxnDelivered);
+  return {
+    v: "tia-cashout-v1",
+    network: input2.network,
+    contract: input2.contract,
+    reservationId: input2.cashout.reservationId,
+    cashoutTx,
+    settlement: input2.cashout,
+    usdc: formatUnits2(amount2, USDC_DECIMALS),
+    quote: input2.quote,
+    expectedMxn: formatUnits2(expected, 2n),
+    mxnDelivered: formatUnits2(delivered, 2n),
+    mxnDeliveredSource: "merchant-reported-to-tia",
+    differenceMxn: formatUnits2(delivered - expected, 2n),
+    proofSha256: [
+      ...(input2.proofFiles ?? []).map((f) => sha256Hex3(f)),
+      ...(input2.proofSha256 ?? []).map((h) => {
+        const hex3 = String(h).toLowerCase();
+        if (!/^[0-9a-f]{64}$/.test(hex3)) throw new Error("proofSha256 must be 64 hex chars");
+        return hex3;
+      })
+    ].sort(),
+    issuedAt: input2.issuedAt ?? (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
+function cashoutRecordHash(record2) {
+  return sha256Hex3(canonicalJson3(record2));
+}
+
+// src/lib/verificationReceipt.ts
+init_esm5();
+var TX_HASH4 = /^[0-9a-f]{64}$/;
+var HEX_644 = /^[0-9a-f]{64}$/;
+var CHECK_NAME = /^[a-z0-9_-]{1,40}$/;
+function findVerification(events2, contractId) {
+  const hits = events2.filter((e) => e.contractId === contractId && e.topics[0] === "rsv_verified");
+  if (hits.length !== 1) throw new Error(`expected 1 rsv_verified event from ${contractId}, found ${hits.length}`);
+  const [event] = hits;
+  const id = event.topics[1];
+  if (typeof id !== "bigint" && typeof id !== "number") throw new Error("rsv_verified has no reservation id");
+  if (typeof event.data !== "string") throw new Error("rsv_verified data is not the caller address");
+  return { reservationId: id.toString(), verifiedBy: event.data };
+}
+function validateChecks(checks) {
+  if (!Array.isArray(checks) || checks.length === 0 || checks.length > 20) {
+    throw new Error("checks must be a list of 1 to 20 items");
+  }
+  return checks.map((c) => {
+    const item = c;
+    if (typeof item.name !== "string" || !CHECK_NAME.test(item.name)) {
+      throw new Error("check name must be 1-40 chars of a-z, 0-9, _ or - (no personal data)");
+    }
+    const hex3 = String(item.evidenceSha256 ?? "").toLowerCase();
+    if (!HEX_644.test(hex3)) throw new Error(`check ${item.name}: evidenceSha256 must be 64 hex chars`);
+    return { name: item.name, evidenceSha256: hex3 };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+function buildVerificationRecord(input2) {
+  if (!StrKey.isValidContract(input2.contract)) throw new Error("contract must be a C\u2026 address");
+  const verifyTx = input2.verifyTx.toLowerCase();
+  if (!TX_HASH4.test(verifyTx)) throw new Error("verifyTx must be a 64-char hex hash");
+  return {
+    v: "tia-verification-v1",
+    network: input2.network,
+    contract: input2.contract,
+    reservationId: input2.verification.reservationId,
+    verifyTx,
+    verifiedBy: input2.verification.verifiedBy,
+    checks: validateChecks(input2.checks),
+    issuedAt: input2.issuedAt ?? (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
+function verificationRecordHash(record2) {
+  return sha256Hex3(canonicalJson3(record2));
+}
+
+// src/services/remittanceReceipts.ts
+var STEPS = ["verification", "cashout", "dispute"];
+var DAY = 86400;
+var CONTEXT_TTL = 30 * DAY;
+var EVENT_TTL = 30 * DAY;
+var RECEIPT_TTL = 400 * DAY;
+var ISSUE_LOCK_MS = 12e4;
+var HEX_645 = /^[0-9a-f]{64}$/;
+var RESERVATION_ID = /^\d{1,20}$/;
+var TAGS = {
+  verification: "tia-verification",
+  cashout: "tia-cashout",
+  dispute: "tia-dispute-decision"
+};
+function receiptsEnabled(env = process.env) {
+  return env.REMITTANCE_RECEIPTS?.trim() === "true";
+}
+function mainnetAllowed(env = process.env) {
+  return env.REMITTANCE_RECEIPTS_ALLOW_MAINNET?.trim() === "true";
+}
+function recordsPublic(env = process.env) {
+  return env.REMITTANCE_RECEIPTS_PUBLIC?.trim() === "true";
+}
+function depsFromEnv(env = process.env) {
+  const net = resolveNetwork(env);
+  const contract = env.STELLAR_CONTRACT_ID?.trim();
+  if (!contract) throw new Error("STELLAR_CONTRACT_ID is not set");
+  const secret = env.TIA_RECEIPT_SECRET?.trim();
+  if (!secret) throw new Error("TIA_RECEIPT_SECRET is not set");
+  const server = new rpc_exports.Server(net.rpcUrl);
+  const start = Number(env.REMITTANCE_RECEIPTS_START_LEDGER);
+  return {
+    kv: getKvBackend(),
+    source: {
+      getEvents: (request3) => server.getEvents(request3),
+      getHealth: async () => {
+        const h = await server.getHealth();
+        return { oldestLedger: h.oldestLedger, latestLedger: h.latestLedger };
+      }
+    },
+    // Reads work on any network; signing and anchoring on mainnet need a second opt-in.
+    anchor: async (hex3, signer, tag2) => {
+      assertMainnetAllowed(net, mainnetAllowed(env), "set REMITTANCE_RECEIPTS_ALLOW_MAINNET=true");
+      return anchorRecordHash(hex3, signer, tag2, net.niriumUrl);
+    },
+    signer: Keypair.fromSecret(secret),
+    network: net.network,
+    contract,
+    startLedger: Number.isInteger(start) && start > 0 ? start : void 0
+  };
+}
+var rrPrefix = (d) => `rr:${d.network}:${d.contract}`;
+var rrKeys = {
+  cursor: (d) => `${rrPrefix(d)}:cursor`,
+  event: (d, id, name2) => `${rrPrefix(d)}:evt:${id}:${name2}`,
+  context: (d, id, step) => `${rrPrefix(d)}:ctx:${id}:${step}`,
+  receipt: (d, id, step) => `${rrPrefix(d)}:rcpt:${id}:${step}`,
+  lock: (d, id, step) => `${rrPrefix(d)}:lock:${id}:${step}`,
+  retry: (d) => `${rrPrefix(d)}:retry`
+};
+function slotOf(name2) {
+  switch (name2) {
+    case "rsv_verified":
+      return { slot: "verification", step: "verification" };
+    case "rsv_cashed":
+    case "rsv_settled_rcpt":
+      return { slot: "cashout", step: "cashout" };
+    case "dispute_resolved_merchant":
+    case "dispute_resolved_refund":
+      return { slot: "dispute", step: "dispute" };
+    case "rsv_disputed":
+      return { slot: "dispute_open", step: "dispute" };
+    default:
+      return null;
+  }
+}
+function decodeEventResponse(e) {
+  return {
+    contractId: e.contractId ? e.contractId.contractId() : null,
+    topics: e.topic.map((t) => scValToNative(t)),
+    data: scValToNative(e.value)
+  };
+}
+function hexList2(value, label) {
+  if (value === void 0 || value === null) return [];
+  if (!Array.isArray(value) || value.length > 20) throw new Error(`${label} must be a list of up to 20 hashes`);
+  return value.map((v) => {
+    const hex3 = String(v).toLowerCase();
+    if (!HEX_645.test(hex3)) throw new Error(`${label} must be 64 hex chars`);
+    return hex3;
+  });
+}
+function optionalHex(value, label) {
+  if (value === void 0 || value === null || value === "") return null;
+  return hexList2([value], label)[0];
+}
+function parseContext(step, body) {
+  if (step === "verification") return { checks: validateChecks(body.checks) };
+  if (step === "cashout") {
+    let quote;
+    if (body.quote !== void 0) quote = quoteFromBody(body.quote);
+    else if (typeof body.rate === "number" && body.rate > 0) quote = { pair: "USD/MXN", rate: body.rate, quotedAt: null, quoteBodySha256: null };
+    else throw new Error("cashout context needs quote (the /v1/quote body) or rate");
+    const mxn = String(body.mxnDelivered ?? "");
+    parseMxn(mxn);
+    return { quote, mxnDelivered: mxn, proofSha256: hexList2(body.proofSha256, "proofSha256") };
+  }
+  return {
+    reasonSha256: optionalHex(body.reasonSha256, "reasonSha256"),
+    rationaleSha256: optionalHex(body.rationaleSha256, "rationaleSha256"),
+    evidenceSha256: hexList2(body.evidenceSha256, "evidenceSha256")
+  };
+}
+var ContextExistsError = class extends Error {
+  constructor(reservationId, step) {
+    super(`context for reservation ${reservationId} step ${step} is already saved; send replace: true to replace it`);
+    this.name = "ContextExistsError";
+  }
+};
+async function saveContext(d, reservationId, step, body) {
+  if (!RESERVATION_ID.test(reservationId)) throw new Error("reservationId must be the numeric escrow id");
+  if (await d.kv.get(rrKeys.receipt(d, reservationId, step))) {
+    throw new Error(`a ${step} receipt for reservation ${reservationId} was already issued`);
+  }
+  const context = parseContext(step, body);
+  const key = rrKeys.context(d, reservationId, step);
+  if (body.replace !== true && await d.kv.get(key) !== null) {
+    throw new ContextExistsError(reservationId, step);
+  }
+  await d.kv.set(key, JSON.stringify(context), CONTEXT_TTL);
+  return context;
+}
+async function scan(d, maxPages = 20) {
+  let cursor = await d.kv.get(rrKeys.cursor(d));
+  let startLedger = 0;
+  if (!cursor) {
+    const health = await d.source.getHealth();
+    startLedger = Math.max(d.startLedger ?? health.oldestLedger, health.oldestLedger);
+  }
+  const touched = /* @__PURE__ */ new Map();
+  let events2 = 0;
+  let stored = 0;
+  for (let page = 0; page < maxPages; page++) {
+    const filters = [{ type: "contract", contractIds: [d.contract] }];
+    const response = cursor ? await d.source.getEvents({ filters, cursor, limit: 100 }) : await d.source.getEvents({ filters, startLedger, limit: 100 });
+    for (const e of response.events) {
+      events2++;
+      if (e.inSuccessfulContractCall === false) continue;
+      const decoded = decodeEventResponse(e);
+      if (decoded.contractId !== d.contract) continue;
+      const slot = slotOf(decoded.topics[0]);
+      const id = decoded.topics[1];
+      if (!slot || typeof id !== "bigint" && typeof id !== "number") continue;
+      const reservationId = id.toString();
+      const value = { tx: e.txHash, ledger: e.ledger, event: decoded };
+      await d.kv.set(rrKeys.event(d, reservationId, slot.slot), JSON.stringify(toJsonSafe(value)), EVENT_TTL);
+      stored++;
+      touched.set(`${reservationId}:${slot.step}`, { reservationId, step: slot.step });
+    }
+    cursor = response.cursor;
+    if (cursor) await d.kv.set(rrKeys.cursor(d), cursor, 365 * DAY);
+    const at = cursorLedger(cursor);
+    if (response.events.length < 100 && (at === null || at >= response.latestLedger)) break;
+  }
+  const retry = JSON.parse(await d.kv.get(rrKeys.retry(d)) ?? "[]");
+  for (const item of retry) touched.set(`${item.reservationId}:${item.step}`, item);
+  const issued = [];
+  const waiting = [];
+  const failed = [];
+  for (const { reservationId, step } of touched.values()) {
+    try {
+      const receipt2 = await tryIssue(d, reservationId, step);
+      if (receipt2) issued.push(receipt2);
+      else if (!await d.kv.get(rrKeys.receipt(d, reservationId, step))) waiting.push({ reservationId, step });
+    } catch (err) {
+      failed.push({ reservationId, step, error: err.message });
+    }
+  }
+  const again = failed.slice(0, 200).map(({ reservationId, step }) => ({ reservationId, step }));
+  await d.kv.set(rrKeys.retry(d), JSON.stringify(again), 30 * DAY);
+  return { events: events2, stored, issued, waiting, failed, cursor };
+}
+function cursorLedger(cursor) {
+  const m = /^(\d+)-\d+$/.exec(cursor ?? "");
+  return m ? Number(BigInt(m[1]) >> 32n) : null;
+}
+function toJsonSafe(value) {
+  if (typeof value === "bigint") return { $bigint: value.toString() };
+  if (value instanceof Uint8Array) return { $bytes: Buffer.from(value).toString("hex") };
+  if (Array.isArray(value)) return value.map(toJsonSafe);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, toJsonSafe(v)]));
+  }
+  return value;
+}
+function revive(_key, value) {
+  if (value && typeof value === "object") {
+    const v = value;
+    if (typeof v.$bigint === "string") return BigInt(v.$bigint);
+    if (typeof v.$bytes === "string") return new Uint8Array(Buffer.from(v.$bytes, "hex"));
+  }
+  return value;
+}
+async function readEvent(d, reservationId, slot) {
+  const raw = await d.kv.get(rrKeys.event(d, reservationId, slot));
+  if (!raw) return null;
+  return JSON.parse(raw, revive);
+}
+async function tryIssue(d, reservationId, step) {
+  if (await d.kv.get(rrKeys.receipt(d, reservationId, step))) return null;
+  const event = await readEvent(d, reservationId, step);
+  const rawContext = await d.kv.get(rrKeys.context(d, reservationId, step));
+  if (!event || !rawContext) return null;
+  if (!await d.kv.claimOnce(rrKeys.lock(d, reservationId, step), ISSUE_LOCK_MS)) return null;
+  try {
+    const issuedAt = (d.now ? d.now() : /* @__PURE__ */ new Date()).toISOString();
+    const context = JSON.parse(rawContext);
+    let record2;
+    let hex3;
+    if (step === "verification") {
+      const r = buildVerificationRecord({
+        network: d.network,
+        contract: d.contract,
+        verifyTx: event.tx,
+        verification: findVerification([event.event], d.contract),
+        checks: context.checks,
+        issuedAt
+      });
+      record2 = r;
+      hex3 = verificationRecordHash(r);
+    } else if (step === "cashout") {
+      const c = context;
+      const r = buildCashoutRecord({
+        network: d.network,
+        contract: d.contract,
+        cashoutTx: event.tx,
+        cashout: findCashout([event.event], d.contract),
+        quote: c.quote,
+        mxnDelivered: c.mxnDelivered,
+        proofSha256: c.proofSha256,
+        issuedAt
+      });
+      record2 = r;
+      hex3 = cashoutRecordHash(r);
+    } else {
+      const c = context;
+      const open3 = await readEvent(d, reservationId, "dispute_open");
+      const r = buildDisputeDecisionRecord({
+        network: d.network,
+        contract: d.contract,
+        resolveTx: event.tx,
+        resolution: findResolution([event.event], d.contract),
+        opening: open3 ? { tx: open3.tx, event: findDisputeOpening([open3.event], d.contract), reasonSha256: c.reasonSha256 ?? void 0 } : null,
+        rationaleSha256: c.rationaleSha256,
+        evidenceSha256: c.evidenceSha256,
+        issuedAt
+      });
+      record2 = r;
+      hex3 = recordHash(r);
+    }
+    const signature2 = signRecordHash(hex3, d.signer);
+    const anchor3 = await d.anchor(hex3, d.signer, TAGS[step]);
+    const receipt2 = {
+      step,
+      reservationId,
+      record: record2,
+      sha256: hex3,
+      signer: d.signer.publicKey(),
+      signature: signature2,
+      cid: anchor3.cid,
+      anchoredAt: anchor3.anchoredAt
+    };
+    await d.kv.set(rrKeys.receipt(d, reservationId, step), JSON.stringify(receipt2), RECEIPT_TTL);
+    return receipt2;
+  } finally {
+    await d.kv.del(rrKeys.lock(d, reservationId, step));
+  }
+}
+async function getReceipts(d, reservationId) {
+  if (!RESERVATION_ID.test(reservationId)) return [];
+  const out = [];
+  for (const step of STEPS) {
+    const raw = await d.kv.get(rrKeys.receipt(d, reservationId, step));
+    if (raw) out.push(JSON.parse(raw));
+  }
+  return out;
+}
+
+// src/routes/receipts.ts
+function receiptsRouter(makeDeps = () => depsFromEnv()) {
+  const router5 = (0, import_express5.Router)();
+  router5.use((_req, res, next2) => {
+    if (!receiptsEnabled()) {
+      res.status(503).json({ ok: false, agent: "TIA", error: "Receipts disabled \u2014 set REMITTANCE_RECEIPTS=true" });
+      return;
+    }
+    next2();
+  });
+  router5.post("/context", requireOverrideSecret, async (req, res) => {
+    const body = req.body ?? {};
+    const step = body.step;
+    const reservationId = String(body.reservationId ?? "");
+    if (!STEPS.includes(step)) {
+      res.status(400).json({ ok: false, error: `step must be one of ${STEPS.join(", ")}` });
+      return;
+    }
+    let deps;
+    try {
+      deps = makeDeps();
+    } catch (err) {
+      res.status(503).json({ ok: false, error: err.message });
+      return;
+    }
+    try {
+      await saveContext(deps, reservationId, step, body);
+    } catch (err) {
+      res.status(err instanceof ContextExistsError ? 409 : 400).json({ ok: false, error: err.message });
+      return;
+    }
+    try {
+      await scan(deps, 3);
+      const receipt2 = await tryIssue(deps, reservationId, step);
+      const existing = receipt2 ?? (await getReceipts(deps, reservationId)).find((r) => r.step === step) ?? null;
+      res.json({ ok: true, status: existing ? "issued" : "waiting-for-event", receipt: existing });
+    } catch (err) {
+      console.error("[POST /receipts/context]", err.message);
+      res.status(202).json({ ok: true, status: "saved, issue failed; the next scan retries", error: err.message });
+    }
+  });
+  const runScan = async (_req, res) => {
+    try {
+      const result = await scan(makeDeps());
+      res.json({
+        ok: true,
+        events: result.events,
+        issued: result.issued.map((r) => ({ reservationId: r.reservationId, step: r.step, cid: r.cid })),
+        waitingForContext: result.waiting,
+        failed: result.failed
+      });
+    } catch (err) {
+      console.error("[/receipts/scan]", err.message);
+      res.status(500).json({ ok: false, error: err.message });
+    }
+  };
+  router5.get("/scan", requireCronSecret, runScan);
+  router5.post("/scan", requireCronSecret, runScan);
+  router5.get("/:reservationId", async (req, res) => {
+    let deps;
+    try {
+      deps = makeDeps();
+    } catch (err) {
+      res.status(503).json({ ok: false, error: err.message });
+      return;
+    }
+    const full = recordsPublic();
+    const receipts = (await getReceipts(deps, String(req.params.reservationId))).map((r) => ({
+      step: r.step,
+      sha256: r.sha256,
+      signer: r.signer,
+      signature: r.signature,
+      cid: r.cid,
+      anchoredAt: r.anchoredAt,
+      ...full ? { record: r.record } : {}
+    }));
+    res.json({ ok: true, network: deps.network, contract: deps.contract, receipts });
+  });
+  return router5;
+}
+
 // src/middleware/publicOrigin.ts
 function publicOrigin() {
   const raw = process.env.PUBLIC_BASE_URL?.trim();
@@ -148325,7 +149175,7 @@ function vercelDeploymentHost(req) {
 }
 
 // src/middleware/paymentGuard.ts
-var import_node_crypto9 = require("node:crypto");
+var import_node_crypto10 = require("node:crypto");
 var MAX_PAYMENT_HEADER_BYTES = 8 * 1024;
 function getEffectivePaymentHeader(req) {
   const v2 = req.headers["payment-signature"];
@@ -148406,7 +149256,7 @@ function paymentReplayGuard() {
       });
       return;
     }
-    const digest = (0, import_node_crypto9.createHash)("sha256").update(effective.value).update("\n").update(`${req.method} ${req.originalUrl}`).digest("hex");
+    const digest = (0, import_node_crypto10.createHash)("sha256").update(effective.value).update("\n").update(`${req.method} ${req.originalUrl}`).digest("hex");
     const key = `tia:xpay:${digest}`;
     const ttlMs = envInt("X402_REPLAY_TTL_SECONDS", 900) * 1e3;
     let first;
@@ -148784,7 +149634,7 @@ function x402MountFailureReason() {
   return "no montado";
 }
 function createApp() {
-  const app = (0, import_express5.default)();
+  const app = (0, import_express6.default)();
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
   app.use((_req, res, next2) => {
@@ -148820,6 +149670,14 @@ function createApp() {
     })
   );
   app.use(
+    "/receipts",
+    rateLimit({
+      max: envInt("RATE_LIMIT_RECEIPTS_MAX", 30),
+      windowMs: rlWindowMs,
+      keyPrefix: "receipts"
+    })
+  );
+  app.use(
     "/v1/leads",
     rateLimit({
       max: envInt("RATE_LIMIT_LEADS_MAX", 10),
@@ -148827,10 +149685,11 @@ function createApp() {
       keyPrefix: "leads"
     })
   );
-  app.use(["/api/tia", "/api/lidia"], import_express5.default.json({ limit: "12mb" }));
-  app.use(import_express5.default.json({ limit: "100kb" }));
+  app.use(["/api/tia", "/api/lidia"], import_express6.default.json({ limit: "12mb" }));
+  app.use(import_express6.default.json({ limit: "100kb" }));
   const x402Mount = { mounted: false, reason: null };
   app.use("/v1/leads", leads_default);
+  app.use("/receipts", receiptsRouter());
   app.get("/health", async (_req, res) => {
     const prova = await getProvaStatus();
     const x402 = getX402Status(x402Mount);
@@ -148873,10 +149732,10 @@ ${premiumEndpoints}
         );
       }
       app.use(["/premium", "/v1"], paymentHeaderLimits(), paymentReplayGuard());
-      app.use("/premium", publicOrigin(), (0, import_nirium2.x402Serve)(x402Config));
+      app.use("/premium", publicOrigin(), (0, import_nirium3.x402Serve)(x402Config));
       app.use("/premium", premium_default);
       const v1Config = getX402V1ServeConfig();
-      const v1Payment = (0, import_nirium2.x402Serve)(v1Config);
+      const v1Payment = (0, import_nirium3.x402Serve)(v1Config);
       app.use(
         "/v1",
         publicOrigin(),

@@ -4,6 +4,7 @@ import tiaRouter from "./routes/tia.js";
 import premiumRouter from "./routes/premium.js";
 import v1Router from "./routes/v1.js";
 import leadsRouter from "./routes/leads.js";
+import { receiptsRouter } from "./routes/receipts.js";
 import { publicOrigin } from "./middleware/publicOrigin.js";
 import { envInt, rateLimit } from "./middleware/rateLimit.js";
 import {
@@ -85,6 +86,15 @@ export function createApp() {
       keyPrefix: "notify",
     })
   );
+  // Recibos: el GET público usa IDs consecutivos y va fuera de /v1, así que tiene su propio límite.
+  app.use(
+    "/receipts",
+    rateLimit({
+      max: envInt("RATE_LIMIT_RECEIPTS_MAX", 30),
+      windowMs: rlWindowMs,
+      keyPrefix: "receipts",
+    })
+  );
   // Lead-gate del reporte: más estricto que /v1 de pago; fuera de x402.
   app.use(
     "/v1/leads",
@@ -105,6 +115,10 @@ export function createApp() {
   // Lead-gate del PDF: montado ANTES de x402 para que /v1/leads/* no
   // entre al middleware de cobro ni al replay guard de pagos.
   app.use("/v1/leads", leadsRouter);
+
+  // Recibos automáticos de cada paso de la remesa (off salvo REMITTANCE_RECEIPTS=true).
+  // Fuera de /v1: nunca pasa por el cobro x402.
+  app.use("/receipts", receiptsRouter());
 
   app.get("/health", async (_req, res) => {
     const prova = await getProvaStatus();
