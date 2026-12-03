@@ -55,6 +55,19 @@ export function resolveNetwork(env: Record<string, string | undefined> = process
   };
 }
 
+/**
+ * Mainnet signing and anchoring need a second, explicit opt-in on top of the
+ * network setting: `--confirm-mainnet` in the scripts, and
+ * REMITTANCE_RECEIPTS_ALLOW_MAINNET=true in the API. This is the hash-only
+ * Nirium Audit Trail HTTP API, not the escrow's register_receipt, which stays
+ * testnet only.
+ */
+export function assertMainnetAllowed(net: NetworkConfig, allowed: boolean, how: string): void {
+  if (net.network === "stellar:pubnet" && !allowed) {
+    throw new Error(`refusing to sign or anchor on mainnet: ${how}`);
+  }
+}
+
 export interface DecodedEvent {
   contractId: string | null;
   topics: unknown[];

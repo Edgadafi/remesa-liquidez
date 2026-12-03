@@ -148459,6 +148459,11 @@ function resolveNetwork(env = process.env) {
     niriumUrl: mainnet ? "https://nirium-agent-mainnet.fly.dev" : "https://nirium-agent.fly.dev"
   };
 }
+function assertMainnetAllowed(net, allowed, how) {
+  if (net.network === "stellar:pubnet" && !allowed) {
+    throw new Error(`refusing to sign or anchor on mainnet: ${how}`);
+  }
+}
 function toText(value) {
   if (typeof value === "bigint" || typeof value === "number") return value.toString();
   if (typeof value === "string") return value;
@@ -148774,6 +148779,9 @@ var TAGS = {
 function receiptsEnabled(env = process.env) {
   return env.REMITTANCE_RECEIPTS?.trim() === "true";
 }
+function mainnetAllowed(env = process.env) {
+  return env.REMITTANCE_RECEIPTS_ALLOW_MAINNET?.trim() === "true";
+}
 function recordsPublic(env = process.env) {
   return env.REMITTANCE_RECEIPTS_PUBLIC?.trim() === "true";
 }
@@ -148794,7 +148802,11 @@ function depsFromEnv(env = process.env) {
         return { oldestLedger: h.oldestLedger, latestLedger: h.latestLedger };
       }
     },
-    anchor: (hex3, signer, tag2) => anchorRecordHash(hex3, signer, tag2, net.niriumUrl),
+    // Reads work on any network; signing and anchoring on mainnet need a second opt-in.
+    anchor: async (hex3, signer, tag2) => {
+      assertMainnetAllowed(net, mainnetAllowed(env), "set REMITTANCE_RECEIPTS_ALLOW_MAINNET=true");
+      return anchorRecordHash(hex3, signer, tag2, net.niriumUrl);
+    },
     signer: Keypair.fromSecret(secret),
     network: net.network,
     contract,
@@ -148863,13 +148875,23 @@ function parseContext(step, body) {
     evidenceSha256: hexList2(body.evidenceSha256, "evidenceSha256")
   };
 }
+var ContextExistsError = class extends Error {
+  constructor(reservationId, step) {
+    super(`context for reservation ${reservationId} step ${step} is already saved; send replace: true to replace it`);
+    this.name = "ContextExistsError";
+  }
+};
 async function saveContext(d, reservationId, step, body) {
   if (!RESERVATION_ID.test(reservationId)) throw new Error("reservationId must be the numeric escrow id");
   if (await d.kv.get(rrKeys.receipt(d, reservationId, step))) {
     throw new Error(`a ${step} receipt for reservation ${reservationId} was already issued`);
   }
   const context = parseContext(step, body);
-  await d.kv.set(rrKeys.context(d, reservationId, step), JSON.stringify(context), CONTEXT_TTL);
+  const key = rrKeys.context(d, reservationId, step);
+  if (body.replace !== true && await d.kv.get(key) !== null) {
+    throw new ContextExistsError(reservationId, step);
+  }
+  await d.kv.set(key, JSON.stringify(context), CONTEXT_TTL);
   return context;
 }
 async function scan(d, maxPages = 20) {
@@ -149056,7 +149078,7 @@ function receiptsRouter(makeDeps = () => depsFromEnv()) {
     try {
       await saveContext(deps, reservationId, step, body);
     } catch (err) {
-      res.status(400).json({ ok: false, error: err.message });
+      res.status(err instanceof ContextExistsError ? 409 : 400).json({ ok: false, error: err.message });
       return;
     }
     try {
@@ -149645,6 +149667,14 @@ function createApp() {
       max: envInt("RATE_LIMIT_NOTIFY_MAX", 60),
       windowMs: rlWindowMs,
       keyPrefix: "notify"
+    })
+  );
+  app.use(
+    "/receipts",
+    rateLimit({
+      max: envInt("RATE_LIMIT_RECEIPTS_MAX", 30),
+      windowMs: rlWindowMs,
+      keyPrefix: "receipts"
     })
   );
   app.use(

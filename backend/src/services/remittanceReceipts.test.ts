@@ -5,7 +5,7 @@ import request from "supertest";
 import { Address, Contract, Keypair, StrKey, nativeToScVal, rpc, xdr } from "@stellar/stellar-sdk";
 import { canonicalJson, sha256Hex, verifyRecordSignature } from "../lib/disputeReceipt.js";
 import { getKvBackend, resetKvBackendForTests } from "./kvStore.js";
-import { cursorLedger, getReceipts, parseContext, saveContext, scan, tryIssue, type Anchor, type Deps } from "./remittanceReceipts.js";
+import { ContextExistsError, cursorLedger, depsFromEnv, getReceipts, parseContext, saveContext, scan, tryIssue, type Anchor, type Deps } from "./remittanceReceipts.js";
 import { receiptsRouter } from "../routes/receipts.js";
 
 const CONTRACT = StrKey.encodeContract(Buffer.alloc(32, 7));
@@ -225,5 +225,32 @@ describe("receipts routes", () => {
     process.env.REMITTANCE_RECEIPTS_PUBLIC = "true";
     const full = await request(app).get("/receipts/6");
     assert.equal(full.body.receipts[0].record.v, "tia-verification-v1");
+  });
+});
+
+describe("review fixes (#50)", () => {
+  it("anchoring on mainnet is refused without REMITTANCE_RECEIPTS_ALLOW_MAINNET", async () => {
+    const base = {
+      STELLAR_NETWORK: "mainnet",
+      NIRIUM_NETWORK: "mainnet",
+      STELLAR_CONTRACT_ID: CONTRACT,
+      TIA_RECEIPT_SECRET: Keypair.random().secret(),
+    };
+    const deps = depsFromEnv(base);
+    assert.equal(deps.network, "stellar:pubnet");
+    await assert.rejects(deps.anchor("a".repeat(64), deps.signer, "tia-dispute"), /REMITTANCE_RECEIPTS_ALLOW_MAINNET/);
+  });
+
+  it("a saved context is final unless the backend sends replace: true", async () => {
+    const { deps } = setup();
+    await saveContext(deps, "6", "cashout", { rate: 18, mxnDelivered: "1800" });
+    await assert.rejects(saveContext(deps, "6", "cashout", { rate: 18, mxnDelivered: "1" }), (err) => err instanceof ContextExistsError);
+    const replaced = await saveContext(deps, "6", "cashout", { rate: 18, mxnDelivered: "1790", replace: true });
+    assert.equal((replaced as { mxnDelivered: string }).mxnDelivered, "1790");
+  });
+
+  it("testnet anchoring needs no extra opt-in (the guard only blocks mainnet)", () => {
+    const deps = depsFromEnv({ STELLAR_CONTRACT_ID: CONTRACT, TIA_RECEIPT_SECRET: Keypair.random().secret() });
+    assert.equal(deps.network, "stellar:testnet");
   });
 });

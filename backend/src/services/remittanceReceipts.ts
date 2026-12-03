@@ -24,6 +24,7 @@ import {
   findResolution,
   recordHash,
   resolveNetwork,
+  assertMainnetAllowed,
   signRecordHash,
   type DecodedEvent,
   type ReceiptNetwork,
@@ -90,6 +91,11 @@ export function receiptsEnabled(env: Record<string, string | undefined> = proces
   return env.REMITTANCE_RECEIPTS?.trim() === "true";
 }
 
+/** Mainnet anchoring is off unless REMITTANCE_RECEIPTS_ALLOW_MAINNET=true, on top of the network setting. */
+export function mainnetAllowed(env: Record<string, string | undefined> = process.env): boolean {
+  return env.REMITTANCE_RECEIPTS_ALLOW_MAINNET?.trim() === "true";
+}
+
 /** Full records are public only when TIA decides so (REMITTANCE_RECEIPTS_PUBLIC=true). */
 export function recordsPublic(env: Record<string, string | undefined> = process.env): boolean {
   return env.REMITTANCE_RECEIPTS_PUBLIC?.trim() === "true";
@@ -113,7 +119,11 @@ export function depsFromEnv(env: Record<string, string | undefined> = process.en
         return { oldestLedger: h.oldestLedger, latestLedger: h.latestLedger };
       },
     },
-    anchor: (hex, signer, tag) => anchorRecordHash(hex, signer, tag, net.niriumUrl),
+    // Reads work on any network; signing and anchoring on mainnet need a second opt-in.
+    anchor: async (hex, signer, tag) => {
+      assertMainnetAllowed(net, mainnetAllowed(env), "set REMITTANCE_RECEIPTS_ALLOW_MAINNET=true");
+      return anchorRecordHash(hex, signer, tag, net.niriumUrl);
+    },
     signer: Keypair.fromSecret(secret),
     network: net.network,
     contract,
@@ -207,13 +217,27 @@ export function parseContext(step: Step, body: Record<string, unknown>): Verific
   };
 }
 
+/** A context for this reservation and step is already saved and `replace: true` was not sent. */
+export class ContextExistsError extends Error {
+  constructor(reservationId: string, step: Step) {
+    super(`context for reservation ${reservationId} step ${step} is already saved; send replace: true to replace it`);
+    this.name = "ContextExistsError";
+  }
+}
+
 export async function saveContext(d: Deps, reservationId: string, step: Step, body: Record<string, unknown>) {
   if (!RESERVATION_ID.test(reservationId)) throw new Error("reservationId must be the numeric escrow id");
   if (await d.kv.get(rrKeys.receipt(d, reservationId, step))) {
     throw new Error(`a ${step} receipt for reservation ${reservationId} was already issued`);
   }
   const context = parseContext(step, body);
-  await d.kv.set(rrKeys.context(d, reservationId, step), JSON.stringify(context), CONTEXT_TTL);
+  // Saved context is final: a second send for the same reservation and step is
+  // refused unless the backend asks for an explicit replace.
+  const key = rrKeys.context(d, reservationId, step);
+  if (body.replace !== true && (await d.kv.get(key)) !== null) {
+    throw new ContextExistsError(reservationId, step);
+  }
+  await d.kv.set(key, JSON.stringify(context), CONTEXT_TTL);
   return context;
 }
 

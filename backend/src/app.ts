@@ -86,6 +86,15 @@ export function createApp() {
       keyPrefix: "notify",
     })
   );
+  // Recibos: el GET público usa IDs consecutivos y va fuera de /v1, así que tiene su propio límite.
+  app.use(
+    "/receipts",
+    rateLimit({
+      max: envInt("RATE_LIMIT_RECEIPTS_MAX", 30),
+      windowMs: rlWindowMs,
+      keyPrefix: "receipts",
+    })
+  );
   // Lead-gate del reporte: más estricto que /v1 de pago; fuera de x402.
   app.use(
     "/v1/leads",

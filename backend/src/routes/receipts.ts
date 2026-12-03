@@ -1,7 +1,9 @@
 /**
  * Automatic remittance receipts (see services/remittanceReceipts.ts).
  *
- *   POST /receipts/context        TIA sends the off-chain half of a step (override secret)
+ *   POST /receipts/context        TIA's backend sends the off-chain half of a step, server to server
+ *                                 (override secret; never from a browser: CORS is open). Final once
+ *                                 saved unless the body says replace: true.
  *   GET|POST /receipts/scan       read new escrow events and issue what is ready (cron secret)
  *   GET  /receipts/:reservationId receipts for one reservation
  *
@@ -18,6 +20,7 @@ import {
   receiptsEnabled,
   recordsPublic,
   saveContext,
+  ContextExistsError,
   scan,
   tryIssue,
   type Deps,
@@ -53,7 +56,7 @@ export function receiptsRouter(makeDeps: () => Deps = () => depsFromEnv()): Rout
     try {
       await saveContext(deps, reservationId, step, body);
     } catch (err) {
-      res.status(400).json({ ok: false, error: (err as Error).message });
+      res.status(err instanceof ContextExistsError ? 409 : 400).json({ ok: false, error: (err as Error).message });
       return;
     }
     try {

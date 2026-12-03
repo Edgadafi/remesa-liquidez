@@ -3,7 +3,7 @@
  *
  *   npx tsx scripts/cashout-receipt.ts --cashout-tx <hash> \
  *     --quote-file quote.json --mxn-delivered 1830.00 \
- *     [--proof ticket.jpg] [--out receipt.json] [--dry-run]
+ *     [--proof ticket.jpg] [--out receipt.json] [--dry-run] [--confirm-mainnet]
  *
  * --quote-file is the body of the /v1/quote response shown to the sender, saved as
  * JSON (its canonical sha256 equals the bodySha256 of TIA's quote audit envelope).
@@ -18,13 +18,14 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { Keypair, rpc } from "@stellar/stellar-sdk";
-import { anchorRecordHash, canonicalJson, decodeContractEvents, resolveNetwork } from "../src/lib/disputeReceipt.js";
+import { anchorRecordHash, canonicalJson, decodeContractEvents, resolveNetwork, assertMainnetAllowed } from "../src/lib/disputeReceipt.js";
 import { buildCashoutRecord, cashoutRecordHash, findCashout, quoteFromBody, type QuoteRef } from "../src/lib/cashoutReceipt.js";
 
 function parseArgs(argv: string[]) {
-  const out: { cashoutTx?: string; quoteFile?: string; rate?: number; mxnDelivered?: string; proof: string[]; outFile?: string; dryRun: boolean } = {
+  const out: { cashoutTx?: string; quoteFile?: string; rate?: number; mxnDelivered?: string; proof: string[]; outFile?: string; dryRun: boolean; confirmMainnet: boolean } = {
     proof: [],
     dryRun: false,
+    confirmMainnet: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
@@ -40,6 +41,7 @@ function parseArgs(argv: string[]) {
     else if (flag === "--proof") out.proof.push(next());
     else if (flag === "--out") out.outFile = next();
     else if (flag === "--dry-run") out.dryRun = true;
+    else if (flag === "--confirm-mainnet") out.confirmMainnet = true;
     else throw new Error(`unknown flag ${flag}`);
   }
   return out;
@@ -85,6 +87,7 @@ async function main() {
     console.error("dry run: nothing signed or anchored");
     return;
   }
+  assertMainnetAllowed(net, args.confirmMainnet, "pass --confirm-mainnet to sign and anchor on mainnet");
   const secret = process.env.TIA_RECEIPT_SECRET?.trim();
   if (!secret) throw new Error("TIA_RECEIPT_SECRET is not set (use --dry-run to only build the record)");
   const signer = Keypair.fromSecret(secret);

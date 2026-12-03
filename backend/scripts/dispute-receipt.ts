@@ -4,7 +4,7 @@
  *   npx tsx scripts/dispute-receipt.ts --resolve-tx <hash> \
  *     [--open-tx <hash> --reason-file motivo.pdf] \
  *     [--rationale-file decision.md] [--evidence foto1.jpg --evidence chat.pdf] \
- *     [--out receipt.json] [--dry-run]
+ *     [--out receipt.json] [--dry-run] [--confirm-mainnet]
  *
  * Env: STELLAR_CONTRACT_ID (the escrow on that network), TIA_RECEIPT_SECRET (the same
  * key as the quote receipts, needed unless --dry-run), STELLAR_NETWORK / NIRIUM_NETWORK
@@ -29,13 +29,13 @@ import {
   findResolution,
   recordHash,
   resolveNetwork,
-  type DecodedEvent,
-} from "../src/lib/disputeReceipt.js";
+  type DecodedEvent, assertMainnetAllowed } from "../src/lib/disputeReceipt.js";
 
 function parseArgs(argv: string[]) {
-  const out: { resolveTx?: string; openTx?: string; reasonFile?: string; rationaleFile?: string; evidence: string[]; outFile?: string; dryRun: boolean } = {
+  const out: { resolveTx?: string; openTx?: string; reasonFile?: string; rationaleFile?: string; evidence: string[]; outFile?: string; dryRun: boolean; confirmMainnet: boolean } = {
     evidence: [],
     dryRun: false,
+    confirmMainnet: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
@@ -51,6 +51,7 @@ function parseArgs(argv: string[]) {
     else if (flag === "--evidence") out.evidence.push(next());
     else if (flag === "--out") out.outFile = next();
     else if (flag === "--dry-run") out.dryRun = true;
+    else if (flag === "--confirm-mainnet") out.confirmMainnet = true;
     else throw new Error(`unknown flag ${flag}`);
   }
   return out;
@@ -101,6 +102,7 @@ async function main() {
     console.error("dry run: nothing signed or anchored");
     return;
   }
+  assertMainnetAllowed(net, args.confirmMainnet, "pass --confirm-mainnet to sign and anchor on mainnet");
   const secret = process.env.TIA_RECEIPT_SECRET?.trim();
   if (!secret) throw new Error("TIA_RECEIPT_SECRET is not set (use --dry-run to only build the record)");
   const signer = Keypair.fromSecret(secret);
