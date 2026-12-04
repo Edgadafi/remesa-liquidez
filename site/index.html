@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TIA — Piloto 30 días para fintechs USD→MXN</title>
-<meta name="description" content="API de cotización y ruteo USD→MXN para fintechs. Pago por llamada (x402/USDC). Recibos verificables en IPFS. No custodia, no ejecuta pagos. Piloto 30 días, 3 cupos.">
+<title>TIA — Comparador de rutas USD→MXN con recibos verificables (prototipo en testnet)</title>
+<meta name="description" content="Comparador de rutas USD→MXN con recibos verificables en IPFS. Prototipo en testnet. TIA compara y cotiza; no ejecuta ni custodia pagos.">
 <meta name="theme-color" content="#0F2318">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
-<meta property="og:title" content="TIA — Piloto 30 días para fintechs USD→MXN">
-<meta property="og:description" content="Compara y cotiza. No ejecuta ni custodia pagos. Corredor USD→MXN. Recibos en IPFS. 3 cupos, cierre 2026.">
+<meta property="og:title" content="TIA — Comparador de rutas USD→MXN con recibos verificables (prototipo en testnet)">
+<meta property="og:description" content="Compara y cotiza rutas USD→MXN. Recibos verificables en IPFS. Prototipo en testnet. No ejecuta ni custodia pagos.">
 <meta property="og:site_name" content="TIA">
 <meta property="og:url" content="https://holatia.app/">
 <meta property="og:image" content="https://holatia.app/logo.png">
@@ -17,8 +17,8 @@
 <meta property="og:image:height" content="400">
 <meta property="og:image:alt" content="Logo TIA">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="TIA — Piloto 30 días para fintechs USD→MXN">
-<meta name="twitter:description" content="Compara y cotiza rutas USD→MXN. No ejecuta ni custodia pagos. Recibos firmados en IPFS.">
+<meta name="twitter:title" content="TIA — Comparador de rutas USD→MXN con recibos verificables (prototipo en testnet)">
+<meta name="twitter:description" content="Compara y cotiza rutas USD→MXN. Recibos verificables en IPFS. Prototipo en testnet. No ejecuta ni custodia pagos.">
 <meta name="twitter:image" content="https://holatia.app/logo.png">
 <link rel="canonical" href="https://holatia.app/">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -257,7 +257,7 @@ footer a { color: var(--color-institution); }
       <a href="#demo">Demo en vivo</a>
       <a href="#auditoria">Auditoría IPFS</a>
       <a href="https://x402.holatia.app" target="_blank" rel="noopener">Documentación API</a>
-      <a class="btn btn-primary btn-nav" href="#piloto">Solicitar Piloto (30 días)</a>
+      <a class="btn btn-primary btn-nav" href="https://github.com/Edgadafi/remesa-liquidez" target="_blank" rel="noopener">Ver evidencia técnica</a>
     </div>
   </div>
 </nav>
@@ -266,11 +266,11 @@ footer a { color: var(--color-institution); }
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="badge">Piloto de calibración 30 días · 3 cupos de founder · Cierre Q4 2026</span>
+      <span class="badge">Prototipo en testnet · Recibos verificables en IPFS</span>
       <h1>Inteligencia de rutas USD→MXN y recibos verificables para fintechs cross-border.</h1>
       <p class="lede">Capa de inteligencia para fintechs, wallets y agentes de pago: cotización USD→MXN, comparación de rutas y trazabilidad verificable. Corredor EE. UU.–México (~US$63.3B anuales). <strong>TIA compara y cotiza; no ejecuta pagos, no custodia fondos ni sustituye un SPEI.</strong></p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#piloto">Solicitar Piloto (30 días)</a>
+        <a class="btn btn-primary" href="https://github.com/Edgadafi/remesa-liquidez" target="_blank" rel="noopener">Ver evidencia técnica</a>
         <a class="btn btn-ghost" href="#demo">Probar comparación en vivo</a>
       </div>
       <div class="metrics">
@@ -357,59 +357,8 @@ footer a { color: var(--color-institution); }
     <div class="grid3">
       <div class="card"><h3>Respaldo ante disputas</h3><p>Comprueba qué tasa y ruta se cotizaron en el momento de la consulta, sin depender solo de logs internos. No representa el pago ejecutado después.</p></div>
       <div class="card"><h3>Privacidad y cero custodia</h3><p>Sin PII ni hashes de transacciones privadas; el recibo guarda solo la huella de la cotización y no sustituye un libro mayor ni un SPEI.</p></div>
-      <div class="card"><h3>Verificación de recibos</h3><p>Consulta cualquier recibo en <a href="https://x402.holatia.app" target="_blank" rel="noopener"><code>https://x402.holatia.app/v1/audit/&lt;hash&gt;</code></a> (vía Nirium Audit Trail). Verificación sin cobro x402. Cotizar y rutear son pagados (x402/USDC); condiciones del piloto de calibración acordadas con cada fintech.</p></div>
+      <div class="card"><h3>Verificación de recibos</h3><p>Consulta cualquier recibo en <a href="https://x402.holatia.app" target="_blank" rel="noopener"><code>https://x402.holatia.app/v1/audit/&lt;hash&gt;</code></a> (vía Nirium Audit Trail). Cotizar y rutear se pagan por llamada con x402/USDC.</p></div>
     </div>
-  </div>
-</section>
-
-<section id="piloto">
-  <div class="wrap">
-    <div class="eyebrow">Piloto de calibración 30 días · Cierre Q4 2026</div>
-    <h2>Valor para tu fintech (3 cupos de founder, Q4 2026)</h2>
-    <div class="grid3">
-      <div class="card"><h3>Piloto de calibración 30 días</h3><p>Integra la API durante 30 días (piloto de calibración, 3 cupos de founder). Condiciones comerciales acordadas con cada fintech. Fuera del piloto: pago por llamada en USDC vía x402 sobre Stellar.</p></div>
-      <div class="card"><h3>Cero custodia y sin PII</h3><p>No movemos fondos ni almacenamos datos personales. Opera como capa de inteligencia y trazabilidad sobre tus rieles actuales.</p></div>
-      <div class="card"><h3>Soporte y OpenAPI</h3><p>Especificación OpenAPI en <a href="https://x402.holatia.app" target="_blank" rel="noopener">x402.holatia.app</a> y acompañamiento directo del equipo fundador para integrar y validar tu caso de uso.</p></div>
-    </div>
-    <h2 class="section-split">Solicita tu cupo (3 cupos de founder disponibles, Q4 2026)</h2>
-    <p class="lead">Cuéntanos quién eres. Confirmamos por correo y puedes escribir también a <a href="mailto:remesatia@gmail.com">remesatia@gmail.com</a>.</p>
-    <form class="form-grid" id="pilot-form" novalidate>
-      <div class="field">
-        <label for="p-name">Nombre completo</label>
-        <input id="p-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120">
-      </div>
-      <div class="field">
-        <label for="p-email">Correo corporativo</label>
-        <input id="p-email" name="email" type="email" autocomplete="email" required maxlength="254">
-      </div>
-      <div class="field">
-        <label for="p-company">Fintech / Empresa</label>
-        <input id="p-company" name="company" type="text" autocomplete="organization" required minlength="2" maxlength="120">
-      </div>
-      <div class="field">
-        <label for="p-role">Rol</label>
-        <select id="p-role" name="role" required>
-          <option value="">Selecciona</option>
-          <option value="founder">Founder</option>
-          <option value="cto">CTO</option>
-          <option value="product">Product</option>
-          <option value="compliance">Compliance</option>
-        </select>
-      </div>
-      <div class="field full">
-        <label for="p-volume">Volumen mensual aproximado, corredor EE. UU.–México</label>
-        <select id="p-volume" name="volume" required>
-          <option value="">Selecciona</option>
-          <option value="under_100k">&lt;$100k USD</option>
-          <option value="100k_1m">$100k – $1M USD</option>
-          <option value="over_1m">&gt;$1M USD</option>
-        </select>
-      </div>
-      <div class="field full">
-        <button class="btn btn-primary" type="submit" id="pilot-submit">Enviar solicitud</button>
-      </div>
-    </form>
-    <p class="status" id="pilot-status" role="status" aria-live="polite"></p>
   </div>
 </section>
 </main>
@@ -418,7 +367,7 @@ footer a { color: var(--color-institution); }
   <div class="wrap">
     <div>
       <div class="brand" style="margin-bottom:8px"><img src="/favicon-48.png" alt="" width="28" height="28"><span>TIA</span></div>
-      <p class="fine">TIA es un prototipo: compara y cotiza el corredor USD→MXN. No ejecuta pagos, no custodia fondos, 0 clientes de pago. Recibos en IPFS (Nirium Audit Trail), no anclados on-chain. Infraestructura: Stellar Mainnet.</p>
+      <p class="fine">TIA es un prototipo en testnet: compara y cotiza el corredor USD→MXN. No ejecuta pagos, no custodia fondos. Sin clientes de pago. Recibos en IPFS (Nirium Audit Trail), no anclados on-chain.</p>
     </div>
     <div>
       <a href="https://x402.holatia.app">x402.holatia.app</a> ·
@@ -646,97 +595,6 @@ footer a { color: var(--color-institution); }
       })
       .finally(function () {
         demoSubmit.disabled = false;
-      });
-  });
-
-  var pilotForm = document.getElementById("pilot-form");
-  var pilotStatus = document.getElementById("pilot-status");
-  var pilotSubmit = document.getElementById("pilot-submit");
-
-  function mailtoFallback(payload) {
-    var lines = [
-      "Solicitud de piloto TIA 30 días",
-      "Nombre: " + payload.name,
-      "Correo: " + payload.email,
-      "Empresa: " + payload.company,
-      "Rol: " + payload.role,
-      "Volumen: " + payload.volume
-    ];
-    var href = "mailto:remesatia@gmail.com?subject=" +
-      encodeURIComponent("Piloto TIA 30 días — " + payload.company) +
-      "&body=" + encodeURIComponent(lines.join("\n"));
-    window.location.href = href;
-  }
-
-  function setPilotOk() {
-    pilotStatus.className = "status ok";
-    pilotStatus.textContent = "Solicitud enviada. Te contactamos para agendar. También puedes escribir a remesatia@gmail.com.";
-    pilotForm.reset();
-  }
-
-  pilotForm.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var payload = {
-      name: (document.getElementById("p-name").value || "").trim(),
-      email: (document.getElementById("p-email").value || "").trim(),
-      company: (document.getElementById("p-company").value || "").trim(),
-      role: document.getElementById("p-role").value,
-      volume: document.getElementById("p-volume").value
-    };
-    if (!payload.name || !payload.email || !payload.company || !payload.role || !payload.volume) {
-      pilotStatus.className = "status err";
-      pilotStatus.textContent = "Completa todos los campos.";
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
-      pilotStatus.className = "status err";
-      pilotStatus.textContent = "Revisa el correo.";
-      return;
-    }
-    pilotSubmit.disabled = true;
-    pilotStatus.className = "status";
-    pilotStatus.textContent = "Enviando…";
-    fetch(API + "/v1/leads/pilot", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    })
-      .then(function (res) {
-        return res.json().then(function (body) {
-          return { res: res, body: body };
-        }).catch(function () { return { res: res, body: null }; });
-      })
-      .then(function (out) {
-        if (out.res.ok && out.body && out.body.ok) {
-          setPilotOk();
-          return;
-        }
-        var err = (out.body && out.body.error) || "";
-        var msg = {
-          email_invalid: "Correo no válido.",
-          name_invalid: "Revisa el nombre.",
-          company_invalid: "Revisa el nombre de la empresa.",
-          role_invalid: "Elige un rol.",
-          volume_invalid: "Elige un rango de volumen.",
-          store_unavailable: "No pudimos guardar ahora. Abre tu correo para enviarnos la solicitud.",
-          rate_limited: "Demasiados intentos. Espera un minuto."
-        }[err];
-        if (out.res.status === 404 || out.res.status >= 500 || err === "store_unavailable") {
-          mailtoFallback(payload);
-          pilotStatus.className = "status";
-          pilotStatus.textContent = "El formulario aún no está en producción. Se abrió tu correo hacia remesatia@gmail.com.";
-          return;
-        }
-        pilotStatus.className = "status err";
-        pilotStatus.textContent = msg || "No se pudo enviar. Intenta de nuevo o escribe a remesatia@gmail.com.";
-      })
-      .catch(function () {
-        mailtoFallback(payload);
-        pilotStatus.className = "status";
-        pilotStatus.textContent = "Sin conexión al API. Se abrió tu correo hacia remesatia@gmail.com.";
-      })
-      .finally(function () {
-        pilotSubmit.disabled = false;
       });
   });
 })();
