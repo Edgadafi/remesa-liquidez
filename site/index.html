@@ -88,9 +88,38 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
   flex-shrink: 0;
 }
 .brand span { font-family: var(--font-display); letter-spacing: 0.04em; }
+.nav-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .nav-links { display: flex; align-items: center; gap: 22px; }
 .nav-links a { color: var(--color-text-secondary); text-decoration: none; font-size: 0.92rem; }
 .nav-links a:hover { color: var(--color-forest); }
+.lang-toggle {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--color-institution);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fffdf8;
+  flex-shrink: 0;
+}
+.lang-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 7px 10px;
+  min-width: 40px;
+  line-height: 1;
+}
+.lang-toggle button + button { border-left: 1px solid var(--color-line); }
+.lang-toggle button.is-active {
+  background: var(--color-forest);
+  color: var(--color-cream);
+}
+.lang-toggle button:hover:not(.is-active) { background: #efe8d8; color: var(--color-forest); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 12px 20px; border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
@@ -232,6 +261,7 @@ footer a { color: var(--color-institution); }
   }
   .menu-toggle { display: inline-flex; }
   .receipt dl { grid-template-columns: 1fr; }
+  .nav-actions { gap: 8px; }
 }
 @media (max-width: 560px) {
   .grid3, .grid4, .metrics, .form-grid { grid-template-columns: minmax(0, 1fr); }
@@ -242,22 +272,29 @@ footer a { color: var(--color-institution); }
   .btn { transition: none; }
 }
 </style>
+<script src="/i18n.js"></script>
 </head>
 <body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" href="#contenido" data-i18n="a11y.skip" data-i18n-mode="text">Saltar al contenido</a>
 <nav id="site-nav">
   <div class="wrap">
-    <a class="brand" href="https://holatia.app" aria-label="TIA, inicio">
+    <a class="brand" href="https://holatia.app" data-i18n-aria="a11y.brand" aria-label="TIA, inicio">
       <img src="/logo.png" alt="" width="34" height="34">
       <span>TIA</span>
     </a>
-    <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
-    <div class="nav-links" id="nav-links">
-      <a href="#como">Cómo funciona</a>
-      <a href="#demo">Demo en vivo</a>
-      <a href="#auditoria">Auditoría IPFS</a>
-      <a href="https://x402.holatia.app" target="_blank" rel="noopener">Documentación API</a>
-      <a class="btn btn-primary btn-nav" href="https://github.com/Edgadafi/remesa-liquidez" target="_blank" rel="noopener">Ver evidencia técnica</a>
+    <div class="nav-actions">
+      <div class="lang-toggle" role="group" aria-label="Idioma">
+        <button type="button" data-lang-option="es" aria-pressed="true" class="is-active">ES</button>
+        <button type="button" data-lang-option="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" data-i18n="nav.menu" data-i18n-mode="text">Menú</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#como" data-i18n="nav.how" data-i18n-mode="text">Cómo funciona</a>
+        <a href="#demo" data-i18n="nav.demo" data-i18n-mode="text">Demo en vivo</a>
+        <a href="#auditoria" data-i18n="nav.audit" data-i18n-mode="text">Auditoría IPFS</a>
+        <a href="https://x402.holatia.app" target="_blank" rel="noopener" data-i18n="nav.docs" data-i18n-mode="text">Documentación API</a>
+        <a class="btn btn-primary btn-nav" href="https://github.com/Edgadafi/remesa-liquidez" target="_blank" rel="noopener" data-i18n="nav.evidence" data-i18n-mode="text">Ver evidencia técnica</a>
+      </div>
     </div>
   </div>
 </nav>
@@ -266,17 +303,17 @@ footer a { color: var(--color-institution); }
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="badge">Prototipo en testnet · Recibos verificables en IPFS</span>
-      <h1>Inteligencia de rutas USD→MXN y recibos verificables para fintechs cross-border.</h1>
-      <p class="lede">Capa de inteligencia para fintechs, wallets y agentes de pago: cotización USD→MXN, comparación de rutas y trazabilidad verificable. Corredor EE. UU.–México (~US$63.3B anuales). <strong>TIA compara y cotiza; no ejecuta pagos, no custodia fondos ni sustituye un SPEI.</strong></p>
+      <span class="badge" data-i18n="hero.badge" data-i18n-mode="text">Prototipo en testnet · Recibos verificables en IPFS</span>
+      <h1 data-i18n="hero.h1" data-i18n-mode="text">Inteligencia de rutas USD→MXN y recibos verificables para fintechs cross-border.</h1>
+      <p class="lede" data-i18n="hero.lede">Capa de inteligencia para fintechs, wallets y agentes de pago: cotización USD→MXN, comparación de rutas y trazabilidad verificable. Corredor EE. UU.–México (~US$63.3B anuales). <strong>TIA compara y cotiza; no ejecuta pagos, no custodia fondos ni sustituye un SPEI.</strong></p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/Edgadafi/remesa-liquidez" target="_blank" rel="noopener">Ver evidencia técnica</a>
-        <a class="btn btn-ghost" href="#demo">Probar comparación en vivo</a>
+        <a class="btn btn-primary" href="https://github.com/Edgadafi/remesa-liquidez" target="_blank" rel="noopener" data-i18n="hero.ctaEvidence" data-i18n-mode="text">Ver evidencia técnica</a>
+        <a class="btn btn-ghost" href="#demo" data-i18n="hero.ctaDemo" data-i18n-mode="text">Probar comparación en vivo</a>
       </div>
       <div class="metrics">
-        <div class="metric"><b>~4.54%</b><span>Costo promedio de mercado (World Bank, no es una medición de TIA)</span></div>
-        <div class="metric"><b>Bitso</b><span>FX de referencia: bid, ask y spread</span></div>
-        <div class="metric"><b>IPFS</b><span>Recibos firmados (ed25519), no anclados on-chain</span></div>
+        <div class="metric"><b>~4.54%</b><span data-i18n="hero.metric1" data-i18n-mode="text">Costo promedio de mercado (World Bank, no es una medición de TIA)</span></div>
+        <div class="metric"><b>Bitso</b><span data-i18n="hero.metric2" data-i18n-mode="text">FX de referencia: bid, ask y spread</span></div>
+        <div class="metric"><b>IPFS</b><span data-i18n="hero.metric3" data-i18n-mode="text">Recibos firmados (ed25519), no anclados on-chain</span></div>
       </div>
     </div>
     <div class="hero-logo"><img src="/logo.png" alt="Logo TIA" width="400" height="400"></div>
@@ -285,79 +322,85 @@ footer a { color: var(--color-institution); }
 
 <section id="problema">
   <div class="wrap">
-    <div class="eyebrow">El problema</div>
-    <h2>Spreads opacos y sin rastro auditable</h2>
-    <p class="lead">Las fintechs del corredor pierden margen cuando el costo real vive en el tipo de cambio, no en la comisión visible, y no queda un recibo verificable de cada decisión. TIA es una capa de inteligencia sobre tus rieles actuales: no sustituye al procesador de pagos.</p>
+    <div class="eyebrow" data-i18n="problem.eyebrow" data-i18n-mode="text">El problema</div>
+    <h2 data-i18n="problem.h2" data-i18n-mode="text">Spreads opacos y sin rastro auditable</h2>
+    <p class="lead" data-i18n="problem.lead" data-i18n-mode="text">Las fintechs del corredor pierden margen cuando el costo real vive en el tipo de cambio, no en la comisión visible, y no queda un recibo verificable de cada decisión. TIA es una capa de inteligencia sobre tus rieles actuales: no sustituye al procesador de pagos.</p>
     <div class="grid3">
-      <div class="card"><h3>Precios opacos</h3><p>Fees y spreads mezclados hacen difícil saber qué cuesta de verdad una transferencia USD→MXN.</p></div>
-      <div class="card"><h3>Sin auditoría de la cotización</h3><p>Cuando compliance pregunta “¿con qué tipo de cambio decidimos?”, no hay un hash público que mostrar.</p></div>
-      <div class="card"><h3>Fricción regulatoria innecesaria</h3><p>Integrar un riel que custodia fondos implica licencias. TIA no toca el dinero.</p></div>
+      <div class="card"><h3 data-i18n="problem.card1.h" data-i18n-mode="text">Precios opacos</h3><p data-i18n="problem.card1.p" data-i18n-mode="text">Fees y spreads mezclados hacen difícil saber qué cuesta de verdad una transferencia USD→MXN.</p></div>
+      <div class="card"><h3 data-i18n="problem.card2.h" data-i18n-mode="text">Sin auditoría de la cotización</h3><p data-i18n="problem.card2.p" data-i18n-mode="text">Cuando compliance pregunta “¿con qué tipo de cambio decidimos?”, no hay un hash público que mostrar.</p></div>
+      <div class="card"><h3 data-i18n="problem.card3.h" data-i18n-mode="text">Fricción regulatoria innecesaria</h3><p data-i18n="problem.card3.p" data-i18n-mode="text">Integrar un riel que custodia fondos implica licencias. TIA no toca el dinero.</p></div>
     </div>
   </div>
 </section>
 
 <section id="como">
   <div class="wrap">
-    <div class="eyebrow">Cómo funciona</div>
-    <h2>Cuatro pasos. Tú ejecutas el pago.</h2>
-    <p class="lead">El flujo termina en una señal y un recibo. La liquidación ocurre en los rieles de la fintech, no en TIA.</p>
+    <div class="eyebrow" data-i18n="how.eyebrow" data-i18n-mode="text">Cómo funciona</div>
+    <h2 data-i18n="how.h2" data-i18n-mode="text">Cuatro pasos. Tú ejecutas el pago.</h2>
+    <p class="lead" data-i18n="how.lead" data-i18n-mode="text">El flujo termina en una señal y un recibo. La liquidación ocurre en los rieles de la fintech, no en TIA.</p>
     <div class="grid4">
-      <div class="card"><div class="step-n" aria-hidden="true">1</div><h3>Cotizar</h3><p>Tipo de cambio USD/MXN de referencia Bitso: bid, ask y spread.</p></div>
-      <div class="card"><div class="step-n" aria-hidden="true">2</div><h3>Comparar rutas</h3><p>Estimación de costos y tiempos entre rieles y off-ramps (SPEI / stablecoins). No es una cotización ejecutable.</p></div>
-      <div class="card"><div class="step-n" aria-hidden="true">3</div><h3>Decidir</h3><p>Señales claras para que tu tesorería ejecute en el momento que elija, sobre tus rieles.</p></div>
-      <div class="card"><div class="step-n" aria-hidden="true">4</div><h3>Auditar</h3><p>Recibo con firma ed25519 anclado en IPFS. Header <code>X-TIA-Audit-Hash</code>. Verificable en <code>/v1/audit/&lt;hash&gt;</code>.</p></div>
+      <div class="card"><div class="step-n" aria-hidden="true">1</div><h3 data-i18n="how.s1.h" data-i18n-mode="text">Cotizar</h3><p data-i18n="how.s1.p" data-i18n-mode="text">Tipo de cambio USD/MXN de referencia Bitso: bid, ask y spread.</p></div>
+      <div class="card"><div class="step-n" aria-hidden="true">2</div><h3 data-i18n="how.s2.h" data-i18n-mode="text">Comparar rutas</h3><p data-i18n="how.s2.p" data-i18n-mode="text">Estimación de costos y tiempos entre rieles y off-ramps (SPEI / stablecoins). No es una cotización ejecutable.</p></div>
+      <div class="card"><div class="step-n" aria-hidden="true">3</div><h3 data-i18n="how.s3.h" data-i18n-mode="text">Decidir</h3><p data-i18n="how.s3.p" data-i18n-mode="text">Señales claras para que tu tesorería ejecute en el momento que elija, sobre tus rieles.</p></div>
+      <div class="card"><div class="step-n" aria-hidden="true">4</div><h3 data-i18n="how.s4.h" data-i18n-mode="text">Auditar</h3><p data-i18n="how.s4.p">Recibo con firma ed25519 anclado en IPFS. Header <code>X-TIA-Audit-Hash</code>. Verificable en <code>/v1/audit/&lt;hash&gt;</code>.</p></div>
     </div>
   </div>
 </section>
 
 <section id="demo">
   <div class="wrap">
-    <div class="eyebrow">Demo en vivo</div>
-    <h2>Compara rutas USD→MXN</h2>
-    <p class="lead">Monto de referencia: US$412 (remesa promedio Banxico). Compara rieles frente al costo promedio reportado del corredor (~4.54%, World Bank; ~US$63.3B anuales). Las cifras por ruta son supuestos del modelo TIA. Si la API cobra x402, verás una estimación ilustrativa — no un pago ejecutado.</p>
+    <div class="eyebrow" data-i18n="demo.eyebrow" data-i18n-mode="text">Demo en vivo</div>
+    <h2 data-i18n="demo.h2" data-i18n-mode="text">Compara rutas USD→MXN</h2>
+    <p class="lead" data-i18n="demo.lead" data-i18n-mode="text">Monto de referencia: US$412 (remesa promedio Banxico). Compara rieles frente al costo promedio reportado del corredor (~4.54%, World Bank; ~US$63.3B anuales). Las cifras por ruta son supuestos del modelo TIA. Si la API cobra x402, verás una estimación ilustrativa — no un pago ejecutado.</p>
     <form class="demo-bar" id="demo-form">
       <div class="field">
-        <label for="amount">Monto en USD</label>
+        <label for="amount" data-i18n="demo.amountLabel" data-i18n-mode="text">Monto en USD</label>
         <input id="amount" name="amount" type="number" inputmode="decimal" min="1" max="50000" step="1" value="412" required>
       </div>
-      <button class="btn btn-primary" type="submit" id="demo-submit">Comparar rutas USD→MXN</button>
+      <button class="btn btn-primary" type="submit" id="demo-submit" data-i18n="demo.submit" data-i18n-mode="text">Comparar rutas USD→MXN</button>
     </form>
     <p class="status" id="demo-status" role="status" aria-live="polite"></p>
     <div class="table-wrap" id="demo-table-wrap" hidden>
       <table>
         <thead>
-          <tr><th>Riel</th><th>MXN estimado</th><th>Costo</th><th>Tiempo</th><th></th></tr>
+          <tr>
+            <th data-i18n="demo.th.rail" data-i18n-mode="text">Riel</th>
+            <th data-i18n="demo.th.mxn" data-i18n-mode="text">MXN estimado</th>
+            <th data-i18n="demo.th.cost" data-i18n-mode="text">Costo</th>
+            <th data-i18n="demo.th.time" data-i18n-mode="text">Tiempo</th>
+            <th></th>
+          </tr>
         </thead>
         <tbody id="demo-rows"></tbody>
       </table>
     </div>
     <p class="note" id="demo-disclaimer" hidden></p>
     <div class="receipt" id="receipt-card" hidden>
-      <h3>Recibo verificable</h3>
+      <h3 data-i18n="demo.receipt.h" data-i18n-mode="text">Recibo verificable</h3>
       <dl>
-        <dt>Tasa USD/MXN</dt><dd id="r-rate">—</dd>
-        <dt>Timestamp</dt><dd id="r-ts">—</dd>
-        <dt>CID IPFS</dt><dd id="r-cid">—</dd>
-        <dt>Firma ed25519</dt><dd id="r-sig">—</dd>
-        <dt>Audit hash</dt><dd id="r-hash">—</dd>
+        <dt data-i18n="demo.receipt.rate" data-i18n-mode="text">Tasa USD/MXN</dt><dd id="r-rate">—</dd>
+        <dt data-i18n="demo.receipt.ts" data-i18n-mode="text">Timestamp</dt><dd id="r-ts">—</dd>
+        <dt data-i18n="demo.receipt.cid" data-i18n-mode="text">CID IPFS</dt><dd id="r-cid">—</dd>
+        <dt data-i18n="demo.receipt.sig" data-i18n-mode="text">Firma ed25519</dt><dd id="r-sig">—</dd>
+        <dt data-i18n="demo.receipt.hash" data-i18n-mode="text">Audit hash</dt><dd id="r-hash">—</dd>
       </dl>
       <p class="cta-row" style="margin-top:16px">
-        <a class="btn btn-ghost" id="r-verify" href="#" target="_blank" rel="noopener" aria-disabled="true">Verificar en /v1/audit</a>
+        <a class="btn btn-ghost" id="r-verify" href="#" target="_blank" rel="noopener" aria-disabled="true" data-i18n="demo.receipt.verify" data-i18n-mode="text">Verificar en /v1/audit</a>
       </p>
-      <p class="note">Privacidad por diseño: este recibo no almacena PII ni hashes de transacciones privadas, solo la huella criptográfica de la cotización. Vive en IPFS (Nirium Audit Trail), no on-chain, y no sustituye un libro mayor ni un SPEI.</p>
+      <p class="note" data-i18n="demo.receipt.privacy" data-i18n-mode="text">Privacidad por diseño: este recibo no almacena PII ni hashes de transacciones privadas, solo la huella criptográfica de la cotización. Vive en IPFS (Nirium Audit Trail), no on-chain, y no sustituye un libro mayor ni un SPEI.</p>
     </div>
   </div>
 </section>
 
 <section id="auditoria">
   <div class="wrap">
-    <div class="eyebrow">Auditoría y cumplimiento</div>
-    <h2>Respaldo verificable para cada tipo de cambio cotizado</h2>
-    <p class="lead">Protege a tu fintech ante aclaraciones de clientes o revisiones internas. Cada consulta a <code>/v1/quote</code> y <code>/v1/route</code> devuelve un recibo firmado (ed25519) y anclado en IPFS (Nirium Audit Trail) para comprobar qué cotización existía y cuándo—sin guardar PII ni hashes de pago, y sin anclaje on-chain.</p>
+    <div class="eyebrow" data-i18n="audit.eyebrow" data-i18n-mode="text">Auditoría y cumplimiento</div>
+    <h2 data-i18n="audit.h2" data-i18n-mode="text">Respaldo verificable para cada tipo de cambio cotizado</h2>
+    <p class="lead" data-i18n="audit.lead">Protege a tu fintech ante aclaraciones de clientes o revisiones internas. Cada consulta a <code>/v1/quote</code> y <code>/v1/route</code> devuelve un recibo firmado (ed25519) y anclado en IPFS (Nirium Audit Trail) para comprobar qué cotización existía y cuándo—sin guardar PII ni hashes de pago, y sin anclaje on-chain.</p>
     <div class="grid3">
-      <div class="card"><h3>Respaldo ante disputas</h3><p>Comprueba qué tasa y ruta se cotizaron en el momento de la consulta, sin depender solo de logs internos. No representa el pago ejecutado después.</p></div>
-      <div class="card"><h3>Privacidad y cero custodia</h3><p>Sin PII ni hashes de transacciones privadas; el recibo guarda solo la huella de la cotización y no sustituye un libro mayor ni un SPEI.</p></div>
-      <div class="card"><h3>Verificación de recibos</h3><p>Consulta cualquier recibo en <a href="https://x402.holatia.app" target="_blank" rel="noopener"><code>https://x402.holatia.app/v1/audit/&lt;hash&gt;</code></a> (vía Nirium Audit Trail). Cotizar y rutear se pagan por llamada con x402/USDC.</p></div>
+      <div class="card"><h3 data-i18n="audit.card1.h" data-i18n-mode="text">Respaldo ante disputas</h3><p data-i18n="audit.card1.p" data-i18n-mode="text">Comprueba qué tasa y ruta se cotizaron en el momento de la consulta, sin depender solo de logs internos. No representa el pago ejecutado después.</p></div>
+      <div class="card"><h3 data-i18n="audit.card2.h" data-i18n-mode="text">Privacidad y cero custodia</h3><p data-i18n="audit.card2.p" data-i18n-mode="text">Sin PII ni hashes de transacciones privadas; el recibo guarda solo la huella de la cotización y no sustituye un libro mayor ni un SPEI.</p></div>
+      <div class="card"><h3 data-i18n="audit.card3.h" data-i18n-mode="text">Verificación de recibos</h3><p data-i18n="audit.card3.p">Consulta cualquier recibo en <a href="https://x402.holatia.app" target="_blank" rel="noopener"><code>https://x402.holatia.app/v1/audit/&lt;hash&gt;</code></a> (vía Nirium Audit Trail). Cotizar y rutear se pagan por llamada con x402/USDC.</p></div>
     </div>
   </div>
 </section>
@@ -367,7 +410,7 @@ footer a { color: var(--color-institution); }
   <div class="wrap">
     <div>
       <div class="brand" style="margin-bottom:8px"><img src="/favicon-48.png" alt="" width="28" height="28"><span>TIA</span></div>
-      <p class="fine">TIA es un prototipo en testnet: compara y cotiza el corredor USD→MXN. No ejecuta pagos, no custodia fondos. Sin clientes de pago. Recibos en IPFS (Nirium Audit Trail), no anclados on-chain.</p>
+      <p class="fine" data-i18n="footer.fine" data-i18n-mode="text">TIA es un prototipo en testnet: compara y cotiza el corredor USD→MXN. No ejecuta pagos, no custodia fondos. Sin clientes de pago. Recibos en IPFS (Nirium Audit Trail), no anclados on-chain.</p>
     </div>
     <div>
       <a href="https://x402.holatia.app">x402.holatia.app</a> ·
@@ -380,6 +423,12 @@ footer a { color: var(--color-institution); }
 <script>
 (function () {
   var API = "https://x402.holatia.app";
+  function t(key) {
+    return (window.TiaI18n && window.TiaI18n.t) ? window.TiaI18n.t(key) : key;
+  }
+  function moneyLocale() {
+    return (window.TiaI18n && window.TiaI18n.getLang() === "en") ? "en-US" : "es-MX";
+  }
 
   var nav = document.getElementById("site-nav");
   var toggle = document.getElementById("menu-toggle");
@@ -388,7 +437,7 @@ footer a { color: var(--color-institution); }
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    nav.querySelectorAll("a").forEach(function (a) {
+    nav.querySelectorAll(".nav-links a").forEach(function (a) {
       a.addEventListener("click", function () {
         nav.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
@@ -407,7 +456,7 @@ footer a { color: var(--color-institution); }
   function round4(n) { return Number(n.toFixed(4)); }
   function moneyMxn(n) {
     if (n == null || !Number.isFinite(n)) return "—";
-    return n.toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+    return n.toLocaleString(moneyLocale(), { style: "currency", currency: "MXN" });
   }
 
   function estimateRoutes(amountUsd, mid, bid) {
@@ -427,7 +476,7 @@ footer a { color: var(--color-institution); }
     }
     var bitso = option(
       "bitso_directo",
-      "Bitso usd_mxn spot + retiro SPEI",
+      t("route.bitso"),
       hasFx ? amountUsd * useBid * (1 - BITSO_TAKER_FEE) : 0,
       15,
       ["taker fee 0.65% (tier base)", "retiro SPEI MXN incluido en el modelo"]
@@ -435,7 +484,7 @@ footer a { color: var(--color-institution); }
     var usdcNet = Math.max(amountUsd - USDC_NETWORK_FLAT_USD, 0);
     var stablecoin = option(
       "stablecoin_usdc",
-      "USDC vía Stellar + off-ramp MXN",
+      t("route.stablecoin"),
       hasFx ? usdcNet * (1 - USDC_ONRAMP_FEE) * mid * (1 - USDC_OFFRAMP_FEE) : 0,
       10,
       ["on-ramp 0.10%", "off-ramp 0.50% sobre mid", "red Stellar ~$0.01"]
@@ -443,7 +492,7 @@ footer a { color: var(--color-institution); }
     var speiNet = Math.max(amountUsd - SPEI_FLAT_FEE_USD, 0);
     var spei = option(
       "spei_tradicional",
-      "Wire internacional → SPEI",
+      t("route.spei"),
       hasFx ? speiNet * mid * (1 - SPEI_FX_MARGIN) : 0,
       240,
       ["fee fijo $3", "margen FX 1.50% sobre mid"]
@@ -458,7 +507,7 @@ footer a { color: var(--color-institution); }
       midRate: hasFx ? round4(mid) : null,
       best: best.route,
       options: options,
-      disclaimer: "Estimación con supuestos publicados por opción; no es una cotización ejecutable. TIA no ejecuta el pago."
+      disclaimer: t("demo.disclaimer")
     };
   }
 
@@ -481,6 +530,19 @@ footer a { color: var(--color-institution); }
     return td;
   }
 
+  function localizeApiRouteLabel(label) {
+    if (!label) return "";
+    var map = {
+      "Bitso usd_mxn spot + retiro SPEI": "route.bitso",
+      "USDC vía Stellar + off-ramp MXN": "route.stablecoin",
+      "Wire internacional → SPEI": "route.spei"
+    };
+    return map[label] ? t(map[label]) : label;
+  }
+
+  var lastEstimate = null;
+  var lastSourceKey = null;
+
   function renderTable(estimate, sourceLabel) {
     var tbody = document.getElementById("demo-rows");
     var wrap = document.getElementById("demo-table-wrap");
@@ -492,7 +554,7 @@ footer a { color: var(--color-institution); }
       var cost = opt.totalCostPct != null ? opt.totalCostPct.toFixed(2) + "%" : "—";
       if (opt.totalCostUsd != null) cost += " · " + opt.totalCostUsd.toLocaleString("en-US", { style: "currency", currency: "USD" });
       var eta = opt.etaMinutes >= 60 ? Math.round(opt.etaMinutes / 60) + " h" : opt.etaMinutes + " min";
-      tr.appendChild(tdText(String(opt.label || "")));
+      tr.appendChild(tdText(localizeApiRouteLabel(String(opt.label || ""))));
       tr.appendChild(tdText(moneyMxn(opt.mxnOut)));
       tr.appendChild(tdText(cost));
       tr.appendChild(tdText(eta));
@@ -500,7 +562,7 @@ footer a { color: var(--color-institution); }
       if (opt.route === estimate.best) {
         var pill = document.createElement("span");
         pill.className = "pill";
-        pill.textContent = "Mejor estimación";
+        pill.textContent = t("demo.best");
         mark.appendChild(pill);
       }
       tr.appendChild(mark);
@@ -508,15 +570,15 @@ footer a { color: var(--color-institution); }
     });
     wrap.hidden = false;
     disc.hidden = false;
-    disc.textContent = (sourceLabel ? sourceLabel + " — " : "") + estimate.disclaimer;
+    disc.textContent = (sourceLabel ? sourceLabel + " — " : "") + (estimate.disclaimer || t("demo.disclaimer"));
   }
 
   function renderReceipt(info) {
     var card = document.getElementById("receipt-card");
     document.getElementById("r-rate").textContent = info.rate != null ? String(info.rate) : "—";
     document.getElementById("r-ts").textContent = info.timestamp || "—";
-    document.getElementById("r-cid").textContent = info.cid || "Pendiente / no generado en esta demo";
-    document.getElementById("r-sig").textContent = info.signature || "Solo en recibos anclados de producción";
+    document.getElementById("r-cid").textContent = info.cid || t("demo.cidPending");
+    document.getElementById("r-sig").textContent = info.signature || t("demo.sigOnlyProd");
     document.getElementById("r-hash").textContent = info.auditHash || "—";
     var verify = document.getElementById("r-verify");
     if (info.auditHash) {
@@ -529,6 +591,27 @@ footer a { color: var(--color-institution); }
     card.hidden = false;
   }
 
+  var lastReceipt = null;
+  var lastStatus = { className: "status", text: "" };
+
+  function refreshDemoLocale() {
+    if (lastEstimate) {
+      var sourceLabel = lastSourceKey ? t(lastSourceKey) : null;
+      var estimate = Object.assign({}, lastEstimate, {
+        options: (lastEstimate.options || []).map(function (opt) {
+          return Object.assign({}, opt, { label: localizeApiRouteLabel(opt.label) });
+        }),
+        disclaimer: t("demo.disclaimer")
+      });
+      renderTable(estimate, sourceLabel);
+    }
+    if (lastReceipt) renderReceipt(lastReceipt);
+    if (lastStatus.text) {
+      demoStatus.className = lastStatus.className;
+      demoStatus.textContent = lastStatus.textKey ? t(lastStatus.textKey) : lastStatus.text;
+    }
+  }
+
   var demoForm = document.getElementById("demo-form");
   var demoStatus = document.getElementById("demo-status");
   var demoSubmit = document.getElementById("demo-submit");
@@ -538,12 +621,14 @@ footer a { color: var(--color-institution); }
     var amount = Number(document.getElementById("amount").value);
     if (!Number.isFinite(amount) || amount < 1 || amount > 50000) {
       demoStatus.className = "status err";
-      demoStatus.textContent = "El monto debe estar entre 1 y 50,000 USD.";
+      demoStatus.textContent = t("demo.err.amount");
+      lastStatus = { className: "status err", textKey: "demo.err.amount", text: t("demo.err.amount") };
       return;
     }
     demoSubmit.disabled = true;
     demoStatus.className = "status";
-    demoStatus.textContent = "Consultando rutas…";
+    demoStatus.textContent = t("demo.status.loading");
+    lastStatus = { className: "status", textKey: "demo.status.loading", text: t("demo.status.loading") };
 
     fetch(API + "/v1/route?amount=" + encodeURIComponent(String(amount)))
       .then(function (res) {
@@ -556,47 +641,54 @@ footer a { color: var(--color-institution); }
       })
       .then(function (out) {
         if (out.res.ok && out.body && Array.isArray(out.body.options)) {
-          renderTable(out.body, "API TIA (respuesta 200)");
-          renderReceipt({
+          lastEstimate = out.body;
+          lastSourceKey = "demo.source.api200";
+          renderTable(out.body, t("demo.source.api200"));
+          lastReceipt = {
             rate: out.body.midRate,
             timestamp: out.body.generatedAt,
             cid: out.body.receipt && out.body.receipt.cid,
             signature: out.body.receipt && out.body.receipt.signature,
             auditHash: out.auditHash || (out.body.receipt && out.body.receipt.hash)
-          });
+          };
+          renderReceipt(lastReceipt);
           demoStatus.className = "status ok";
-          demoStatus.textContent = "Comparación en vivo. TIA no ejecuta el pago.";
+          demoStatus.textContent = t("demo.status.live");
+          lastStatus = { className: "status ok", textKey: "demo.status.live", text: t("demo.status.live") };
           return;
         }
         return fetchBitsoTicker().then(function (fx) {
           var estimate = estimateRoutes(amount, fx && fx.mid, fx && fx.bid);
-          renderTable(
-            estimate,
-            out.res.status === 402
-              ? "Estimación ilustrativa (la API respondió 402 Payment Required; x402 no cobrado en el navegador)"
-              : "Estimación ilustrativa (API no disponible)"
-          );
-          renderReceipt({
+          lastEstimate = estimate;
+          lastSourceKey = out.res.status === 402 ? "demo.source.402" : "demo.source.down";
+          renderTable(estimate, t(lastSourceKey));
+          lastReceipt = {
             rate: estimate.midRate,
             timestamp: new Date().toISOString(),
             cid: null,
             signature: null,
             auditHash: null
-          });
+          };
+          renderReceipt(lastReceipt);
           demoStatus.className = "status";
-          demoStatus.textContent = fx
-            ? "FX de referencia Bitso aplicado a los supuestos del modelo. No es una cotización ejecutable."
-            : "Sin FX en vivo. Se muestran costos modelados; MXN puede ir vacío.";
+          var statusKey = fx ? "demo.status.bitso" : "demo.status.noFx";
+          demoStatus.textContent = t(statusKey);
+          lastStatus = { className: "status", textKey: statusKey, text: t(statusKey) };
         });
       })
       .catch(function () {
         demoStatus.className = "status err";
-        demoStatus.textContent = "No se pudo consultar. Revisa la conexión e intenta de nuevo.";
+        demoStatus.textContent = t("demo.status.fail");
+        lastStatus = { className: "status err", textKey: "demo.status.fail", text: t("demo.status.fail") };
       })
       .finally(function () {
         demoSubmit.disabled = false;
       });
   });
+
+  document.addEventListener("tia:langchange", refreshDemoLocale);
+
+  if (window.TiaI18n) window.TiaI18n.boot();
 })();
 </script>
 </body>
