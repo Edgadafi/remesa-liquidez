@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-28",
+  "timezone": "America/Mexico_City",
+  "lookbackHours": 72,
+  "generatedAt": "2026-12-28T23:39:08.817Z",
+  "draftedBy": "template",
+  "fx": {
+    "pair": "USD/MXN",
+    "last": 19.894,
+    "bid": 19.894,
+    "ask": 19.895,
+    "change24": 0.033,
+    "source": "Bitso",
+    "sourceUrl": "https://api.bitso.com/v3/ticker/?book=usd_mxn",
+    "fetchedAt": "2026-12-28T18:00:00.000Z",
+    "isLive": true
+  },
+  "items": [
+    {
+      "title": "Banxico mantiene tasa de referencia; mercado ajusta expectativas USD/MXN",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/index.html",
+      "source": "Banxico",
+      "publishedAt": "2026-12-27T16:00:00.000Z"
+    },
+    {
+      "title": "CNBV publica criterios de supervisión para instituciones de fondos de pago electrónico",
+      "url": "https://www.gob.mx/cnbv",
+      "source": "CNBV",
+      "publishedAt": "2026-12-27T12:00:00.000Z"
+    },
+    {
+      "title": "Stellar Foundation highlights cross-border payment corridors on the network",
+      "url": "https://stellar.org/blog",
+      "source": "Stellar",
+      "publishedAt": "2026-12-26T20:00:00.000Z"
+    },
+    {
+      "title": "Fed minutes signal slower path for rate cuts; dollar firm vs emerging FX",
+      "url": "https://www.federalreserve.gov/monetarypolicy.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-26T15:00:00.000Z"
+    },
+    {
+      "title": "USDC on/off-ramps expand compliance tooling for Mexico corridors",
+      "url": "https://www.coindesk.com/",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-28T10:00:00.000Z"
+    }
+  ],
+  "stories": [
+    {
+      "text": "USD/MXN Bitso last 19.894 · bid 19.894 / ask 19.895.",
+      "sourceLine": "Bitso · 28 dic",
+      "sourceUrl": "https://api.bitso.com/v3/ticker/?book=usd_mxn"
+    },
+    {
+      "text": "Banxico mantiene tasa de referencia; mercado ajusta expectativas USD/MXN",
+      "sourceLine": "Banxico · 27 dic",
+      "sourceUrl": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/index.html"
+    },
+    {
+      "text": "CNBV publica criterios de supervisión para instituciones de fondos de pago electrónico",
+      "sourceLine": "CNBV · 27 dic",
+      "sourceUrl": "https://www.gob.mx/cnbv"
+    }
+  ],
+  "note": "Borrador únicamente. No se publica a redes ni se envían mensajes."
+}

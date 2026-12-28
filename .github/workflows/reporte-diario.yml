@@ -1,0 +1,77 @@
+name: Reporte diario fintech USD→MXN
+
+# Borradores únicamente — nunca publica a redes sociales ni envía mensajes.
+# Horario: ~12:00 America/Mexico_City ≈ 18:00 UTC (CST) en días laborables.
+# En horario de verano MX (CDT) son las 13:00 local; ajustar si se requiere exactitud.
+
+on:
+  schedule:
+    - cron: "0 18 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Fecha YYYY-MM-DD (America/Mexico_City). Vacío = hoy."
+        required: false
+        default: ""
+      create_issue:
+        description: "Crear GitHub Issue con el digest (draft humano)"
+        required: false
+        type: boolean
+        default: false
+      force_template:
+        description: "Forzar plantilla (ignorar OPENAI_API_KEY)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/reporte-diario
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: tools/reporte-diario/package-lock.json
+      - name: Install ffmpeg + fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install deps
+        run: npm ci
+      - name: Generate draft
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ARGS=(generate --out "$GITHUB_WORKSPACE/reporte-diario")
+          if [ -n "${{ inputs.date }}" ]; then
+            ARGS+=(--date "${{ inputs.date }}")
+          fi
+          if [ "${{ inputs.force_template }}" = "true" ]; then
+            ARGS+=(--force-template)
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.create_issue }}" = "true" ]; then
+            ARGS+=(--create-issue)
+          fi
+          npx tsx src/cli.ts "${ARGS[@]}"
+          # Localiza la carpeta generada (fecha MX)
+          OUT_DIR=$(find "$GITHUB_WORKSPACE/reporte-diario" -mindepth 1 -maxdepth 1 -type d | sort | tail -1)
+          echo "OUT_DIR=$OUT_DIR" >> "$GITHUB_ENV"
+          npx tsx src/cli.ts lint-copy --dir "$OUT_DIR"
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-diario-${{ github.run_id }}
+          path: reporte-diario/
+          if-no-files-found: error
+          retention-days: 30

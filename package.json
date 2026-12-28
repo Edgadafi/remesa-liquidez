@@ -17,7 +17,10 @@
     "sync-env": "cp .env ./web/.env && ([ -d ./backend ] && cp .env ./backend/.env || echo '[sync-env] backend/ no existe todavía — solo web/.env actualizado')",
     "backend:install": "cd backend && npm install",
     "backend:dev": "cd backend && npm run dev",
-    "backend:smoke": "cd backend && npm run smoke:notify"
+    "backend:smoke": "cd backend && npm run smoke:notify",
+    "reporte-diario:install": "cd tools/reporte-diario && npm install",
+    "reporte-diario:test": "cd tools/reporte-diario && npm test",
+    "reporte-diario": "cd tools/reporte-diario && npx tsx src/cli.ts"
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.32.1",
