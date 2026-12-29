@@ -8,3 +8,6 @@ test-ledger
 .yarn
 scripts/.merchants-demo-devnet.json
 scripts/.paid-route-client/
+# Corridas live del reporte diario (sample versionado: tools/reporte-diario/sample/)
+/reporte-diario/
+tools/reporte-diario/**/*.ffconcat.txt

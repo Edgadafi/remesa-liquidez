@@ -1,5 +1,11 @@
 # Changelog — Remesa LiquidezIA
 
+## [Unreleased]
+
+### Added
+
+- **Reporte diario fintech USD→MXN** (`tools/reporte-diario/`): CLI + GitHub Actions (weekdays 18:00 UTC) que genera borradores (LinkedIn, Telegram, 3 Stories PNG, X ≤280, prospecto, tiktok.mp4) a partir de Bitso + RSS públicos. LLM opcional (`OPENAI_API_KEY`); sin secreto → plantilla. Copy lint obligatorio. **No publica a redes.** Docs: `docs/reporte-diario/README.md`.
+
 ## [v1.0.0] — 2026-11-27
 
 ### Qué es v1.0.0

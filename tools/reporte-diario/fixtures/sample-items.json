@@ -1,0 +1,60 @@
+{
+  "fx": {
+    "pair": "USD/MXN",
+    "last": 19.894,
+    "bid": 19.894,
+    "ask": 19.895,
+    "change24": 0.033,
+    "source": "Bitso",
+    "sourceUrl": "https://api.bitso.com/v3/ticker/?book=usd_mxn",
+    "fetchedAt": "2026-12-28T18:00:00.000Z",
+    "isLive": true
+  },
+  "items": [
+    {
+      "id": "fix1",
+      "title": "Banxico mantiene tasa de referencia; mercado ajusta expectativas USD/MXN",
+      "summary": "Comunicado de política monetaria con impacto en el peso frente al dólar.",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/index.html",
+      "source": "Banxico",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "tags": ["banxico", "macro"]
+    },
+    {
+      "id": "fix2",
+      "title": "CNBV publica criterios de supervisión para instituciones de fondos de pago electrónico",
+      "summary": "Actualización regulatoria relevante para fintechs con rieles SPEI y custodia.",
+      "url": "https://www.gob.mx/cnbv",
+      "source": "CNBV",
+      "publishedAt": "2026-12-27T12:00:00.000Z",
+      "tags": ["cnbv", "regulacion"]
+    },
+    {
+      "id": "fix3",
+      "title": "Stellar Foundation highlights cross-border payment corridors on the network",
+      "summary": "Network update on payment corridors and stablecoin settlement patterns.",
+      "url": "https://stellar.org/blog",
+      "source": "Stellar",
+      "publishedAt": "2026-12-26T20:00:00.000Z",
+      "tags": ["stellar", "pagos"]
+    },
+    {
+      "id": "fix4",
+      "title": "Fed minutes signal slower path for rate cuts; dollar firm vs emerging FX",
+      "summary": "Federal Reserve communication with knock-on effects for USD/MXN.",
+      "url": "https://www.federalreserve.gov/monetarypolicy.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-26T15:00:00.000Z",
+      "tags": ["fed", "macro"]
+    },
+    {
+      "id": "fix5",
+      "title": "USDC on/off-ramps expand compliance tooling for Mexico corridors",
+      "summary": "Stablecoin infrastructure notes for LATAM remittance operators.",
+      "url": "https://www.coindesk.com/",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-28T10:00:00.000Z",
+      "tags": ["stablecoins", "mexico"]
+    }
+  ]
+}

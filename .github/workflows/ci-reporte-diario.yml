@@ -1,0 +1,44 @@
+name: CI — reporte-diario
+
+on:
+  push:
+    paths:
+      - "tools/reporte-diario/**"
+      - ".github/workflows/ci-reporte-diario.yml"
+      - ".github/workflows/reporte-diario.yml"
+  pull_request:
+    paths:
+      - "tools/reporte-diario/**"
+      - ".github/workflows/ci-reporte-diario.yml"
+      - ".github/workflows/reporte-diario.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/reporte-diario
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: tools/reporte-diario/package-lock.json
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install deps
+        run: npm ci
+      - name: Typecheck
+        run: npm run build
+      - name: Test (copy lint + render)
+        run: npm test
+      - name: Sample generate (fixture)
+        run: >
+          npx tsx src/cli.ts generate
+          --fixture fixtures/sample-items.json
+          --out /tmp/reporte-diario-ci
+          --date 2026-12-28
+          --force-template
+      - name: Lint sample copy
+        run: npx tsx src/cli.ts lint-copy --dir /tmp/reporte-diario-ci/2026-12-28

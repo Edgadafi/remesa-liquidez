@@ -47,6 +47,15 @@ cd contracts/remesa-tia-stellar
 cargo test
 ```
 
+**Reporte diario fintech USD→MXN** (borradores; no publica a redes):
+
+```bash
+cd tools/reporte-diario && npm install && npm test
+npx tsx src/cli.ts generate --fixture fixtures/sample-items.json --out sample --date 2026-12-28 --force-template
+```
+
+Docs: [docs/reporte-diario/README.md](docs/reporte-diario/README.md). Schedule: `.github/workflows/reporte-diario.yml` (weekdays 18:00 UTC).
+
 ## Qué hay en v1.0.0
 
 ### Live en mainnet
@@ -217,6 +226,8 @@ remesa-liquidez/
 │   └── stellar/       # Stellar client stub
 ├── docs/
 │   └── dual-chain-decision.md     # kill/win criteria Solana vs Stellar
+├── tools/
+│   └── reporte-diario/ # Digest diario USD→MXN (drafts + Stories/MP4)
 ├── scripts/           # e2e:devnet · e2e:stellar:testnet · register merchants
 ├── tests/             # Anchor tests (mocha/chai)
 ├── migrations/        # initialize_config bootstrap
