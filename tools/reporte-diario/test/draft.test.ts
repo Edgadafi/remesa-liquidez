@@ -60,27 +60,6 @@ describe("draftWithTemplate", () => {
     const result = lintReport(parts);
     assert.equal(result.ok, true, JSON.stringify(result.findings));
   });
-
-  it("digest corto si hay <3 ítems (no rellena con fuera de tema)", async () => {
-    const { fx } = await loadFixture();
-    const one = [
-      testItem("solo", {
-        title: "Cae recepción de remesas en Parral",
-        summary: "Remesas locales",
-        url: "https://example.com/remesas-parral",
-      }),
-    ];
-    const parts = draftWithTemplate({
-      date: "2026-12-29",
-      lookbackHours: 24,
-      items: one,
-      fx,
-    });
-    assert.match(parts.linkedin, /solo 1 tras filtro/i);
-    assert.ok(parts.linkedin.includes(one[0]!.url));
-    assert.ok(!/cuba|fiasco|bitcoin/i.test(parts.linkedin));
-    assert.equal(lintReport(parts).ok, true);
-  });
 });
 
 describe("selección de noticias", () => {

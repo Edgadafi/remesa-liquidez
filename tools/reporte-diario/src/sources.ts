@@ -7,25 +7,41 @@ import { XMLParser } from "fast-xml-parser";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { newsItemHasBannedCopy } from "./copyLint.js";
-import {
-  filterRelevant,
-  optionalLlmRelevanceFilter,
-} from "./relevance.js";
+import { optionalLlmRelevanceFilter, rankRelevant } from "./relevance.js";
 import type { FxSnapshot, NewsItem } from "./types.js";
 
 const BITSO_URL = "https://api.bitso.com/v3/ticker/?book=usd_mxn";
 const FETCH_TIMEOUT_MS = 12_000;
+const MAX_CANDIDATES = 12;
 
-/** Feeds RSS públicos; todos pasan por scoreRelevance (sin bypass). */
-export const DEFAULT_FEEDS: Array<{
+interface Feed {
   source: string;
   url: string;
   tags: string[];
-}> = [
+}
+
+function googleNews(query: string, lang: "es" | "en" = "es"): string {
+  const locale =
+    lang === "es" ? "hl=es-419&gl=MX&ceid=MX:es-419" : "hl=en-US&gl=US&ceid=US:en";
+  return `https://news.google.com/rss/search?q=${encodeURIComponent(`${query} when:3d`)}&${locale}`;
+}
+
+/** Feeds RSS públicos. Todo ítem pasa por el filtro de relevancia. */
+export const DEFAULT_FEEDS: Feed[] = [
   {
     source: "Stellar",
     url: "https://stellar.org/blog/rss.xml",
     tags: ["stellar", "pagos"],
+  },
+  {
+    source: "Federal Reserve",
+    url: "https://www.federalreserve.gov/feeds/press_monetary.xml",
+    tags: ["fed", "macro"],
+  },
+  {
+    source: "Expansión",
+    url: "https://expansion.mx/rss/economia",
+    tags: ["mexico", "macro"],
   },
   {
     source: "CoinDesk",
@@ -33,19 +49,29 @@ export const DEFAULT_FEEDS: Array<{
     tags: ["crypto", "stablecoins"],
   },
   {
-    source: "BBC Business",
-    url: "https://feeds.bbci.co.uk/news/business/rss.xml",
-    tags: ["macro", "fed"],
-  },
-  {
     source: "Google News — remesas México",
-    url: "https://news.google.com/rss/search?q=remesas+M%C3%A9xico+OR+Banxico+OR+CNBV+OR+SPEI+when:3d&hl=es-419&gl=MX&ceid=MX:es-419",
+    url: googleNews('(remesas OR Banxico OR CNBV OR SPEI OR "ley fintech" OR "ley antilavado")'),
     tags: ["remesas", "mexico", "regulacion"],
   },
   {
     source: "Google News — USD MXN",
-    url: "https://news.google.com/rss/search?q=USD%2FMXN+OR+%22tipo+de+cambio%22+peso+d%C3%B3lar+when:3d&hl=es-419&gl=MX&ceid=MX:es-419",
+    url: googleNews('("peso mexicano" OR "USD/MXN" OR ("tipo de cambio" peso dólar))'),
     tags: ["fx", "mxn"],
+  },
+  {
+    source: "Google News — stablecoins, Fed y operadores",
+    url: googleNews(
+      '(stablecoins OR Bitso OR "Western Union" OR Remitly OR Intermex OR MoneyGram OR "Félix Pago" OR "minutas de la Reserva Federal" OR "tasas de la Reserva Federal")'
+    ),
+    tags: ["operadores", "stablecoins", "fed"],
+  },
+  {
+    source: "Google News — FinCEN y Stellar",
+    url: googleNews(
+      '(FinCEN OR "money transmitter" OR "Stellar payments" OR "payments on Stellar" OR "stablecoin on Stellar" OR "remittances to Mexico")',
+      "en"
+    ),
+    tags: ["regulacion", "stellar", "remesas"],
   },
 ];
 
@@ -55,7 +81,10 @@ export interface CollectResult {
   errors: string[];
 }
 
-export async function collectLive(lookbackHours: number): Promise<CollectResult> {
+export async function collectLive(
+  lookbackHours: number,
+  opts: { useLlm?: boolean } = {}
+): Promise<CollectResult> {
   const errors: string[] = [];
   const cutoff = Date.now() - lookbackHours * 3600_000;
 
@@ -87,18 +116,14 @@ export async function collectLive(lookbackHours: number): Promise<CollectResult>
     }
   }
 
-  rawItems.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
   const deduped = dedupe(rawItems);
-  let items = filterRelevant(deduped);
-  const droppedRel = deduped.length - items.length;
-  if (droppedRel > 0) {
-    console.warn(
-      `[reporte-diario] relevancia: descartados ${droppedRel} ítem(s) fuera de tema`
-    );
-  }
-  // LLM opcional: solo puede descartar borderline; sin key → no-op.
-  items = await optionalLlmRelevanceFilter(items);
-  return { items: items.slice(0, 12), fx, errors };
+  let items = rankRelevant(deduped);
+  console.log(
+    `[reporte-diario] relevancia: ${items.length} de ${deduped.length} ítem(s) conservados`
+  );
+  items = items.slice(0, MAX_CANDIDATES);
+  if (opts.useLlm !== false) items = await optionalLlmRelevanceFilter(items);
+  return { items, fx, errors };
 }
 
 export async function collectFromFixture(path: string): Promise<CollectResult> {
@@ -106,8 +131,8 @@ export async function collectFromFixture(path: string): Promise<CollectResult> {
     items: NewsItem[];
     fx: FxSnapshot | null;
   };
-  // Mismos filtros que live: copy ban + relevancia (sin LLM en fixture/tests).
-  const items = filterRelevant(
+  // Mismos filtros deterministas que en vivo; sin llamadas al LLM.
+  const items = rankRelevant(
     (raw.items ?? []).filter((it) => !newsItemHasBannedCopy(it))
   );
   return { items, fx: raw.fx ?? null, errors: [] };
@@ -145,14 +170,17 @@ export async function fetchFxBitso(): Promise<FxSnapshot> {
   };
 }
 
-async function fetchRssFeed(feed: {
-  source: string;
-  url: string;
-  tags: string[];
-}): Promise<NewsItem[]> {
-  const res = await fetchWithTimeout(feed.url, {
-    headers: { Accept: "application/rss+xml, application/xml, text/xml, */*" },
-  });
+async function fetchRssFeed(feed: Feed): Promise<NewsItem[]> {
+  const get = () =>
+    fetchWithTimeout(feed.url, {
+      headers: { Accept: "application/rss+xml, application/xml, text/xml, */*" },
+    });
+  let res = await get();
+  if (res.status === 429) {
+    // Google News limita ráfagas; un solo reintento con espera aleatoria.
+    await new Promise((r) => setTimeout(r, 2000 + Math.random() * 4000));
+    res = await get();
+  }
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const xml = await res.text();
   return parseRss(xml, feed);
@@ -160,7 +188,7 @@ async function fetchRssFeed(feed: {
 
 export function parseRss(
   xml: string,
-  feed: { source: string; url: string; tags: string[] }
+  feed: Feed
 ): NewsItem[] {
   const parser = new XMLParser({
     ignoreAttributes: false,
@@ -189,6 +217,18 @@ export function parseRss(
     );
     if (!title || !link || !publishedAt) continue;
     const id = createHash("sha256").update(`${feed.source}|${link}`).digest("hex").slice(0, 16);
+    const publisher = stripHtml(textOf(e.source));
+    const publisherUrl =
+      e.source && typeof e.source === "object"
+        ? String((e.source as Record<string, unknown>)["@_url"] ?? "")
+        : "";
+    const categories = [
+      ...new Set(
+        (Array.isArray(e.category) ? e.category : [e.category])
+          .map((c: unknown) => stripHtml(textOf(c)))
+          .filter(Boolean)
+      ),
+    ];
     items.push({
       id,
       title: stripHtml(title),
@@ -197,6 +237,9 @@ export function parseRss(
       source: feed.source,
       publishedAt,
       tags: [...feed.tags],
+      ...(publisher ? { publisher } : {}),
+      ...(publisherUrl ? { publisherUrl } : {}),
+      ...(categories.length ? { categories } : {}),
     });
   }
   return items;

@@ -10,6 +10,7 @@ import {
   newsItemHasBannedCopy,
 } from "./copyLint.js";
 import { formatMxDate } from "./dates.js";
+import { MIN_ITEMS } from "./relevance.js";
 import type { FxSnapshot, NewsItem, ReportDraft, StoryCard } from "./types.js";
 
 const SYSTEM_PROMPT = `Eres editor de un reporte diario fintech USD→MXN para operadores del corredor EE. UU.–México.
@@ -45,7 +46,8 @@ export async function draftReport(input: {
     xPost: string;
   };
 
-  if (!input.forceTemplate && process.env.OPENAI_API_KEY) {
+  // Con pocas noticias se usa la plantilla para que el LLM no rellene.
+  if (!input.forceTemplate && process.env.OPENAI_API_KEY && selected.length >= MIN_ITEMS) {
     try {
       parts = await draftWithLlm({
         date: input.date,
@@ -114,16 +116,12 @@ export function draftWithTemplate(input: {
       ? `FX de referencia (Bitso, live): ${fxLine}`
       : `FX de referencia: sin lectura live en esta corrida.`,
     ``,
-    input.items.length === 0
-      ? `Sin titulares relevantes en las últimas ${input.lookbackHours} h tras el filtro de tema (FX/remesas/regulación/stablecoins México/Stellar). Digest corto: solo FX + contexto.`
-      : input.items.length < 3
-        ? `Señales relevantes (solo ${input.items.length} tras filtro de tema; no se rellenó con fuera de tema):`
-        : `Señales de las últimas ${input.lookbackHours} h relevantes para operadores del corredor:`,
+    input.items.length < MIN_ITEMS
+      ? `Edición breve. ${shortNote(input.items.length, input.lookbackHours)}`
+      : `Señales de las últimas ${input.lookbackHours} h relevantes para operadores del corredor:`,
     ...(bullets.length
       ? bullets
-      : [
-          `• Ningún titular pasó el filtro de relevancia; revisar fuentes manualmente antes de publicar.`,
-        ]),
+      : [`• Revisar fuentes manualmente antes de publicar.`]),
     ``,
     `Contexto TIA: prototipo en testnet (holatia.app) — compara y cotiza rutas USD→MXN; no ejecuta pagos ni custodia fondos.`,
     ``,
@@ -135,11 +133,9 @@ export function draftWithTemplate(input: {
     fxLine ? `FX Bitso: \`${fxLine}\`` : `FX: n/d esta corrida`,
     ``,
     ...input.items.slice(0, 5).map((it) => `• ${it.title}\n  ${it.url}`),
-    input.items.length === 0
-      ? `• Sin titulares relevantes tras filtro de tema; digest corto.`
-      : input.items.length < 3
-        ? `• _Solo ${input.items.length} ítem(s) relevantes; no se rellenó con fuera de tema._`
-        : ``,
+    input.items.length < MIN_ITEMS
+      ? `_${shortNote(input.items.length, input.lookbackHours)}_`
+      : ``,
     ``,
     `_Borrador — no publicado automáticamente._`,
   ]
@@ -156,6 +152,12 @@ export function draftWithTemplate(input: {
   const xPost = trimTo(xBase, 280);
 
   return { linkedin, telegram, stories, prospect, xPost };
+}
+
+function shortNote(n: number, hours: number): string {
+  if (n === 0) return `Sin noticias relevantes para el corredor en las últimas ${hours} h.`;
+  const what = n === 1 ? "Solo 1 noticia relevante" : `Solo ${n} noticias relevantes`;
+  return `${what} para el corredor en las últimas ${hours} h.`;
 }
 
 function buildStories(
@@ -186,7 +188,7 @@ function buildStories(
 
   while (cards.length < 3) {
     cards.push({
-      text: "Sin titular adicional en la ventana; verificar fuentes antes de publicar.",
+      text: "Sin más noticias relevantes en la ventana; verificar fuentes antes de publicar.",
       sourceLine: "TIA · digest",
       sourceUrl: "https://holatia.app",
     });

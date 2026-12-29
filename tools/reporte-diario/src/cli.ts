@@ -51,10 +51,12 @@ async function cmdGenerate(args: Record<string, string | boolean>): Promise<void
 
   console.log(`[reporte-diario] fecha=${date} lookback=${lookback}h out=${outDir}`);
 
+  const forceTemplate =
+    args["force-template"] === true || args["force-template"] === "true";
   const collected =
     typeof args.fixture === "string" && args.fixture
       ? await collectFromFixture(path.resolve(String(args.fixture)))
-      : await collectLive(lookback);
+      : await collectLive(lookback, { useLlm: !forceTemplate });
 
   for (const e of collected.errors) {
     console.warn(`[reporte-diario] aviso: ${e}`);
@@ -68,7 +70,7 @@ async function cmdGenerate(args: Record<string, string | boolean>): Promise<void
     lookbackHours: lookback,
     items: collected.items,
     fx: collected.fx,
-    forceTemplate: args["force-template"] === true || args["force-template"] === "true",
+    forceTemplate,
   });
 
   await writeReportTexts(draft, outDir);
@@ -171,7 +173,7 @@ function printHelp(): void {
   tsx src/cli.ts lint-copy --dir reporte-diario/YYYY-MM-DD
 
 Variables opcionales:
-  OPENAI_API_KEY   — redacción LLM (si falta → plantilla)
+  OPENAI_API_KEY   — filtro de relevancia y redacción LLM (si falta → reglas + plantilla)
   OPENAI_BASE_URL  — default https://api.openai.com/v1
   OPENAI_MODEL     — default gpt-4o-mini
   GITHUB_TOKEN + GITHUB_REPOSITORY — solo si --create-issue

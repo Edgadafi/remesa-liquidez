@@ -8,6 +8,11 @@ export interface NewsItem {
   source: string;
   publishedAt: string; // ISO
   tags: string[];
+  /** Medio original cuando el feed es un agregador (Google News). */
+  publisher?: string;
+  publisherUrl?: string;
+  /** Secciones declaradas en el RSS (p. ej. "Opinión"). */
+  categories?: string[];
 }
 
 export interface FxSnapshot {

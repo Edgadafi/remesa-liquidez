@@ -30,6 +30,19 @@ describe("parseRss", () => {
     assert.equal(items[0]!.url, "https://example.com/a");
     assert.ok(items[0]!.publishedAt.startsWith("2026-12-27"));
   });
+
+  it("lee el medio original y las categorías", () => {
+    const xml = `<rss><channel><item>
+  <title>Titular - Medio</title><link>https://news.google.com/rss/articles/x</link>
+  <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+  <category>Opinión</category><category>Opinión</category>
+  <source url="https://medio.mx">Medio</source>
+</item></channel></rss>`;
+    const [item] = parseRss(xml, { source: "Test", url: "", tags: [] });
+    assert.equal(item!.publisher, "Medio");
+    assert.equal(item!.publisherUrl, "https://medio.mx");
+    assert.deepEqual(item!.categories, ["Opinión"]);
+  });
 });
 
 describe("filtro de tokens prohibidos al recolectar", () => {
@@ -104,7 +117,7 @@ describe("filtro de tokens prohibidos al recolectar", () => {
         ? new Response("{}", { status: 503 })
         : new Response(xml, { status: 200 })
     );
-    const result = await collectLive(24);
+    const result = await collectLive(24, { useLlm: false });
     assert.deepEqual(
       [...new Set(result.items.map((i) => i.url))],
       ["https://example.com/ok"]
