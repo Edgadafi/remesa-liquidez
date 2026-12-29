@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- **Reporte diario:** filtra en selección los ítems cuyo titular/snippet contiene tokens prohibidos (`piloto`, `gratis`, `0%`, `cupos`, …) para que la corrida diaria no falle; copy lint final se mantiene. Regla `0%` solo matchea literal standalone (no `2.0%` / `10%` / `0.5%`). Sample `tools/reporte-diario/sample/` regenerado con Bitso + RSS reales; fixture de tests renombrado a `fictional-test-items.json` (Example Wire).
+- **Reporte diario:** descarta al seleccionar las noticias con términos prohibidos (`piloto`, `gratis`, `0%`, `cupos`, …) para que la corrida diaria siga generando borrador; el copy lint final se mantiene. La regla `0%` ya no marca `2.0%`, `10%` ni `0.5%`. El ejemplo y el fixture usan datos reales capturados el 2026-12-29.
 
 ### Added
 

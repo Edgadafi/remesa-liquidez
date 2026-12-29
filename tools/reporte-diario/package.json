@@ -13,7 +13,7 @@
     "generate": "tsx src/cli.ts generate",
     "lint:copy": "tsx src/cli.ts lint-copy",
     "test": "node --import tsx --test 'test/**/*.test.ts'",
-    "sample": "tsx src/cli.ts generate --fixture fixtures/fictional-test-items.json --out /tmp/reporte-diario-fixture-sample --date 2026-12-28 --force-template"
+    "sample": "tsx src/cli.ts generate --fixture fixtures/live-snapshot-2026-12-29.json --out ../../reporte-diario --date 2026-12-29 --force-template"
   },
   "dependencies": {
     "fast-xml-parser": "^5.12.2",

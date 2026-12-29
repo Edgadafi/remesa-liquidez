@@ -3,7 +3,12 @@
  * LLM opcional vía OPENAI_API_KEY; si falta o falla → plantilla determinista.
  */
 
-import { assertCopyClean, countWords, newsItemHasBannedCopy } from "./copyLint.js";
+import {
+  assertCopyClean,
+  countWords,
+  lintReport,
+  newsItemHasBannedCopy,
+} from "./copyLint.js";
 import { formatMxDate } from "./dates.js";
 import type { FxSnapshot, NewsItem, ReportDraft, StoryCard } from "./types.js";
 
@@ -30,7 +35,7 @@ export async function draftReport(input: {
   fx: FxSnapshot | null;
   forceTemplate?: boolean;
 }): Promise<ReportDraft> {
-  const selected = pickItems(input.items, 5);
+  const selected = pickItems(input.items, 5, input);
   let draftedBy: "template" | "llm" = "template";
   let parts: {
     linkedin: string;
@@ -279,19 +284,36 @@ function ensureStorySources(
 }
 
 /**
- * Selecciona hasta `n` ítems, descartando titulares/snippets con tokens
- * prohibidos (piloto, gratis, 0%, cupos, …) para que la corrida diaria
- * siga produciendo borrador. El copy lint final sigue como safety net.
+ * Selecciona hasta `n` ítems y descarta los que contienen tokens prohibidos
+ * (piloto, gratis, 0%, cupos, …) para que la corrida diaria siga produciendo
+ * borrador. Con `context`, además prueba cada candidato dentro de la plantilla
+ * para atrapar coincidencias que cruzan campos. El lint final se mantiene.
  */
-export function pickItems(items: NewsItem[], n: number): NewsItem[] {
-  const clean = items.filter((it) => !newsItemHasBannedCopy(it));
-  const dropped = items.length - clean.length;
+export function pickItems(
+  items: NewsItem[],
+  n: number,
+  context?: { date: string; lookbackHours: number; fx: FxSnapshot | null }
+): NewsItem[] {
+  const picked: NewsItem[] = [];
+  let dropped = 0;
+  for (const item of items) {
+    if (picked.length >= n) break;
+    const banned =
+      newsItemHasBannedCopy(item) ||
+      (context !== undefined &&
+        !lintReport(draftWithTemplate({ ...context, items: [...picked, item] })).ok);
+    if (banned) {
+      dropped++;
+      continue;
+    }
+    picked.push(item);
+  }
   if (dropped > 0) {
     console.warn(
-      `[reporte-diario] descartados ${dropped} ítem(s) por tokens prohibidos en titular/snippet`
+      `[reporte-diario] descartados ${dropped} ítem(s) por tokens prohibidos`
     );
   }
-  return clean.slice(0, n);
+  return picked;
 }
 
 function formatFx(fx: FxSnapshot | null): string | null {

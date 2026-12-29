@@ -1,7 +1,9 @@
-# Reporte diario 2026-12-29 (live sample)
+# Reporte diario 2026-12-29
 
-Borradores generados con **fuentes reales**: FX Bitso live + RSS públicos
-(Google News / CoinDesk / etc.). Ver `meta.json` para URLs y timestamps.
+Ejemplo generado con datos reales capturados el 2026-12-29: tipo de cambio de Bitso y
+titulares de RSS públicos con sus enlaces originales. La entrada es
+`fixtures/live-snapshot-2026-12-29.json`, un subconjunto de las noticias de ese día.
+Para regenerarlo: `npm run sample`.
 
 | Archivo | Uso |
 |---------|-----|
@@ -14,5 +16,3 @@ Borradores generados con **fuentes reales**: FX Bitso live + RSS públicos
 | `meta.json` | Fuentes y FX usados |
 
 **No publicar automáticamente.** Revisar copy lint y cifras antes de pegar en redes.
-
-Para tests offline usa `fixtures/fictional-test-items.json` (Example Wire; **no** es un digest real).

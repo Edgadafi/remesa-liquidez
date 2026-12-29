@@ -1,20 +1,20 @@
 ## Story 1
 
-USD/MXN Bitso last 19.876 · bid 19.873 / ask 19.874.
+USD/MXN Bitso last 19.868 · bid 19.868 / ask 19.869.
 
 Fuente: Bitso · 29 dic
 https://api.bitso.com/v3/ticker/?book=usd_mxn
 
 ## Story 2
 
-Tipo de cambio se estabiliza en contexto de debilidad global del dólar - Diario Estrategia
+Cae recepción de remesas en Parral; suman más de 56 millones de dólares en 2026 - El Sol de México
 
-Fuente: Google News — USD MXN · 29 dic
-https://news.google.com/rss/articles/CBMitgFBVV95cUxNNjh4S3hta2Z6LVlhZnBCTlF5VFFhNTNxNjhiWHB1TFFWYWtsc3AwZHltM1o3MTBVQkRnTUF3aTRaZTZlVFIxYllFTVdlTlVJbTRMVm1pUENRb1BYY25pYktnWkNBZUVmZGV3VVlRV0FpUUtySWlfWGJZQjhFRW9xbThsQU5HcDFaYzdjNnhJZy1RaUN4T2Z3bkp6VFM0NEVvQ3d3amR5UXFXalZncm12SE96TEkxdw?oc=5
+Fuente: Google News — remesas México · 29 dic
+https://news.google.com/rss/articles/CBMiyAFBVV95cUxPd01Ua1dWSGlmZnFrQ1dpb3ZaampIa1hMSElhWkJwWmZYWmNzTFd1U2pBUEpvMENMQUNJX19kZDFxWE9VMlRraXhHbG02Qm5fWmd4Zm9ZZlV1QUxRUm9xTGgta1hscDYtVmVIbTh6RkJfMHUxOVJ1eXIzMGZlZ1NZYnQ5TEJFYkVZUDlqQU83OW9IUmxwR0JrMHFQeWozT2I0MDM5T3RmMzIzdlp1Y3BIbElqYkx2SHpOT21nOFE2cktPYUh0Qno1dA?oc=5
 
 ## Story 3
 
-Hoy Cuba, ¿mañana quién? - La Crónica de Hoy
+Profeco exhibe diferencias en remesas, combustibles y canasta básica - Diario Marca | La historia de Oaxaca
 
 Fuente: Google News — remesas México · 29 dic
-https://news.google.com/rss/articles/CBMid0FVX3lxTFBubF9tTFhycXI1Sk5LNXhmSnZtM19mdlJCV192RDFuN0pjWHl1Mk56OVRMMEtDYVcxVjlOY2Qxa0h1VExaamdTY2Z6eXZEbTlNQ1VPQ3VuSGRDUnhfdkxHSkJaZWlvOHVNdW81VmNyb1ZlcnFleFlz?oc=5
+https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNGtpNjZlU2RLR2FhTWt6SUN5QjhMV1FEMEVsS0lPb0pLb1ZfZ2xOMHlPRzBCcURULUExdUdMUEZMUFQ4YUQtZWZaemo0Q0xzNVZJZnJFSURxTzNFamJUTV9GNWNlaW9qNi1ybm9NX0NsOWZDcHpfdXRtUVFEaWZGSEh6UU9UQTlka2tzSzdkQ2Fub0c4azI4QW4xN1BQUEUxa0tvVlh0Zl9JXzA?oc=5

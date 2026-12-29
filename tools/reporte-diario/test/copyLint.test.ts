@@ -33,9 +33,13 @@ describe("copyLint forbidden tokens", () => {
   });
 
   it("0% solo matchea literal standalone (no 2.0%, 10%, 20%, 0.5%)", () => {
-    assert.ok(lintText("spread 0%").some((f) => f.rule === "no-cero-porciento"));
-    assert.ok(lintText("comisión 0 %").some((f) => f.rule === "no-cero-porciento"));
-    for (const ok of ["sube 2.0%", "inflación 10%", "baja 20%", "margen 0.5%", "cambio +1.0%"]) {
+    for (const bad of ["0%", "spread 0%", "comisión (0%)", "comisión: 0%.", "comisión 0 %", "de 2.0% a 0%"]) {
+      assert.ok(
+        lintText(bad).some((f) => f.rule === "no-cero-porciento"),
+        `debería marcar 0%: ${bad}`
+      );
+    }
+    for (const ok of ["sube 2.0%", "sube 2,0%", "inflación 10%", "baja 20%", "margen 0.5%", "cambio +1.0%", "100%", "0.0%"]) {
       const f = lintText(ok).filter((x) => x.rule === "no-cero-porciento");
       assert.equal(f.length, 0, `no debería marcar 0%: ${ok}`);
     }
@@ -106,7 +110,7 @@ describe("copyLint forbidden tokens", () => {
 describe("newsItemHasBannedCopy", () => {
   it("marca titulares con piloto/gratis/cupos/0%", () => {
     assert.equal(
-      newsItemHasBannedCopy({ title: "Banxico lanza piloto de SPEI", summary: "" }),
+      newsItemHasBannedCopy({ title: "Lanzan piloto de pagos", summary: "" }),
       true
     );
     assert.equal(newsItemHasBannedCopy({ title: "Cuenta gratis para fintechs", summary: "" }), true);

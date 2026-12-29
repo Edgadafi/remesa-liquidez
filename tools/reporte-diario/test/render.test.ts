@@ -33,9 +33,9 @@ describe("render stories", () => {
       const file = path.join(dir, "story-1.png");
       await renderStoryPng(
         {
-          text: "Banxico mantiene tasa; mercado ajusta el peso.",
-          sourceLine: "Banxico · 27 dic",
-          sourceUrl: "https://www.banxico.org.mx/",
+          text: "Titular de prueba sobre el peso.",
+          sourceLine: "Fuente de prueba · 27 dic",
+          sourceUrl: "https://example.com/0",
         },
         file
       );
@@ -69,13 +69,13 @@ describe("render stories", () => {
           sourceUrl: "https://example.com/1",
         },
         {
-          text: "CNBV actualiza criterios de supervisión.",
-          sourceLine: "CNBV · 27 dic",
+          text: "Segundo titular de prueba.",
+          sourceLine: "Fuente de prueba · 27 dic",
           sourceUrl: "https://example.com/2",
         },
         {
-          text: "Stellar: actualizaciones de pagos cross-border.",
-          sourceLine: "Stellar · 26 dic",
+          text: "Tercer titular de prueba.",
+          sourceLine: "Fuente de prueba · 26 dic",
           sourceUrl: "https://example.com/3",
         },
       ] as const;

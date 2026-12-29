@@ -33,23 +33,14 @@ jobs:
         run: npm run build
       - name: Test (copy lint + render)
         run: npm test
-      - name: Sample generate (fictional fixture)
+      - name: Sample generate (recorded snapshot)
         run: >
           npx tsx src/cli.ts generate
-          --fixture fixtures/fictional-test-items.json
+          --fixture fixtures/live-snapshot-2026-12-29.json
           --out /tmp/reporte-diario-ci
-          --date 2026-12-28
+          --date 2026-12-29
           --force-template
       - name: Lint sample copy
-        run: npx tsx src/cli.ts lint-copy --dir /tmp/reporte-diario-ci/2026-12-28
-      - name: Assert banned news filtered from fixture
-        run: >
-          npx tsx -e "
-          import { collectFromFixture } from './src/sources.ts';
-          const r = await collectFromFixture('fixtures/fictional-test-items.json');
-          if (r.items.some((i) => /piloto/i.test(i.title))) {
-            console.error('banned item leaked');
-            process.exit(1);
-          }
-          console.log('filtered ok', r.items.length);
-          "
+        run: npx tsx src/cli.ts lint-copy --dir /tmp/reporte-diario-ci/2026-12-29
+      - name: Lint committed sample
+        run: npx tsx src/cli.ts lint-copy --dir sample/2026-12-29
