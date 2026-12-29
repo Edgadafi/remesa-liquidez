@@ -1,9 +1,9 @@
 # Reporte diario 2026-12-29
 
-Ejemplo generado con datos reales capturados el 2026-12-29: tipo de cambio de Bitso y
-titulares de RSS públicos con sus enlaces originales. La entrada es
-`fixtures/live-snapshot-2026-12-29.json`, un subconjunto de las noticias de ese día.
-Para regenerarlo: `npm run sample`.
+Ejemplo generado con datos reales capturados el 2026-12-29 (Bitso + RSS),
+filtrados por relevancia de corredor USD→MXN. Entrada:
+`fixtures/live-snapshot-2026-12-29.json`. Ver también
+`fixtures/relevance-examples.json` (on/off-topic). Regenerar: `npm run sample`.
 
 | Archivo | Uso |
 |---------|-----|

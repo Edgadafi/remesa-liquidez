@@ -2,37 +2,37 @@
   "date": "2026-12-29",
   "timezone": "America/Mexico_City",
   "lookbackHours": 24,
-  "generatedAt": "2026-12-29T12:17:23.536Z",
+  "generatedAt": "2026-12-29T12:29:21.954Z",
   "draftedBy": "template",
   "fx": {
     "pair": "USD/MXN",
-    "last": 19.868,
-    "bid": 19.868,
-    "ask": 19.869,
-    "change24": -0.114,
+    "last": 19.855,
+    "bid": 19.857,
+    "ask": 19.86,
+    "change24": -0.084,
     "source": "Bitso",
     "sourceUrl": "https://api.bitso.com/v3/ticker/?book=usd_mxn",
-    "fetchedAt": "2026-12-29T12:16:35.921Z",
+    "fetchedAt": "2026-12-29T12:27:24.868Z",
     "isLive": true
   },
   "items": [
+    {
+      "title": "tipo de cambio del dólar en México hoy 29 de diciembre avanza 0.06% y Banxico fija referencia en 19.9152 pesos - La Tribuna (México)",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQR2tzQ0NOVmFBM2Z0QmlPX21mQW56aXN5emtENFlmVVpVUVBTYkhyRF9qelZ3LUxGMTlDZkNNV2NTbDJJVnc1djBuV0hoTXlHRTZQQVJJMTY1Y0dSaUZpSFhRQUo1dnI0VVR4ZGJFSHJOV0lmR0N4SVFrc1Jpd1NGOWw2NkZJY3BIQmxock1MdXdjcDdUUGVjR2wzYS1pLVhheVJOdTNjVHF4clpUZVgwaVhnM1VWT2VqUUdOMXg4SEpzTVFaNnE2UUJQRUw2c0JMbkhVMlhqbG5nN2phV0lZ?oc=5",
+      "source": "Google News — USD MXN",
+      "publishedAt": "2026-12-29T12:13:58.000Z"
+    },
+    {
+      "title": "Tipo de cambio se estabiliza en contexto de debilidad global del dólar - Diario Estrategia",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNjh4S3hta2Z6LVlhZnBCTlF5VFFhNTNxNjhiWHB1TFFWYWtsc3AwZHltM1o3MTBVQkRnTUF3aTRaZTZlVFIxYllFTVdlTlVJbTRMVm1pUENRb1BYY25pYktnWkNBZUVmZGV3VVlRV0FpUUtySWlfWGJZQjhFRW9xbThsQU5HcDFaYzdjNnhJZy1RaUN4T2Z3bkp6VFM0NEVvQ3d3amR5UXFXalZncm12SE96TEkxdw?oc=5",
+      "source": "Google News — USD MXN",
+      "publishedAt": "2026-12-29T12:08:50.000Z"
+    },
     {
       "title": "Cae recepción de remesas en Parral; suman más de 56 millones de dólares en 2026 - El Sol de México",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPd01Ua1dWSGlmZnFrQ1dpb3ZaampIa1hMSElhWkJwWmZYWmNzTFd1U2pBUEpvMENMQUNJX19kZDFxWE9VMlRraXhHbG02Qm5fWmd4Zm9ZZlV1QUxRUm9xTGgta1hscDYtVmVIbTh6RkJfMHUxOVJ1eXIzMGZlZ1NZYnQ5TEJFYkVZUDlqQU83OW9IUmxwR0JrMHFQeWozT2I0MDM5T3RmMzIzdlp1Y3BIbElqYkx2SHpOT21nOFE2cktPYUh0Qno1dA?oc=5",
       "source": "Google News — remesas México",
       "publishedAt": "2026-12-29T11:09:24.000Z"
-    },
-    {
-      "title": "Profeco exhibe diferencias en remesas, combustibles y canasta básica - Diario Marca | La historia de Oaxaca",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNGtpNjZlU2RLR2FhTWt6SUN5QjhMV1FEMEVsS0lPb0pLb1ZfZ2xOMHlPRzBCcURULUExdUdMUEZMUFQ4YUQtZWZaemo0Q0xzNVZJZnJFSURxTzNFamJUTV9GNWNlaW9qNi1ybm9NX0NsOWZDcHpfdXRtUVFEaWZGSEh6UU9UQTlka2tzSzdkQ2Fub0c4azI4QW4xN1BQUEUxa0tvVlh0Zl9JXzA?oc=5",
-      "source": "Google News — remesas México",
-      "publishedAt": "2026-12-29T11:01:00.000Z"
-    },
-    {
-      "title": "REMESAS IMPULSAN EL DESARROLLO LOCAL EN EL ESTADO DE MÉXICO - Diario Puntual",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNERhTFZDcjJlZDFFVUc2bUxwLXJFZU91cGZVVEJySVpVTEpPMUM2QlVxWjR2Q09VMGxqODhoNnY2T2NoTVVpZDA5Z3FtMmRkNmE3N1oza0RqWnp3cGRjYUlwQVZYMkZUdmtTcWZncUFnLVI3UHpHVHc2Smt6Z2JMUkNLQm5rNVgyUldxNzZOMF9uLUdI?oc=5",
-      "source": "Google News — remesas México",
-      "publishedAt": "2026-12-29T01:13:17.000Z"
     },
     {
       "title": "Cómo enviar remesas a personas sin cuenta bancaria en México - LJA.MX",
@@ -41,27 +41,27 @@
       "publishedAt": "2026-12-29T00:27:08.000Z"
     },
     {
-      "title": "USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin",
-      "url": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-29T11:15:28.000Z"
+      "title": "Peso Mexicano Vuelve a Retroceder: ¿Cómo Está el Tipo de Cambio con el Dólar? - N+",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNcFlFajF3cGpnNWc2NGplWGtxYUt6Ymk1Zl9SaW03TVVCYUdPLTBnanNHR0FRWS1mODRrQWFBbjQzSW56TF9HQWJFNms0QUtPV013Y21MamQwUEZHT05lOW5qdlNSbkRpOXQxN19zSGlPRUtpNkhCQkM5Q18zTEVrQ2xYRGZIUDBTaFB2M0FQbHdEc004WE9wQWFHMm5Ublo4N2dVNG9YTERRcmtxa0lLYXBxV3BFZUVRQTR1Z2UyMnpjZVhIc3pHVktaeFM?oc=5",
+      "source": "Google News — USD MXN",
+      "publishedAt": "2026-12-29T06:41:05.000Z"
     }
   ],
   "stories": [
     {
-      "text": "USD/MXN Bitso last 19.868 · bid 19.868 / ask 19.869.",
+      "text": "USD/MXN Bitso last 19.855 · bid 19.857 / ask 19.860.",
       "sourceLine": "Bitso · 29 dic",
       "sourceUrl": "https://api.bitso.com/v3/ticker/?book=usd_mxn"
     },
     {
-      "text": "Cae recepción de remesas en Parral; suman más de 56 millones de dólares en 2026 - El Sol de México",
-      "sourceLine": "Google News — remesas México · 29 dic",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPd01Ua1dWSGlmZnFrQ1dpb3ZaampIa1hMSElhWkJwWmZYWmNzTFd1U2pBUEpvMENMQUNJX19kZDFxWE9VMlRraXhHbG02Qm5fWmd4Zm9ZZlV1QUxRUm9xTGgta1hscDYtVmVIbTh6RkJfMHUxOVJ1eXIzMGZlZ1NZYnQ5TEJFYkVZUDlqQU83OW9IUmxwR0JrMHFQeWozT2I0MDM5T3RmMzIzdlp1Y3BIbElqYkx2SHpOT21nOFE2cktPYUh0Qno1dA?oc=5"
+      "text": "tipo de cambio del dólar en México hoy 29 de diciembre avanza 0.06% y Banxico fija referencia en 19.9152 pesos - La Tribuna (México)",
+      "sourceLine": "Google News — USD MXN · 29 dic",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQR2tzQ0NOVmFBM2Z0QmlPX21mQW56aXN5emtENFlmVVpVUVBTYkhyRF9qelZ3LUxGMTlDZkNNV2NTbDJJVnc1djBuV0hoTXlHRTZQQVJJMTY1Y0dSaUZpSFhRQUo1dnI0VVR4ZGJFSHJOV0lmR0N4SVFrc1Jpd1NGOWw2NkZJY3BIQmxock1MdXdjcDdUUGVjR2wzYS1pLVhheVJOdTNjVHF4clpUZVgwaVhnM1VWT2VqUUdOMXg4SEpzTVFaNnE2UUJQRUw2c0JMbkhVMlhqbG5nN2phV0lZ?oc=5"
     },
     {
-      "text": "Profeco exhibe diferencias en remesas, combustibles y canasta básica - Diario Marca | La historia de Oaxaca",
-      "sourceLine": "Google News — remesas México · 29 dic",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNGtpNjZlU2RLR2FhTWt6SUN5QjhMV1FEMEVsS0lPb0pLb1ZfZ2xOMHlPRzBCcURULUExdUdMUEZMUFQ4YUQtZWZaemo0Q0xzNVZJZnJFSURxTzNFamJUTV9GNWNlaW9qNi1ybm9NX0NsOWZDcHpfdXRtUVFEaWZGSEh6UU9UQTlka2tzSzdkQ2Fub0c4azI4QW4xN1BQUEUxa0tvVlh0Zl9JXzA?oc=5"
+      "text": "Tipo de cambio se estabiliza en contexto de debilidad global del dólar - Diario Estrategia",
+      "sourceLine": "Google News — USD MXN · 29 dic",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNjh4S3hta2Z6LVlhZnBCTlF5VFFhNTNxNjhiWHB1TFFWYWtsc3AwZHltM1o3MTBVQkRnTUF3aTRaZTZlVFIxYllFTVdlTlVJbTRMVm1pUENRb1BYY25pYktnWkNBZUVmZGV3VVlRV0FpUUtySWlfWGJZQjhFRW9xbThsQU5HcDFaYzdjNnhJZy1RaUN4T2Z3bkp6VFM0NEVvQ3d3amR5UXFXalZncm12SE96TEkxdw?oc=5"
     }
   ],
   "note": "Borrador únicamente. No se publica a redes ni se envían mensajes."

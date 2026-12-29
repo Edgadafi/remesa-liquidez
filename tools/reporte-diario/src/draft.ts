@@ -114,11 +114,15 @@ export function draftWithTemplate(input: {
       ? `FX de referencia (Bitso, live): ${fxLine}`
       : `FX de referencia: sin lectura live en esta corrida.`,
     ``,
-    `Señales de las últimas ${input.lookbackHours} h relevantes para operadores del corredor:`,
+    input.items.length === 0
+      ? `Sin titulares relevantes en las últimas ${input.lookbackHours} h tras el filtro de tema (FX/remesas/regulación/stablecoins México/Stellar). Digest corto: solo FX + contexto.`
+      : input.items.length < 3
+        ? `Señales relevantes (solo ${input.items.length} tras filtro de tema; no se rellenó con fuera de tema):`
+        : `Señales de las últimas ${input.lookbackHours} h relevantes para operadores del corredor:`,
     ...(bullets.length
       ? bullets
       : [
-          `• Sin ítems RSS dentro de la ventana; revisar fuentes manualmente antes de publicar.`,
+          `• Ningún titular pasó el filtro de relevancia; revisar fuentes manualmente antes de publicar.`,
         ]),
     ``,
     `Contexto TIA: prototipo en testnet (holatia.app) — compara y cotiza rutas USD→MXN; no ejecuta pagos ni custodia fondos.`,
@@ -131,7 +135,11 @@ export function draftWithTemplate(input: {
     fxLine ? `FX Bitso: \`${fxLine}\`` : `FX: n/d esta corrida`,
     ``,
     ...input.items.slice(0, 5).map((it) => `• ${it.title}\n  ${it.url}`),
-    input.items.length === 0 ? `• Sin titulares en ventana; digest vacío.` : ``,
+    input.items.length === 0
+      ? `• Sin titulares relevantes tras filtro de tema; digest corto.`
+      : input.items.length < 3
+        ? `• _Solo ${input.items.length} ítem(s) relevantes; no se rellenó con fuera de tema._`
+        : ``,
     ``,
     `_Borrador — no publicado automáticamente._`,
   ]

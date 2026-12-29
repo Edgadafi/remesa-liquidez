@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- **Reporte diario relevancia:** filtro puntuado (`src/relevance.ts`) conserva solo FX/remesas/regulación/stablecoins México/Stellar; descarta opinión (p. ej. Cuba), deportes, entretenimiento y chatter crypto. Digest corto si &lt;3 ítems (sin rellenar). Tests con ejemplos reales on/off-topic.
 - **Reporte diario:** descarta al seleccionar las noticias con términos prohibidos (`piloto`, `gratis`, `0%`, `cupos`, …) para que la corrida diaria siga generando borrador; el copy lint final se mantiene. La regla `0%` ya no marca `2.0%`, `10%` ni `0.5%`. El ejemplo y el fixture usan datos reales capturados el 2026-12-29.
 
 ### Added

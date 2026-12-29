@@ -7,24 +7,25 @@ import { XMLParser } from "fast-xml-parser";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { newsItemHasBannedCopy } from "./copyLint.js";
+import {
+  filterRelevant,
+  optionalLlmRelevanceFilter,
+} from "./relevance.js";
 import type { FxSnapshot, NewsItem } from "./types.js";
 
 const BITSO_URL = "https://api.bitso.com/v3/ticker/?book=usd_mxn";
 const FETCH_TIMEOUT_MS = 12_000;
 
-/** Feeds RSS públicos relevantes al corredor / pagos / Stellar. */
+/** Feeds RSS públicos; todos pasan por scoreRelevance (sin bypass). */
 export const DEFAULT_FEEDS: Array<{
   source: string;
   url: string;
   tags: string[];
-  /** Si true, no aplica filtro de keywords (p. ej. blog Stellar). */
-  alwaysInclude?: boolean;
 }> = [
   {
     source: "Stellar",
     url: "https://stellar.org/blog/rss.xml",
     tags: ["stellar", "pagos"],
-    alwaysInclude: true,
   },
   {
     source: "CoinDesk",
@@ -40,19 +41,13 @@ export const DEFAULT_FEEDS: Array<{
     source: "Google News — remesas México",
     url: "https://news.google.com/rss/search?q=remesas+M%C3%A9xico+OR+Banxico+OR+CNBV+OR+SPEI+when:3d&hl=es-419&gl=MX&ceid=MX:es-419",
     tags: ["remesas", "mexico", "regulacion"],
-    alwaysInclude: true,
   },
   {
     source: "Google News — USD MXN",
     url: "https://news.google.com/rss/search?q=USD%2FMXN+OR+%22tipo+de+cambio%22+peso+d%C3%B3lar+when:3d&hl=es-419&gl=MX&ceid=MX:es-419",
     tags: ["fx", "mxn"],
-    alwaysInclude: true,
   },
 ];
-
-/** Keywords que filtran relevancia US–MX / remesas / regulación / Stellar. */
-const RELEVANCE =
-  /\b(mexico|méxico|mxn|usd\/mxn|remittance|remesa|banxico|cnbv|spei|fincen|fed\b|federal reserve|stablecoin|usdc|stellar|on-?ramp|off-?ramp|fintech|cross-?border|latam|peso|dollar|dólar|tipo de cambio|federal\s+reserve|interest rate|tasa)\b/i;
 
 export interface CollectResult {
   items: NewsItem[];
@@ -76,7 +71,7 @@ export async function collectLive(lookbackHours: number): Promise<CollectResult>
     errors.push(`FX Bitso: ${String(fxSettled.reason)}`);
   }
 
-  const items: NewsItem[] = [];
+  const rawItems: NewsItem[] = [];
   for (let i = 0; i < feedSettled.length; i++) {
     const feed = DEFAULT_FEEDS[i]!;
     const settled = feedSettled[i]!;
@@ -87,14 +82,23 @@ export async function collectLive(lookbackHours: number): Promise<CollectResult>
     for (const item of settled.value) {
       const ts = Date.parse(item.publishedAt);
       if (!Number.isFinite(ts) || ts < cutoff) continue;
-      if (!feed.alwaysInclude && !isRelevant(item)) continue;
       if (newsItemHasBannedCopy(item)) continue;
-      items.push(item);
+      rawItems.push(item);
     }
   }
 
-  items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
-  return { items: dedupe(items).slice(0, 12), fx, errors };
+  rawItems.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  const deduped = dedupe(rawItems);
+  let items = filterRelevant(deduped);
+  const droppedRel = deduped.length - items.length;
+  if (droppedRel > 0) {
+    console.warn(
+      `[reporte-diario] relevancia: descartados ${droppedRel} ítem(s) fuera de tema`
+    );
+  }
+  // LLM opcional: solo puede descartar borderline; sin key → no-op.
+  items = await optionalLlmRelevanceFilter(items);
+  return { items: items.slice(0, 12), fx, errors };
 }
 
 export async function collectFromFixture(path: string): Promise<CollectResult> {
@@ -102,8 +106,10 @@ export async function collectFromFixture(path: string): Promise<CollectResult> {
     items: NewsItem[];
     fx: FxSnapshot | null;
   };
-  // Mismo filtro que live: ítems con tokens prohibidos no llegan al draft.
-  const items = (raw.items ?? []).filter((it) => !newsItemHasBannedCopy(it));
+  // Mismos filtros que live: copy ban + relevancia (sin LLM en fixture/tests).
+  const items = filterRelevant(
+    (raw.items ?? []).filter((it) => !newsItemHasBannedCopy(it))
+  );
   return { items, fx: raw.fx ?? null, errors: [] };
 }
 
@@ -194,11 +200,6 @@ export function parseRss(
     });
   }
   return items;
-}
-
-function isRelevant(item: NewsItem): boolean {
-  const blob = `${item.title} ${item.summary} ${item.source}`;
-  return RELEVANCE.test(blob);
 }
 
 function dedupe(items: NewsItem[]): NewsItem[] {

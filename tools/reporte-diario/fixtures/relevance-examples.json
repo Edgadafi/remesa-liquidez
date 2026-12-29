@@ -1,0 +1,134 @@
+{
+  "_comment": "Ejemplos reales capturados el 2026-12-29 (Bitso/RSS). on_topic debe pasar scoreRelevance; off_topic debe fallar. Sin editar titulares/URLs.",
+  "capturedAt": "2026-12-29T12:20:00.000Z",
+  "on_topic": [
+    {
+      "id": "fde0d9e426ff631b",
+      "title": "tipo de cambio del dólar en México hoy 29 de diciembre avanza 0.06% y Banxico fija referencia en 19.9152 pesos - La Tribuna (México)",
+      "summary": "tipo de cambio del dólar en México hoy 29 de diciembre avanza 0.06% y Banxico fija referencia en 19.9152 pesos La Tribuna (México)",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQR2tzQ0NOVmFBM2Z0QmlPX21mQW56aXN5emtENFlmVVpVUVBTYkhyRF9qelZ3LUxGMTlDZkNNV2NTbDJJVnc1djBuV0hoTXlHRTZQQVJJMTY1Y0dSaUZpSFhRQUo1dnI0VVR4ZGJFSHJOV0lmR0N4SVFrc1Jpd1NGOWw2NkZJY3BIQmxock1MdXdjcDdUUGVjR2wzYS1pLVhheVJOdTNjVHF4clpUZVgwaVhnM1VWT2VqUUdOMXg4SEpzTVFaNnE2UUJQRUw2c0JMbkhVMlhqbG5nN2phV0lZ?oc=5",
+      "source": "Google News — USD MXN",
+      "publishedAt": "2026-12-29T12:13:58.000Z",
+      "tags": [
+        "fx",
+        "mxn"
+      ]
+    },
+    {
+      "id": "e07a5897c12e3820",
+      "title": "Tipo de cambio se estabiliza en contexto de debilidad global del dólar - Diario Estrategia",
+      "summary": "Tipo de cambio se estabiliza en contexto de debilidad global del dólar Diario Estrategia",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNjh4S3hta2Z6LVlhZnBCTlF5VFFhNTNxNjhiWHB1TFFWYWtsc3AwZHltM1o3MTBVQkRnTUF3aTRaZTZlVFIxYllFTVdlTlVJbTRMVm1pUENRb1BYY25pYktnWkNBZUVmZGV3VVlRV0FpUUtySWlfWGJZQjhFRW9xbThsQU5HcDFaYzdjNnhJZy1RaUN4T2Z3bkp6VFM0NEVvQ3d3amR5UXFXalZncm12SE96TEkxdw?oc=5",
+      "source": "Google News — USD MXN",
+      "publishedAt": "2026-12-29T12:08:50.000Z",
+      "tags": [
+        "fx",
+        "mxn"
+      ]
+    },
+    {
+      "id": "6ed23bdff8d5b97d",
+      "title": "Cae recepción de remesas en Parral; suman más de 56 millones de dólares en 2026 - El Sol de México",
+      "summary": "Cae recepción de remesas en Parral; suman más de 56 millones de dólares en 2026 El Sol de México",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPd01Ua1dWSGlmZnFrQ1dpb3ZaampIa1hMSElhWkJwWmZYWmNzTFd1U2pBUEpvMENMQUNJX19kZDFxWE9VMlRraXhHbG02Qm5fWmd4Zm9ZZlV1QUxRUm9xTGgta1hscDYtVmVIbTh6RkJfMHUxOVJ1eXIzMGZlZ1NZYnQ5TEJFYkVZUDlqQU83OW9IUmxwR0JrMHFQeWozT2I0MDM5T3RmMzIzdlp1Y3BIbElqYkx2SHpOT21nOFE2cktPYUh0Qno1dA?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-29T11:09:24.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ]
+    },
+    {
+      "id": "97f801cd4b8cb3a7",
+      "title": "Cómo enviar remesas a personas sin cuenta bancaria en México - LJA.MX",
+      "summary": "Cómo enviar remesas a personas sin cuenta bancaria en México LJA.MX",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPOVRkZDNOaW84dE1PaXdfeTNQdDRmeGRfdjNqdWl4NzVaQ2NKUk1iYkRKdUQ4UTh3U0Z6TG11ZWsyaXFZVFlBSC14Y2QyVU9WNDFkNEppMXhzakFvSUFPRzBUS3lrdnZhal9TSmhYWWEzd2ZoX2NlMUQ1RFlWSS00ZU9ybnk5eVZzTERJbDRDYzRtU1JsNWNjMzhkbEVOdw?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-29T00:27:08.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ]
+    },
+    {
+      "id": "dc7cd0fdbf947b34",
+      "title": "Peso Mexicano Vuelve a Retroceder: ¿Cómo Está el Tipo de Cambio con el Dólar? - N+",
+      "summary": "Peso Mexicano Vuelve a Retroceder: ¿Cómo Está el Tipo de Cambio con el Dólar? N+",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNcFlFajF3cGpnNWc2NGplWGtxYUt6Ymk1Zl9SaW03TVVCYUdPLTBnanNHR0FRWS1mODRrQWFBbjQzSW56TF9HQWJFNms0QUtPV013Y21MamQwUEZHT05lOW5qdlNSbkRpOXQxN19zSGlPRUtpNkhCQkM5Q18zTEVrQ2xYRGZIUDBTaFB2M0FQbHdEc004WE9wQWFHMm5Ublo4N2dVNG9YTERRcmtxa0lLYXBxV3BFZUVRQTR1Z2UyMnpjZVhIc3pHVktaeFM?oc=5",
+      "source": "Google News — USD MXN",
+      "publishedAt": "2026-12-29T06:41:05.000Z",
+      "tags": [
+        "fx",
+        "mxn"
+      ]
+    }
+  ],
+  "off_topic": [
+    {
+      "id": "f5b75f4133d6f0e8",
+      "title": "Hoy Cuba, ¿mañana quién? - La Crónica de Hoy",
+      "summary": "Hoy Cuba, ¿mañana quién? La Crónica de Hoy",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBubF9tTFhycXI1Sk5LNXhmSnZtM19mdlJCV192RDFuN0pjWHl1Mk56OVRMMEtDYVcxVjlOY2Qxa0h1VExaamdTY2Z6eXZEbTlNQ1VPQ3VuSGRDUnhfdkxHSkJaZWlvOHVNdW81VmNyb1ZlcnFleFlz?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-29T12:00:01.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ]
+    },
+    {
+      "id": "e30b431a89cc4da8",
+      "title": "Tercer ataque en 65 años; ¿otro fiasco? - La Crónica de Hoy",
+      "summary": "Tercer ataque en 65 años; ¿otro fiasco? La Crónica de Hoy",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQ2tWbGFDd0hIaElONW1TTUFobWtNa0hNdjNiT29kck5IM1FEeENRV25LTGRnQnRUQlBrLWpPNWxOQ2J6S0paZld5ODhWUUR6cEtMZW1qVU5mUVB3eXFZenBjUFMxSW01a200aEVJak5zMzJ1b1o1eDVOTWU1Ml9NMTZfc0h0UXFTcVZF?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-29T12:00:01.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ]
+    },
+    {
+      "id": "c7977dff1b7c75d2",
+      "title": "USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin",
+      "summary": "The largest stablecoin's share of the crypto market cap has held above its historical 9% ceiling for 27 straight days, clouding bitcoin's rebound.",
+      "url": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-29T11:15:28.000Z",
+      "tags": [
+        "crypto",
+        "stablecoins"
+      ]
+    },
+    {
+      "id": "bc66f615b432d060",
+      "title": "La Habana ejercerá su derecho a defenderse, advierte embajador de Cuba en México - La Crónica de Hoy",
+      "summary": "La Habana ejercerá su derecho a defenderse, advierte embajador de Cuba en México La Crónica de Hoy",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOa3NseW53Qmkzb0w0UkJaY2Njd3FVc08tX3JmSmxsQ214WUJQMTduU28zMG5JaGZrczdvYktvYnNERjZqQXRZRnJXZmc0MEZ4Z2JWcnZTVzlBNjBXRlJEbU1HOVhXUlNKX3FKb0NwOW54ODZvNU5uNjBEaE5LNzMxUTluMWtXcVFJWEVUeGg5SGVnWGpyZmZpb003X0NkeUdCYzZGaDBsZjQ4ZkJER2pBQlZ3OWdUa1JXXzBoS1ZJUTc2X2J6aDZB?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-29T05:36:47.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ]
+    },
+    {
+      "id": "994e9f7808e8f7ed",
+      "title": "Migrantes envejecen en EEUU sin garantías de protección social - Los Ángeles Press",
+      "summary": "Migrantes envejecen en EEUU sin garantías de protección social Los Ángeles Press",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZW1JX0RYRFdMTzhaa3RIQl9yNjc1VkJnRi1td2VjdUtXTVVoZER0TlpXZW55S3ViUWRHaGFjWW5TNEtkSkcwdE5KdTlJNDYwOTFFWDhheG9kUzlMVm1lWk5wdC0waFI3Mk9EVWdwOTNPQXJ5aWgzd2stQm1OYzhObzZtb0ZsOWdlSDBEVmFtMnBrVkZydVN0bDdvR0xZX29ySUF4ekdzTkZ2MkVfSDNZSS1Pdm1tMVhoalRvcU9SWFVJTFFTMk8w0gHMAUFVX3lxTE5rZ0xhd0pESUxmX0FaTU01MW0tbDJrNGNFeDkwRmlfSmVuQlVwWVlTRlo3NTRPUU5MdzRQSTg4VFBZWFFXYk5jLTh5ejlIYjFKdXRPcTVYeGpLQUpMTmRZMFdtMHpldmxvRVR4ZkdjYzB6WVU5bjI5V0JCbkx3aEl0U2hUYWl6TThKQzlhcFhhaUJxdnBzVTlsd1pOeXlDb3ZNTjNPQ082VHU5c3VQZDg0VVZsUWxlZFBZRnJ6cnd6Sm9sZEZmam1PaDd0dQ?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-29T09:03:26.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ]
+    }
+  ]
+}

@@ -77,6 +77,7 @@ Enforzadas en `src/copyLint.ts` y tests:
 
 - Prohibido: `gratis`, `free`, `sin costo`, `0%` (solo aislado; `2.0%`, `10%`, `20%` y `0.5%` pasan), `piloto`, `piloto de calibración`, `cupos`, `founder slots`.
 - **Selección:** las noticias cuyo titular, resumen, URL o medio romperían el lint se descartan antes de redactar; el lint final queda como red de seguridad.
+- **Relevancia:** `src/relevance.ts` puntúa FX USD/MXN, Banxico/Fed, remesas, regulación pagos/AML, stablecoins México, Stellar. Descarta opinión/Cuba sin FX, deportes, entretenimiento y chatter crypto. Si quedan &lt;3 ítems, el digest es corto (FX + lo encontrado); no rellena con fuera de tema. LLM opcional (`OPENAI_API_KEY`) solo puede descartar borderline.
 - No abrir con tamaño de mercado del corredor.
 - No afirmar clientes, pilotos firmados ni adopción.
 - TIA = **prototipo en testnet** (compara/cotiza; no ejecuta ni custodia).
