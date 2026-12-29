@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- **Reporte diario:** filtro de relevancia (`src/relevance.ts`) que conserva solo noticias útiles para operadores USD→MXN (FX, Banxico/Fed, remesas, regulación de pagos y antilavado, stablecoins en México, pagos en Stellar y operadores del corredor) y descarta opinión, política general, deportes, espectáculos y comentarios de precio cripto. Con menos de 3 noticias genera una edición breve sin relleno. Feeds nuevos: Reserva Federal, Expansión y búsquedas dirigidas.
 - **Reporte diario:** descarta al seleccionar las noticias con términos prohibidos (`piloto`, `gratis`, `0%`, `cupos`, …) para que la corrida diaria siga generando borrador; el copy lint final se mantiene. La regla `0%` ya no marca `2.0%`, `10%` ni `0.5%`. El ejemplo y el fixture usan datos reales capturados el 2026-12-29.
 
 ### Added

@@ -1,16 +1,16 @@
 *Reporte diario USD→MXN* · 29 dic 2026
-FX Bitso: `19.868 · Δ24h -0.114 (bid 19.868 / ask 19.869)`
+FX Bitso: `19.855 · Δ24h -0.084 (bid 19.857 / ask 19.860)`
 
-• Cae recepción de remesas en Parral; suman más de 56 millones de dólares en 2026 - El Sol de México
-  https://news.google.com/rss/articles/CBMiyAFBVV95cUxPd01Ua1dWSGlmZnFrQ1dpb3ZaampIa1hMSElhWkJwWmZYWmNzTFd1U2pBUEpvMENMQUNJX19kZDFxWE9VMlRraXhHbG02Qm5fWmd4Zm9ZZlV1QUxRUm9xTGgta1hscDYtVmVIbTh6RkJfMHUxOVJ1eXIzMGZlZ1NZYnQ5TEJFYkVZUDlqQU83OW9IUmxwR0JrMHFQeWozT2I0MDM5T3RmMzIzdlp1Y3BIbElqYkx2SHpOT21nOFE2cktPYUh0Qno1dA?oc=5
-• Profeco exhibe diferencias en remesas, combustibles y canasta básica - Diario Marca | La historia de Oaxaca
-  https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNGtpNjZlU2RLR2FhTWt6SUN5QjhMV1FEMEVsS0lPb0pLb1ZfZ2xOMHlPRzBCcURULUExdUdMUEZMUFQ4YUQtZWZaemo0Q0xzNVZJZnJFSURxTzNFamJUTV9GNWNlaW9qNi1ybm9NX0NsOWZDcHpfdXRtUVFEaWZGSEh6UU9UQTlka2tzSzdkQ2Fub0c4azI4QW4xN1BQUEUxa0tvVlh0Zl9JXzA?oc=5
-• REMESAS IMPULSAN EL DESARROLLO LOCAL EN EL ESTADO DE MÉXICO - Diario Puntual
-  https://news.google.com/rss/articles/CBMilAFBVV95cUxQNERhTFZDcjJlZDFFVUc2bUxwLXJFZU91cGZVVEJySVpVTEpPMUM2QlVxWjR2Q09VMGxqODhoNnY2T2NoTVVpZDA5Z3FtMmRkNmE3N1oza0RqWnp3cGRjYUlwQVZYMkZUdmtTcWZncUFnLVI3UHpHVHc2Smt6Z2JMUkNLQm5rNVgyUldxNzZOMF9uLUdI?oc=5
-• Cómo enviar remesas a personas sin cuenta bancaria en México - LJA.MX
-  https://news.google.com/rss/articles/CBMingFBVV95cUxPOVRkZDNOaW84dE1PaXdfeTNQdDRmeGRfdjNqdWl4NzVaQ2NKUk1iYkRKdUQ4UTh3U0Z6TG11ZWsyaXFZVFlBSC14Y2QyVU9WNDFkNEppMXhzakFvSUFPRzBUS3lrdnZhal9TSmhYWWEzd2ZoX2NlMUQ1RFlWSS00ZU9ybnk5eVZzTERJbDRDYzRtU1JsNWNjMzhkbEVOdw?oc=5
-• USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin
-  https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin
+• Depreciación del peso abre posibilidad de remanente de Banxico para el Gobierno: Citi - El Economista
+  https://news.google.com/rss/articles/CBMixwFBVV95cUxNTXNSMWlKOE51M3hSc182enhnQ0h6RVRRV1BTX1hTME91R0dsZUpEWndjTU14SmZmUEpSMWR4UGc0WmNvOU1pU0kyenlfTHBHblNqRWtEWFBLUksyX05UbU5rQjlEUWJ1MDh1VWdpWHVtTDBOMnVKQVBkdXFzTGxlYVlVWkd6eXRjMVpfemdmSDIwS1JGSnBsQm5QY2NscDVMb2wwdzFwWEwtUVpFajU5ZFlxZnpTckQ3WTBjTXcyd2dkUGdvcTg00gHMAUFVX3lxTE5DLV81bURSOFY3R0JMU2g2MTdHay1jU0dQUldOMnA0b3BQMjVPNlBmbTVoS1RZUnlrVlc0V2l0ZF9tc0tDcG1pb1BJd1VmRS05Y21NcEpuU3B1RVlQdmRmQzRKMDNwZ1Bvd2VNQy15N3kyVkk3c3NrVkxGVkRFT21lbmFxNE9taDlBQl9jUk1ROF9OeEtzZTZoc3ZvSUlLcklHdFNsaWhxZWF6em9aeDZvNkRiWE10WlBiZFRpV0IyTEVseEZXemxUWU9GUQ?oc=5
+• ¿Inflación de diciembre da la razón a la cautela del subgobernador de Banxico Jonathan Heath? - Reporte Indigo
+  https://news.google.com/rss/articles/CBMi4AFBVV95cUxPUGdqblluMjRoUFFGRHh0OE00LUhhU09BOUo5NE1XSDVkSXp5RTFuWnphLVQtY052Q204M3UyR21GQ3FiMDlYSDRFS2FaZ244OVhGZWV4ME90Y21NdEczTzI1eC1NYWNtOGg4a3RVUl96LTF2QmljR2lhZlZvNlFGUmJWUjRSU1dHTVIyYTZSSkZ3ZjV4a1hSTXBnWkplbm91RUhEc3NXNG1lRzhHLW9LOWNITnBhNG1nQ3ZKRUp3dlN4a1ptUWpkaDF0ekhIU1ZkTE9DeWRyMHZadWtfNE9IXw?oc=5
+• Recibe Edoméx hasta 4 mil millones de dólares anuales por concepto de remesas - Oscar Glenn Comunicación
+  https://news.google.com/rss/articles/CBMitwFBVV95cUxQZGpvcDhrdUVDckp2Wm50b1E3UW4xRG9McU03WFhXSGxGNXZic2Y3dUprQzBhOVUyWXpUSlp4SmFuNVRCR3k5UHc2ekpLTDVSSmg1VmF4Vm8wdldhSFBpTDZheXJDRC00UTZmcHFXOTlaR0RJRWV0SVV2VDBocXFCVEkzanlURmh1cmVrUWQtRDlfZVVPUGdzOGRHWFBSbkpjaGEyY01WWnlBcF9ySm1icG1xRGNacTg?oc=5
+• Nuevas reglas del SPEI cambian la forma de hacer transferencias bancarias - Imagen Poblana
+  https://news.google.com/rss/articles/CBMisgFBVV95cUxNd0RQYS1YUUVLekd5R3h0QTNRRjlTVWk2V1I3QktOc3ZueGFEU2RNNEV3ZFBsYjAxX0E4ZVVFR3NLWVFlWGtwQjNYUV9WXzVLaTVINWs5bWZ0UTVmQmt3b1FSTEpPUkRfRTY0eExtRS04dTJkdHRvdnB3X3l1WFZEOTN5RVhQcEE3eFQxaHNBbDFYUTByYjJDWFZJT1UzalhIcWM3LXg0OXF5bDlJZFBCRDV3?oc=5
+• Peso mexicano se deprecia ante el dólar en mercado cauteloso tras el ataque de EU a Cuba - El Economista
+  https://news.google.com/rss/articles/CBMirwFBVV95cUxOZWpjb0swWWdIbFVWbENUX2xiZGRoeDJ1WVhTV0R0em1GSlpEYzhGVUphajZGT1l0OWFjUGh5SmhubEgtUmxSb29uUDl6SFdoRi1BdVRKNEFGcEVEb0hXRDBCanY4dG50LWROSF9UZ3hiQjhfRC1ObklfcUhvWWRfLWhNVWJWVDY5OFJkZ0xOZmRYVnB3eXVuM3RuUE5MVTJKSGZmYlZCcmllNVZpMzJF0gG0AUFVX3lxTFBOUDF5NzRObER4cG42Ti1ZV3ptNEZ5bUVtTlFQMFAzVFdBZTE4ZnNRcGpZWkV3WWZ0TzBmVUJvYmpDRnNoRFhLc05tbUVZRDhzSnJQZU1mWmgzMXpVSmcxaW9fWHlwaW5HQnFqcEFMeXhCazZITmlYVFpNQWRCblViYXpUeWdmUlVRMURqSXh2ZDNFYUE0bUkzbUpTdlkzYlVZRHFic0hPblNtQUc4NFRDSWhkUw?oc=5
 
 
 _Borrador — no publicado automáticamente._

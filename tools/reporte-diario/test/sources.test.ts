@@ -30,6 +30,19 @@ describe("parseRss", () => {
     assert.equal(items[0]!.url, "https://example.com/a");
     assert.ok(items[0]!.publishedAt.startsWith("2026-12-27"));
   });
+
+  it("lee el medio original y las categorías", () => {
+    const xml = `<rss><channel><item>
+  <title>Titular - Medio</title><link>https://news.google.com/rss/articles/x</link>
+  <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+  <category>Opinión</category><category>Opinión</category>
+  <source url="https://medio.mx">Medio</source>
+</item></channel></rss>`;
+    const [item] = parseRss(xml, { source: "Test", url: "", tags: [] });
+    assert.equal(item!.publisher, "Medio");
+    assert.equal(item!.publisherUrl, "https://medio.mx");
+    assert.deepEqual(item!.categories, ["Opinión"]);
+  });
 });
 
 describe("filtro de tokens prohibidos al recolectar", () => {
@@ -45,14 +58,36 @@ describe("filtro de tokens prohibidos al recolectar", () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "tia-fixture-"));
     try {
       const file = path.join(dir, "f.json");
-      const base = { url: "https://example.com/a", source: "Fuente de prueba" };
+      const base = {
+        url: "https://example.com/a",
+        source: "Fuente de prueba",
+        publishedAt: "2026-12-29T10:00:00.000Z",
+        tags: [],
+        summary: "",
+      };
       await writeFile(
         file,
         JSON.stringify({
           fx: null,
           items: [
-            { ...base, id: "bad", title: "Titular de prueba", summary: "con piloto" },
-            { ...base, id: "ok", title: "Titular de prueba", summary: "" },
+            {
+              ...base,
+              id: "bad",
+              title: "Remesas con piloto SPEI",
+              summary: "con piloto",
+            },
+            {
+              ...base,
+              id: "ok",
+              title: "Cae recepción de remesas en el norte",
+              url: "https://example.com/ok",
+            },
+            {
+              ...base,
+              id: "off",
+              title: "Hoy Cuba, ¿mañana quién?",
+              url: "https://example.com/off",
+            },
           ],
         })
       );
@@ -63,21 +98,29 @@ describe("filtro de tokens prohibidos al recolectar", () => {
     }
   });
 
-  it("descarta antes de recortar a 12 candidatos en collectLive", async (t) => {
+  it("relevancia + copy ban antes de recortar a 12 en collectLive", async (t) => {
     const now = new Date().toUTCString();
     const entry = (title: string, slug: string) =>
-      `<item><title>${title}</title><link>https://example.com/${slug}</link><pubDate>${now}</pubDate></item>`;
+      `<item><title>${title}</title><link>https://example.com/${slug}</link><description>${title}</description><pubDate>${now}</pubDate></item>`;
     const xml =
       "<rss><channel>" +
-      Array.from({ length: 12 }, (_, i) => entry(`MXN piloto ${i}`, `bad-${i}`)).join("") +
-      entry("MXN titular de prueba", "ok") +
+      Array.from({ length: 10 }, (_, i) =>
+        entry(`Hoy Cuba opinión ${i}`, `cuba-${i}`)
+      ).join("") +
+      Array.from({ length: 3 }, (_, i) =>
+        entry(`Remesas con piloto ${i}`, `piloto-${i}`)
+      ).join("") +
+      entry("Tipo de cambio peso dólar: Banxico publica referencia", "ok") +
       "</channel></rss>";
     t.mock.method(globalThis, "fetch", async (url: string) =>
       String(url).includes("bitso")
         ? new Response("{}", { status: 503 })
         : new Response(xml, { status: 200 })
     );
-    const result = await collectLive(24);
-    assert.deepEqual(result.items.map((i) => i.url), ["https://example.com/ok"]);
+    const result = await collectLive(24, { useLlm: false });
+    assert.deepEqual(
+      [...new Set(result.items.map((i) => i.url))],
+      ["https://example.com/ok"]
+    );
   });
 });

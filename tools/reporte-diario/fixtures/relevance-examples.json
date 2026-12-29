@@ -1,0 +1,657 @@
+{
+  "_comment": "Titulares reales capturados de RSS públicos el 2026-12-29, sin editar. 'expected' es la etiqueta del test.",
+  "capturedAt": "2026-12-29",
+  "on_topic": [
+    {
+      "expected": "fx",
+      "id": "fa97ac50bc356b3d",
+      "title": "Peso mexicano se deprecia ante el dólar en mercado cauteloso tras el ataque de EU a Cuba - El Economista",
+      "summary": "Peso mexicano se deprecia ante el dólar en mercado cauteloso tras el ataque de EU a Cuba El Economista",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZWpjb0swWWdIbFVWbENUX2xiZGRoeDJ1WVhTV0R0em1GSlpEYzhGVUphajZGT1l0OWFjUGh5SmhubEgtUmxSb29uUDl6SFdoRi1BdVRKNEFGcEVEb0hXRDBCanY4dG50LWROSF9UZ3hiQjhfRC1ObklfcUhvWWRfLWhNVWJWVDY5OFJkZ0xOZmRYVnB3eXVuM3RuUE5MVTJKSGZmYlZCcmllNVZpMzJF0gG0AUFVX3lxTFBOUDF5NzRObER4cG42Ti1ZV3ptNEZ5bUVtTlFQMFAzVFdBZTE4ZnNRcGpZWkV3WWZ0TzBmVUJvYmpDRnNoRFhLc05tbUVZRDhzSnJQZU1mWmgzMXpVSmcxaW9fWHlwaW5HQnFqcEFMeXhCazZITmlYVFpNQWRCblViYXpUeWdmUlVRMURqSXh2ZDNFYUE0bUkzbUpTdlkzYlVZRHFic0hPblNtQUc4NFRDSWhkUw?oc=5",
+      "source": "Google News — USD MXN",
+      "publishedAt": "2026-12-28T14:57:41.000Z",
+      "tags": [
+        "fx",
+        "mxn"
+      ],
+      "publisher": "El Economista",
+      "publisherUrl": "https://www.eleconomista.com.mx"
+    },
+    {
+      "expected": "fx",
+      "id": "e025a508ccdd2ab8",
+      "title": "Peso mexicano se debilita: 19.92 por dólar y cinco semanas a la baja - Columna Digital",
+      "summary": "Peso mexicano se debilita: 19.92 por dólar y cinco semanas a la baja Columna Digital",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdWlGU0hqWFlrMkdtc1V3SHR5X2t6TEZJWWtpYk80cnFGaERfZ3FqWEFkYklWS3BKNG1FNkwwb3JrU3Z5RzZxTTIzU2dLbHE2aU54Ujg3OXpYRDdodnJ4WDFLRmxVeG9WLXQtTHR1TWRkQ0E1U29GVW1yY0VZWG1VaFBxYVN3T2Rm?oc=5",
+      "source": "Google News — USD MXN",
+      "publishedAt": "2026-12-28T16:02:08.000Z",
+      "tags": [],
+      "publisher": "Columna Digital",
+      "publisherUrl": "https://columnadigital.com"
+    },
+    {
+      "expected": "fx",
+      "id": "c978554cd254ed6b",
+      "title": "Modera peso pérdidas; cierra dólar en $19.90 - El Norte",
+      "summary": "Modera peso pérdidas; cierra dólar en $19.90 El Norte",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMkpLcXNNYkhIcUpEU0NmWmlvaXhnUmxtYUlGQ0NZenBwY09XXzg0R1RhZjU4cTJZaUJPVGdSUjh5NmdSRDZGLXdGcmgzV0I0SUpST1YtUkNEWHVyMGNsUUxxYXhpTHZqQXFuRlNTQW53X3hacjR4SW4yU2x5VVZ2RmNn?oc=5",
+      "source": "Google News — USD MXN",
+      "publishedAt": "2026-12-28T21:43:29.000Z",
+      "tags": [
+        "fx",
+        "mxn"
+      ],
+      "publisher": "El Norte",
+      "publisherUrl": "https://www.elnorte.com"
+    },
+    {
+      "expected": "fx",
+      "id": "2154115593cf52ac",
+      "title": "Precio del dólar en México hoy, 4 de diciembre del 2026, repunta y beneficia a remesas - La Opinión",
+      "summary": "Precio del dólar en México hoy, 4 de diciembre del 2026, repunta y beneficia a remesas La Opinión",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOQjJKWmluVTlEVGVQTXR2Q0o1cFRYOWk2TjFQSFhieVllWVFLYkRwOUp3NHlGZTVONkcxVHJEakU2Mll6QjdjTnBoRnd4QlpxWnFFQnZSX3RwNTBGWnJuWFJtNjBJR2VVQ0FuRmUwSDhFMXp2LWw2QUpadm5ORU11Rmh6NUlCQk5OU3QzRG1VTktsdw?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-04T17:48:20.000Z",
+      "tags": [],
+      "publisher": "La Opinión",
+      "publisherUrl": "https://laopinion.com"
+    },
+    {
+      "expected": "fx",
+      "id": "4b8a8d772c9499db",
+      "title": "El jitomate y el transporte aéreo disparan la inflación a 4.68% en la primera quincena de diciembre",
+      "summary": "Los precios subieron 1.02% en los primeros 15 días de diciembre, el mayor incremento desde enero de 2017, y llevaron a la inflación anual nuevamente por encima del umbral de 4% que tiene por objetivo Banxico.",
+      "url": "https://expansion.mx/economia/2026/12/23/inflacion-mexico-se-dispara-diciembre-jitomate-y-vuelos",
+      "source": "Expansión",
+      "publishedAt": "2026-12-23T12:54:14.000Z",
+      "tags": [
+        "mexico",
+        "macro"
+      ],
+      "categories": [
+        "Economía",
+        "Inflación",
+        "Instituto Nacional de Estadísticas y Geografía"
+      ]
+    },
+    {
+      "expected": "banxico",
+      "id": "c6f362d07d8a6746",
+      "title": "Dividió a Banxico el rumbo de las tasas de Interés - La Razón de México",
+      "summary": "Dividió a Banxico el rumbo de las tasas de Interés La Razón de México",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYkRTZDV0SnpUbDRKTUJwRm82dUVRalRYeGp4WmFRUTh5djhnT2RoTVU5Y0lJRk5vaFNYWU9iNFRzaWdjLVpFZ2s3U29LREd4bE9GX2czWVdnM0dTUElxOUhHdHVzSnlKZE55TmN2ejJabXBRa0xQVE5sRXVqb2lVVUNhU1k2RldpM205Y0hJTGVGbnhqdE01T1l6SHfSAbcBQVVfeXFMTkwyQVdKUzF5blpTOUpWYkV0c0t4cVlYVE8xMzlHcTVVdmU3VlRTVk9HSFZKMEt6UzhVbUhCRTVpTTF0dHhMMVNFVWlCamdyanB5MXFRRklDSTE1Zk9fNnk1ZWxNV3FZeXoxXzdSOFRBZWI4V3lucFE5ejh0bkp5cFk4TzA2UmxldUdhTV80QVFhZGhzbWExRzR0OU5XMlQ2b05oandYZU4waUxRUk9VanVjWkl4N0ow?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-29T07:10:02.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ],
+      "publisher": "La Razón de México",
+      "publisherUrl": "https://www.razon.com.mx"
+    },
+    {
+      "expected": "banxico",
+      "id": "b146537cfb0067f2",
+      "title": "Banxico llega a la Navidad sin sorpresas y mantiene la tasa de interés en 6.25%",
+      "summary": "En línea con las expectativas de mercado, la Junta de Gobierno del banco central decidió poner pausa al ajuste de la tasa de referencia.",
+      "url": "https://expansion.mx/economia/2026/12/17/banxico-mantiene-tasa-interes-6-25-ultimo-anuncio-2026",
+      "source": "Expansión",
+      "publishedAt": "2026-12-17T19:03:02.000Z",
+      "tags": [
+        "mexico",
+        "macro"
+      ],
+      "categories": [
+        "Economía",
+        "Banco de México"
+      ]
+    },
+    {
+      "expected": "fed",
+      "id": "821fef4335530551",
+      "title": "Federal Reserve issues FOMC statement",
+      "summary": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-09T19:00:00.000Z",
+      "tags": [
+        "fed",
+        "macro"
+      ],
+      "categories": [
+        "Monetary Policy"
+      ]
+    },
+    {
+      "expected": "fed",
+      "id": "5faa8ca4e902352e",
+      "title": "Inversionistas esperan las minutas de la Reserva Federal - El Economista",
+      "summary": "Inversionistas esperan las minutas de la Reserva Federal El Economista",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZ25TX0hhYW1GRzNEVFhjUkd1dzJfeE9CRm4xUDRCUUdfaWl0U2dxSDYxZUl5Vm5VdjczaWRWaVNMTkVuNzFoUDdtQ21MZXMwVzZZbWZHMjBvS2o2amx0RHdUY0ZPMHUwX1RweU9IR2I0THBUdl9MR3ZJWXM0TTBsM2dJand4bE9wakpfWFdsNkEzWXV5NWlkcXB2SWtmZHhTOVl4N0pDY0NHenFP0gGyAUFVX3lxTE0tOG1UNGM0UHkxdExRUExzaXczeXZvQmxGTzQxWFVzTUlRRGl4VFpaOG9VUGJNeFhTYjRvcy1ISlFIR1dfTUp4VkFmdHlnVndfS0haZUMtc2hTeVFPQVUxNDZtM1NZVDY2SjRKVjRya1JwUDVqckpOQzhabUU4VDVrQTdFYlNsR3NobTJJR2o3RjBUcFdTdzBORTVVUTJMdnpobFluMDJ1d0RkSWFrdHRkRGc?oc=5",
+      "source": "Google News — stablecoins, Fed y operadores",
+      "publishedAt": "2026-12-28T02:34:47.000Z",
+      "tags": [
+        "operadores",
+        "stablecoins",
+        "fed"
+      ],
+      "publisher": "El Economista",
+      "publisherUrl": "https://www.eleconomista.com.mx"
+    },
+    {
+      "expected": "remesas",
+      "id": "6ed23bdff8d5b97d",
+      "title": "Cae recepción de remesas en Parral; suman más de 56 millones de dólares en 2026 - El Sol de México",
+      "summary": "Cae recepción de remesas en Parral; suman más de 56 millones de dólares en 2026 El Sol de México",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPd01Ua1dWSGlmZnFrQ1dpb3ZaampIa1hMSElhWkJwWmZYWmNzTFd1U2pBUEpvMENMQUNJX19kZDFxWE9VMlRraXhHbG02Qm5fWmd4Zm9ZZlV1QUxRUm9xTGgta1hscDYtVmVIbTh6RkJfMHUxOVJ1eXIzMGZlZ1NZYnQ5TEJFYkVZUDlqQU83OW9IUmxwR0JrMHFQeWozT2I0MDM5T3RmMzIzdlp1Y3BIbElqYkx2SHpOT21nOFE2cktPYUh0Qno1dA?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-29T11:09:24.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ],
+      "publisher": "El Sol de México",
+      "publisherUrl": "https://oem.com.mx"
+    },
+    {
+      "expected": "remesas",
+      "id": "9303ba0acc2d6c35",
+      "title": "Proyectan cierre del 2026 con 64,100 mdd en remesas, de los mejores años en la década - La Crónica de Hoy",
+      "summary": "Proyectan cierre del 2026 con 64,100 mdd en remesas, de los mejores años en la década La Crónica de Hoy",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQajZaWEJ0NFNydWQ2V0VucnBqdGVmSlRBOXQ0UVpXT1JLZDZkVUxKZlNSY1dCV1JDUVRwMUQzM1B2U0NRLW0zOGI2ZEpqWDN0NnpiY3dpNnBHbW9qRjFHS2VoRlVyZmhfcmFJVG1IeW1vUTlUV05vRm9lbjdVN2szMnpyZ2FPaDktQTd4WEpnamM0TVVROHJWZXJYcTJacjhjc0VTTnNXalNKOTRPU0ZJM1dVS0NkcEtMdlBDZEdhMjRnMXNlZUQxcGNJZw?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-27T12:00:01.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ],
+      "publisher": "La Crónica de Hoy",
+      "publisherUrl": "https://www.cronica.com.mx"
+    },
+    {
+      "expected": "remesas",
+      "id": "861bd2df4598ed50",
+      "title": "Remesas a México crecen 2,6% en los primeros diez meses de 2026 - XEVA",
+      "summary": "Remesas a México crecen 2,6% en los primeros diez meses de 2026 XEVA",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPU1BsdHFLMUJpMGF2Q2FKX19Lal9vdVFDRndMR3ktdzk1R0hKODhqaHA1SWlLRWpUUnB0ZFRoOC1oS0NzaE1KdWFMMG9LZXhTeFE0T2NIcWdlX25QeUROZTNfelRZdWVRQUFudk1vWTdJYlR2UFMyZy1Eem1SbHE4c05wUk5xRjN5NlBFaVhRSW0xSm1wY3RaLWF6WUNSQQ?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-01T16:47:10.000Z",
+      "tags": [],
+      "publisher": "XEVA",
+      "publisherUrl": "https://xeva.com.mx"
+    },
+    {
+      "expected": "regulacion",
+      "id": "d8c2a132de5e4246",
+      "title": "Nuevas reglas del SPEI cambian la forma de hacer transferencias bancarias - Imagen Poblana",
+      "summary": "Nuevas reglas del SPEI cambian la forma de hacer transferencias bancarias Imagen Poblana",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNd0RQYS1YUUVLekd5R3h0QTNRRjlTVWk2V1I3QktOc3ZueGFEU2RNNEV3ZFBsYjAxX0E4ZVVFR3NLWVFlWGtwQjNYUV9WXzVLaTVINWs5bWZ0UTVmQmt3b1FSTEpPUkRfRTY0eExtRS04dTJkdHRvdnB3X3l1WFZEOTN5RVhQcEE3eFQxaHNBbDFYUTByYjJDWFZJT1UzalhIcWM3LXg0OXF5bDlJZFBCRDV3?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-29T00:09:33.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ],
+      "publisher": "Imagen Poblana",
+      "publisherUrl": "https://www.imagenpoblana.com"
+    },
+    {
+      "expected": "regulacion",
+      "id": "5cb6dfc58118eed7",
+      "title": "El GAFI exhibe que bancos y firmas cripto desconocen cómo congelar cuentas por lavado de dinero en México",
+      "summary": "En su evaluación más reciente, el organismo informó que el país tiene medidas para identificar activos vinculados al terrorismo, pero su aplicación es insuficiente y poco proactiva.",
+      "url": "https://expansion.mx/economia/2026/12/21/el-gafi-exhibe-que-bancos-y-firmas-cripto-desconocen-como-congelar-cuentas-por-lavado-de-dinero-en-mexico",
+      "source": "Expansión",
+      "publishedAt": "2026-12-21T11:50:47.000Z",
+      "tags": [
+        "mexico",
+        "macro"
+      ],
+      "categories": [
+        "Economía",
+        "Lavado de dinero",
+        "Fraudes",
+        "empresas"
+      ]
+    },
+    {
+      "expected": "regulacion",
+      "id": "567c581787c5177d",
+      "title": "FinCEN Announces Enforcement Initiative For MSBs Along The Southwest Border - Legal 500",
+      "summary": "FinCEN Announces Enforcement Initiative For MSBs Along The Southwest Border Legal 500",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPcXVZMmtNVXhwUTcyT0Z6MzM5MjBrQXh4R0ZqZGo3R3VCcTJ4Z3ZoRHFzQWxzbTBKOGZFakY5bVlPQ3FGV0pQY0N1Y3lpTzUwYUdMTUlvdllVRlJveUZhVU1iVm9FWHJNVmpZRzN3eHFORmFMQURtN3lwQjRGbHVWV1JKYXZOeUg1WEF2UFJVRUh1bTJCS09fT3EtN3p0dVA3aUp5V2FMNjU3bk0zZ0NZbFAxYm9TNXg2enlUNE5MODAwNFFjLWZlSWN5eU84czJZYS0tMW5GdU45QWdENTY1cGNBZkEyWHN3?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-18T11:11:18.000Z",
+      "tags": [],
+      "publisher": "Legal 500",
+      "publisherUrl": "https://www.legal500.com"
+    },
+    {
+      "expected": "regulacion",
+      "id": "d9ec5b280cd1d6a1",
+      "title": "Banks Face Dec. 30 Suspicious Activity Filing Deadline - PYMNTS.com",
+      "summary": "Banks Face Dec. 30 Suspicious Activity Filing Deadline PYMNTS.com",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRTNxTVVnVHpSMUI4S0FvdjNuY0E3T2ZldXNiN281NW5IZFpxa09FOXpOdlFVN2ZKNmtYUXlsd3NCdm1yNmZrRTR4cThiVXo3ZXdWcWRjeENhVUQwdTRhdzNSQm14MGIySDhaSkVrNXB5dXFzaFVab1BIZ0o4eXpoSWZUTF9fRnFZQVlieVpqdWtqTlNEMDBLZGxQOU1PNUg3b3ByT09qaw?oc=5",
+      "source": "Google News — FinCEN y Stellar",
+      "publishedAt": "2026-12-28T20:34:42.000Z",
+      "tags": [
+        "regulacion",
+        "stellar",
+        "remesas"
+      ],
+      "publisher": "PYMNTS.com",
+      "publisherUrl": "https://www.pymnts.com"
+    },
+    {
+      "expected": "stablecoins",
+      "id": "211b073ae6603cf3",
+      "title": "México cuadruplica sus stablecoins transfronterizas a USD $1.800 millones al mes, revela informe - DiarioBitcoin",
+      "summary": "México cuadruplica sus stablecoins transfronterizas a USD $1.800 millones al mes, revela informe DiarioBitcoin",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQV0JfTGFGWUtXdnh0a1BOdU4zb2pmYU41M0FOd2R6aHZscGRlUFBvWlg4azNxLUlZWTRjNHFZYXI5Z1Z0MVQ1SjB4S1NBa0xFemFXMUJIektjSjVvaEd5cTI3bjhzMDBTbkgtMmZ0SkFXOUZCR0tiNHZrTm1rLU1KUVJud3RXX2MzYjBtR1BvUGRtTTlMbjd5Qm1iSFR1ckhPUGRqYTJ5TmlTWE5vazIwMGJVd2dPVFJwTHlpeV9FUFpLMzFXbHhSQTBFMUsxMDg1T2pLTVFn?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-23T22:29:00.000Z",
+      "tags": [],
+      "publisher": "DiarioBitcoin",
+      "publisherUrl": "https://www.diariobitcoin.com"
+    },
+    {
+      "expected": "stablecoins",
+      "id": "4152dcb70c0f2968",
+      "title": "Bitso mueve pagos a Europa con una stablecoin en euros - FintechExpert",
+      "summary": "Bitso mueve pagos a Europa con una stablecoin en euros FintechExpert",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE93QjlrdUR5U2VEYmp2eTdZVy1MQW56c2d3WkhZcWYzUUpIVTdoOUttY01laUZIREh3UUg5cTkxSzNUSzQtMHBUZFlEdnh4M0NZeDVaYzJXYkpuc3Z1WWRoRnlVQXFlaW10?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "tags": [],
+      "publisher": "FintechExpert",
+      "publisherUrl": "https://www.fintechexpert.mx"
+    },
+    {
+      "expected": "stellar",
+      "id": "f34e379961abe96c",
+      "title": "2026 on Stellar: The year money moved and institutional adoption scaled",
+      "summary": "Real-world assets on Stellar passed $6 billion in 2026. Here is what asset managers, banks, payment companies, and builders brought to the network.",
+      "url": "https://stellar.org/blog/foundation-news/stellar-2026-year-in-review",
+      "source": "Stellar",
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "tags": []
+    },
+    {
+      "expected": "stellar",
+      "id": "3c54e899ac921528",
+      "title": "WalletConnect adds Stellar payments; Bermuda ticketing rollout targets Q2 2027 - Holder.io",
+      "summary": "WalletConnect adds Stellar payments; Bermuda ticketing rollout targets Q2 2027 Holder.io",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1DX0l0aHRlY0NDV0dZZnBwTFppTlV4ZFZaVzZSUVZNWk41T09wb08zWmRnSDRCRm9Ma3pZdjRCN2RfdjhQUDJiUGduNDZRT2FjRnJ4THUwYVpyeWdCRjBaQTZ4cUNNZ2IxQzViM3pn?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-11-02T22:00:00.000Z",
+      "tags": [],
+      "publisher": "Holder.io",
+      "publisherUrl": "https://holder.io"
+    },
+    {
+      "expected": "operadores",
+      "id": "d8acc687d33e18d8",
+      "title": "Intermex pares decline as judge grants TRO in Western Union case (update) - TradingView",
+      "summary": "Intermex pares decline as judge grants TRO in Western Union case (update) TradingView",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQTXZ0bkRIWDUydlZBclBZU2RPUDFnNm9ickxYRXZxUEFCRXhKVWJJeDF1YlZmTlFfYzlhcEpqeXZSOWpzSlNmdklERlpZaVJ2TVpXeFpUb0hVX1lRRjFueGJ5ZTZ5eTNINGJBWkRRc2JjV21DNVJUSUR1b0p2clc1NE9tODJDbzZ4QWVaajdpZ1BBbkU0WF9DcTh0S3M3WE9QLXRkd0lMUWVqWDlOM21YUndDUzNCTDNIcnRId19lWndXeGZCVUtiU21DS01zUQ?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-10T08:00:00.000Z",
+      "tags": [],
+      "publisher": "TradingView",
+      "publisherUrl": "https://es.tradingview.com"
+    },
+    {
+      "expected": "operadores",
+      "id": "b808a7d80c70bf73",
+      "title": "Dejó de operar Directo a México: qué opciones tienen ahora quienes enviaban dinero desde Estados Unidos - UnoTV",
+      "summary": "Dejó de operar Directo a México: qué opciones tienen ahora quienes enviaban dinero desde Estados Unidos UnoTV",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNZlFuTkFzT0NlVU1ZcVNJNlhGUGx1OXE2NXJwTjhwTWk5cGd2dzJOVmV3enU2NFl0VkZTdFA1dms5VDlqa214dmNHUjAzeTZndFZQTG5DRS00Zi1oVlF6OWRpOWREY3hVbk52VE5USU0zbjJuUWVCeDNtUXVVWUFvWjJIX05IVzg1ci0yNWVhMm1lYUZqTEVEeG9TbFZHLWFJQVlNUUtSM3pteVpRQnFVNmREbXlMeC1aOWxvWDJYaUYyWERNM0E3cWdYSzZuRms2Qk5VaU1yRzllM2M?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "tags": [],
+      "publisher": "UnoTV",
+      "publisherUrl": "https://www.unotv.com"
+    }
+  ],
+  "off_topic": [
+    {
+      "expected": "opinion",
+      "id": "6dd4c1f982e46b70",
+      "title": "Remesas para los Reyes",
+      "summary": "Cuánto dinero enviarán los migrantes mexicanos a México en 2026",
+      "url": "https://www.cronica.com.mx/opinion/2026/12/28/remesas-para-los-reyes/",
+      "source": "La Crónica de Hoy",
+      "publishedAt": "2026-12-28T12:00:01.000Z",
+      "tags": []
+    },
+    {
+      "expected": "opinion",
+      "id": "4444261684456db2",
+      "title": "Remesas para los Reyes - La Crónica de Hoy",
+      "summary": "Remesas para los Reyes La Crónica de Hoy",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9aMFhPNGZrSmdxR1ZyRENLYmNDUnhsNlpqMVVmY3Rnb3J2bUZrTzRheWYyek4zMkI2X1lmbzUyN09DZzJyZUZPS044ZTJmNUt4SkJkcVBXaF9rVFpQUG5uSUR4Q01JcGI5R2Juai1DMExyb2NpNDN2Qg?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-28T12:00:01.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ],
+      "publisher": "La Crónica de Hoy",
+      "publisherUrl": "https://www.cronica.com.mx"
+    },
+    {
+      "expected": "opinion",
+      "id": "a83e01ba006b12e0",
+      "title": "The stablecoin question is: Who gets paid?",
+      "summary": "Stablecoin infrastructure delivers velocity but issuers and exchanges capture the rent. Velocity beats market cap as digital dollars become invisible financial plumbing.",
+      "url": "https://cointelegraph.com/opinion/stablecoins-who-gets-paid?utm_source=rss_feed&utm_medium=rss_category_opinion&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-03-31T16:00:00.000Z",
+      "tags": [],
+      "categories": [
+        "Opinion"
+      ]
+    },
+    {
+      "expected": "opinion",
+      "id": "14bb7d2180e19d66",
+      "title": "¿Podrá México mantener la resiliencia en 2027?",
+      "summary": "UBS prevé que México acelere su crecimiento a 2.2% en 2027, impulsado por las exportaciones, la inversión y su integración comercial con Estados Unidos.",
+      "url": "https://expansion.mx/opinion/2026/12/17/podra-mexico-mantener-la-resiliencia-en-2027",
+      "source": "Expansión",
+      "publishedAt": "2026-12-17T12:06:30.000Z",
+      "tags": [],
+      "categories": [
+        "Opinión"
+      ]
+    },
+    {
+      "expected": "politica",
+      "id": "c8ad6313775b47b1",
+      "title": "Hoy Cuba, ¿mañana quién? - La Crónica de Hoy",
+      "summary": "Hoy Cuba, ¿mañana quién? La Crónica de Hoy",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBubF9tTFhycXI1Sk5LNXhmSnZtM19mdlJCV192RDFuN0pjWHl1Mk56OVRMMEtDYVcxVjlOY2Qxa0h1VExaamdTY2Z6eXZEbTlNQ1VPQ3VuSGRDUnhfdkxHSkJaZWlvOHVNdW81VmNyb1ZlcnFleFlz?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-29T12:00:01.000Z",
+      "tags": [],
+      "publisher": "La Crónica de Hoy",
+      "publisherUrl": "https://www.cronica.com.mx"
+    },
+    {
+      "expected": "politica",
+      "id": "22d74970caf1f57b",
+      "title": "Tercer ataque en 65 años; ¿otro fiasco?",
+      "summary": "Ataque de Estados Unidos a Cuba y sus antecedentes históricos",
+      "url": "https://www.cronica.com.mx/opinion/2026/12/29/tercer-ataque-en-65-anos-otro-fiasco/",
+      "source": "La Crónica de Hoy",
+      "publishedAt": "2026-12-29T12:00:01.000Z",
+      "tags": []
+    },
+    {
+      "expected": "politica",
+      "id": "f7218ad3c77e6ec0",
+      "title": "El ‘sacrificio’ del senador Yunes - Imagen de Veracruz",
+      "summary": "El ‘sacrificio’ del senador Yunes Imagen de Veracruz",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNd0oyQ2dGeEdsdEhtQ05lSVB5YlpMcnVMQWsyR3BtZndkQkF3N0JrajRMNFl0N3hxS29YbGplWERTNDNGR3ZUZHRzTWNydW5OT3ZaSDZHMkN4dHE5THZkUGQwUzBmaEs2X2l1ajZHNXFvcDRELVd5WmVFbzJKb1hlNWVLMUk2SUdGU0ZCTlBpc9IBlAFBVV95cUxNOHRoOVlHNXhpUU4yamNrZlM5UEttOXBKVjhMSlU4QUpfNUVWWXhPMDAzMWh6WHJsZEVsSzl4VVVUeEZmZmxUcG1Yby1hZ2Y3WmZDR3VsNWRBVkpWc2YxTDZtcUN5Vm5HdW1Fa0pwYnliQ19KemUyX2t3VjItOE1OaUFQNWVjTGdjMHJwOFRxUXEzUXZx?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-14T13:01:00.000Z",
+      "tags": [],
+      "publisher": "Imagen de Veracruz",
+      "publisherUrl": "https://imagendeveracruz.mx"
+    },
+    {
+      "expected": "politica",
+      "id": "aeb487706f351a75",
+      "title": "Trump carga contra la Reserva Federal: el \"enemigo más peligroso\" de EEUU - Yahoo Finanzas",
+      "summary": "Trump carga contra la Reserva Federal: el \"enemigo más peligroso\" de EEUU Yahoo Finanzas",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQck1pVFU4TE1XMXBYWFBOemwzUXc3VGQxbEZSb0h1U2plVnBRUXBEZnZ1M2gxc1BFN1VETWdHX0xsZ2ZXQ19obWk3c3VrcDc0QmRTYmc0cFBGRXROWjJ5QUxacHpJWFg3eGZ5dkV0ZVgzRGVkS3pHa00wZjNlVHZtT0ppYnFKVTIydVhkeEs1b2ZrTGxZNURB?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-28T10:00:00.000Z",
+      "tags": [],
+      "publisher": "Yahoo Finanzas",
+      "publisherUrl": "https://es-us.finanzas.yahoo.com"
+    },
+    {
+      "expected": "deportes",
+      "id": "7c92730c95f15cd5",
+      "title": "Final de fútbol de Liga MX; ¿TV abierta o de paga? - Imagen de Veracruz",
+      "summary": "Final de fútbol de Liga MX; ¿TV abierta o de paga? Imagen de Veracruz",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPLUFRVkstUk43dmV4UTlWbDJZa3hIZXZ5VEZzMThReXg2Z3ZSa3FDWkNZQmtTMjFmWFNvY2ZRS2hfUzB5d1BhOVBCSVk0dGIyRHlhd2RqT1VjQ3RpZnhwUnl3ZUVfVEl6S041NkpHMUF4NmVweE10UHppWkYzZno1Y2VQbFp0aGY1VEpsakx3TTNrSUdRYkctcUxFSi12MWVUd1dZN9IBqgFBVV95cUxNSGtEQUZaSVN1RXBwa0R2NU91R0NrTkNLMERTaDh4cUZGR3hhd1pFMnA3b19aeV9KbVJDZlhKdGJ0NkU2Mk1Pdk1uVldLeDczWWp2WXhGYnJHa2tDbDZSalVRUVVIeUptcnNhX1Y0X3ZPRFpFaldvVE1pNjZGSGVWQ2FpeE9DZ0lseGY1SWIzWFhkOWF1dVRwbzBMcmtEblhQLXp1ZHhuYktoZw?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-08T08:00:00.000Z",
+      "tags": [],
+      "publisher": "Imagen de Veracruz",
+      "publisherUrl": "https://imagendeveracruz.mx"
+    },
+    {
+      "expected": "deportes",
+      "id": "f9b95fcb03f921ca",
+      "title": "Dueños de palcos del Estadio Banorte preparan nueva demanda por cambios en el reglamento y en cuotas",
+      "summary": "Los dueños de los palcos del Estadio Banorte compartieron inconformidades con los administradores del Estadio Banorte.",
+      "url": "https://www.elfinanciero.com.mx/deportes/2026/12/27/duenos-de-palcos-del-estadio-banorte-preparan-nueva-demanda-por-cambios-en-el-reglamento-y-en-cuotas/",
+      "source": "El Financiero",
+      "publishedAt": "2026-12-28T04:26:01.000Z",
+      "tags": []
+    },
+    {
+      "expected": "entretenimiento",
+      "id": "9109cf3ba39ff4cc",
+      "title": "Luis Miguel en Puebla: estos son los precios de los boletos para su concierto en 2027; desde mil 200 hasta 20 mil - Reto Diario",
+      "summary": "Luis Miguel en Puebla: estos son los precios de los boletos para su concierto en 2027; desde mil 200 hasta 20 mil Reto Diario",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNU0VxRUl1UTV6WkRXamhYY2p6WkhkTmxlZUlSd3N4Z1NXaUZoWWxUZi10czhVVFh3YWUzYnNTMGh2VzZCNlNMS2UzQmlLOTVJLWo0WldmZEswRlZQMHc3R0NDRWFxMVNZYjlVdUFVT280TlBsREFnRFowcXFvZjlJZWlpeHJaYUdKdkd2N1VlaXdrdnFSbXVWdk9xVmZIekg2WHhwSjg4WW1RZHVLUXEyYnhnamRQQzhNMVpBODNQNkE1UnFCTEs0SkhqRHFoYmd6TXVaZGlyeW0yRVppOVFPNWZBbWdtazJFX241YW5MLTE?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-08T08:00:00.000Z",
+      "tags": [],
+      "publisher": "Reto Diario",
+      "publisherUrl": "https://retodiario.com"
+    },
+    {
+      "expected": "entretenimiento",
+      "id": "617b4ca3eb5e3f7e",
+      "title": "Maná manda mensaje a Claudia Sheinbaum tras compartir video con la canción ‘Oye, mi amor’: ‘Sí sabes’",
+      "summary": "La presidenta Claudia Sheinbaum subió un video donde va corriendo mientras escucha una canción del grupo Maná.",
+      "url": "https://www.elfinanciero.com.mx/espectaculos/2026/12/27/mana-manda-mensaje-a-claudia-sheinbaum-tras-compartir-video-con-una-de-sus-canciones/",
+      "source": "El Financiero",
+      "publishedAt": "2026-12-28T01:20:11.000Z",
+      "tags": []
+    },
+    {
+      "expected": "cripto",
+      "id": "7e28e29c3a26ec01",
+      "title": "Bitcoin slips under $48,500 as Trump clears way for China chip curbs",
+      "summary": "Bitcoin fell about 2% as Asian tech stocks retreated after President Donald Trump said he would let tighter limits on U.S. chip sales to China become law. XRP was the weakest of the major tokens, down nearly 3%.",
+      "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-28T04:04:25.000Z",
+      "tags": [],
+      "categories": [
+        "Markets",
+        "News"
+      ]
+    },
+    {
+      "expected": "cripto",
+      "id": "bb92582eed5e6d84",
+      "title": "Stellar's XLM Rises 3.9% as Funding Rates Flip Positive and Stablecoin Supply Hits $606 Million - BigGo Finance",
+      "summary": "Stellar's XLM Rises 3.9% as Funding Rates Flip Positive and Stablecoin Supply Hits $606 Million BigGo Finance",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBQNldBYUVCTUIxQ2J1U1ZMc3kzMXZFSWI2UkxuYmxaS2VvRElnUjZjQmpYb1k1blJUTUhQLWkzdlljd3lqSzFyUVh5YWt3TGJKaUUzamxmOXQyN0lzRDAyZDFUM2lsejRMYmdadHRIV3FfSHZBTkE?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-25T01:25:00.000Z",
+      "tags": [],
+      "publisher": "BigGo Finance",
+      "publisherUrl": "https://finance.biggo.com"
+    },
+    {
+      "expected": "cripto",
+      "id": "378f5ea3a74f7028",
+      "title": "Stellar Price Prediction: Can DTCC Integration Push XLM Toward $0.64? - Cryptonews.net",
+      "summary": "Stellar Price Prediction: Can DTCC Integration Push XLM Toward $0.64? Cryptonews.net",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1wX1V3VEg1ajhqSHpPUW10dzlZY24tUk9lUlltenFUaWVKOEZmVGNBaG5heHhSYWpOS1ZENmVJaUVsYUpfY0VvUm5xOVhqN2VOY2dxU2JlWFlCWms?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-23T19:46:26.000Z",
+      "tags": [],
+      "publisher": "Cryptonews.net",
+      "publisherUrl": "https://cryptonews.net"
+    },
+    {
+      "expected": "cripto",
+      "id": "48de29a867297dd2",
+      "title": "Bitcoin hoy en México 26 de diciembre: $979.153 y a un paso del millón de pesos - Criptoinforme",
+      "summary": "Bitcoin hoy en México 26 de diciembre: $979.153 y a un paso del millón de pesos Criptoinforme",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQdkU1WkZ2blotbUV4X2wxd0hfTm5wRFlyRzdOZWdQVFNTVmtKZFhnYWNCeXBKbVRDU2cyM2F2VFVxRHFyMzR3aDN5blZqUFRRWW9CZWhKT3lkbEgtSnB1VVU2ZVQyNFhNMklTdFNaX244cldsWmZ6eTU1cnRpbDJHanlB?oc=5",
+      "source": "Google News — stablecoins, Fed y operadores",
+      "publishedAt": "2026-12-26T13:58:43.000Z",
+      "tags": [
+        "operadores",
+        "stablecoins",
+        "fed"
+      ],
+      "publisher": "Criptoinforme",
+      "publisherUrl": "https://criptoinforme.com"
+    },
+    {
+      "expected": "cripto",
+      "id": "c7977dff1b7c75d2",
+      "title": "USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin",
+      "summary": "The largest stablecoin's share of the crypto market cap has held above its historical 9% ceiling for 27 straight days, clouding bitcoin's rebound.",
+      "url": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-29T11:15:28.000Z",
+      "tags": [],
+      "categories": [
+        "Markets",
+        "Stablecoins",
+        "News"
+      ]
+    },
+    {
+      "expected": "otro-corredor",
+      "id": "4656a4e7bad4493c",
+      "title": "Trump anuncia prohibición de remesas de Estados Unidos a Somalia - El Universal",
+      "summary": "Trump anuncia prohibición de remesas de Estados Unidos a Somalia El Universal",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQOERQRDNDdjVsZVZTQnpudlNMOUdCQ0pGYzVscGVobDNfNXdNUFZkbUpVMEMwdWJ0dDdjaWc1eUZxLVZnUjBZQlpOR0QyTGFlOHFPRVRKNW90M05lekdjblhpMVVYa3BoZVNiWDM4WDMwSU0ydE5rMEgwaWFwUE90WElCUEVPVnkzazZOQTdIazY5dzlHZjItdHJvQUxObGxfYVg4TE5xbTI2YTl0ZHcxckV3UjZ6TVZTWmpTREtIX2NMWWFrRXktalkxdXJTZ0lRS3BxUldZUWNId2vSAe8BQVVfeXFMUDBTNEhDRGJISW5Yd2hyV251UUtocVlObnNxa05TaXJKbG83bng4U2o5UHBqUmRlYV80YS1PWmtDV3IwTVpadUJBT1RBRHRsQVRYeHpuUVpxRnRoUjZmVjFvZXp5NG9ySnpueHgxX1BaRXFZdWEyZzlMeG1HcUNIazNyVjlpR2hLWHBMWEY5MXZRb3ktN0Noa1pwU0JmUkItQXFuQnFQcXBMTGdnSFcwbzBZS1F1UGlHNGxEdDVQNnpLYW1FdUJ4Tld6d1Z6aWg3QUlkZ1BCZjVzeHlIb0F6d01XZ0Z1bmt2TlppWi1xbkU?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-27T19:24:00.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ],
+      "publisher": "El Universal",
+      "publisherUrl": "https://www.eluniversal.com.mx"
+    },
+    {
+      "expected": "otro-corredor",
+      "id": "5f491fce46368a1f",
+      "title": "Remesas crecerán 5.5 % en 2026 - Diario de Centro América",
+      "summary": "Remesas crecerán 5.5 % en 2026 Diario de Centro América",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOS1VCakxHQTNLeGpUMUJ0Rmdpdm5nN2hWbWtwN3hvc1NKcnotOFRHaUs3bi1VbHFzTjZYcE9nQjJ6ZG1WcUNJR2lvQ0M2RjV2QjN2Z3pWSTZFZGhEbTl6Sl9TSlJfMWJSV3RmR1U5OTJSQ3FnVnU2VVp3MUswMjlaNnBsa1lJY25nOXBnWEg4UC1KWTQ?oc=5",
+      "source": "Google News — remesas México",
+      "publishedAt": "2026-12-28T06:30:00.000Z",
+      "tags": [
+        "remesas",
+        "mexico",
+        "regulacion"
+      ],
+      "publisher": "Diario de Centro América",
+      "publisherUrl": "https://dca.gob.gt"
+    },
+    {
+      "expected": "otro-corredor",
+      "id": "cac7298e3ad3cf09",
+      "title": "Binance habilitó la compra y venta de USDC directamente con pesos argentinos - La Nación",
+      "summary": "Binance habilitó la compra y venta de USDC directamente con pesos argentinos La Nación",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQ2FreVpiVkZiaG1ENjFWclNWUlB4X1c0NXpXcDl0MWhfZzdOLW1pUDF3YzZEZmh4MDJrRnowSU4tZTM3MTJEeW53UmVMOVlERG9Rc0RCZHFaN0d4bXR3U3Vfd24xeFJ4MFlrUnIyalo4WDk5VVRZMlZjX1BtdW9sMGJsb0JlZkE2N2gteGlwT25KbUpsaFlIZGZrYmg0NFp2SzZ2Wm9WWVFtT0ZEb0RRYzZIVHRZZkVWeWlFdGRudnVoV2lVUXlGQg?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-15T08:00:00.000Z",
+      "tags": [],
+      "publisher": "La Nación",
+      "publisherUrl": "https://www.lanacion.com.ar"
+    },
+    {
+      "expected": "otro-corredor",
+      "id": "e07a5897c12e3820",
+      "title": "Tipo de cambio se estabiliza en contexto de debilidad global del dólar - Diario Estrategia",
+      "summary": "Tipo de cambio se estabiliza en contexto de debilidad global del dólar Diario Estrategia",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNjh4S3hta2Z6LVlhZnBCTlF5VFFhNTNxNjhiWHB1TFFWYWtsc3AwZHltM1o3MTBVQkRnTUF3aTRaZTZlVFIxYllFTVdlTlVJbTRMVm1pUENRb1BYY25pYktnWkNBZUVmZGV3VVlRV0FpUUtySWlfWGJZQjhFRW9xbThsQU5HcDFaYzdjNnhJZy1RaUN4T2Z3bkp6VFM0NEVvQ3d3amR5UXFXalZncm12SE96TEkxdw?oc=5",
+      "source": "Google News — USD MXN",
+      "publishedAt": "2026-12-29T12:08:50.000Z",
+      "tags": [],
+      "publisher": "Diario Estrategia",
+      "publisherUrl": "https://www.diarioestrategia.cl"
+    },
+    {
+      "expected": "spam",
+      "id": "d8768d9ccfd7e5c3",
+      "title": "Convertir 1 MXN (Peso mexicano) a USDC (USD Coin) - Bybit",
+      "summary": "Convertir 1 MXN (Peso mexicano) a USDC (USD Coin) Bybit",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBRTEprZHpIZlVUQzYwR2tWcWZEMWhvSzltdm5YaDA0bnVBSjIyazhGSmEzWGt2VklocnBLT2E1bHVERDRMTTVMNVNLb2hxSmw4QUpDWDQyNzhxWEl4?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-25T18:35:59.000Z",
+      "tags": [],
+      "publisher": "Bybit",
+      "publisherUrl": "https://www.bybit.com"
+    },
+    {
+      "expected": "spam",
+      "id": "e001d734c275269f",
+      "title": "Mejores Crypto Casinos en México 2026 | Guía Completa - El Economista",
+      "summary": "Mejores Crypto Casinos en México 2026 | Guía Completa El Economista",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5SeE9FWS1RQ3lLblAwTmFrdERlSS1SaE5PX0ptdmNuRXdzSzV0Y1NfMXF5X0NDclp2OEw4OWNoR3VHSWJJc0tLeFhnNHBKaGRpZnJLRno4LWI5ZWc2emhfNQ?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-09T08:00:00.000Z",
+      "tags": [],
+      "publisher": "El Economista",
+      "publisherUrl": "https://eleconomista.com.mx"
+    },
+    {
+      "expected": "spam",
+      "id": "fcec701eefac5205",
+      "title": "💵 ¿Subió? Así amanece el precio del dólar en el tipo de cambio en México - Facebook",
+      "summary": "💵 ¿Subió? Así amanece el precio del dólar en el tipo de cambio en México Facebook",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNbUxjLVl0dm5OTjFjVWRVVV8yVjdNX2xRWDVRTmJNc2U3U19oNzR4aDBRUE9GQWpjNy0xakF2NGNPQ294YnZaNVRMU1dSUnl0M0xiQkd1TVg2YVRvb1FHYU1hLXE3VFE4UVRpRUxicDlLTkpCRlgtY3JyLVVIU3ktMWQ4Q1lGb05qcTY1Qm9va2w5WS1wbUhzNGtOYVJiSER6RnBkbUxQZFBTRk92TXVaMnFBOEZ3NU5KV21xNXZwWVNISDZuMm5IdnJzbk5sbFM3ZG9HVFpWYUlHdDJkSmNMS2J3RXFGZw?oc=5",
+      "source": "Google News — USD MXN",
+      "publishedAt": "2026-12-27T01:48:23.000Z",
+      "tags": [],
+      "publisher": "Facebook",
+      "publisherUrl": "https://www.facebook.com"
+    },
+    {
+      "expected": "general",
+      "id": "02bf1ab77bce4473",
+      "title": "Stellar Ambassador Program: November 2026",
+      "summary": "From Bolivia's National Startups Hackathon to 53 new Instawards across eight chapters, here's what the Stellar Ambassador Program's chapters built in November 2026.",
+      "url": "https://stellar.org/blog/developers/stellar-ambassador-program-november-2026",
+      "source": "Stellar",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "tags": []
+    },
+    {
+      "expected": "general",
+      "id": "a6ba5ad921fcbf16",
+      "title": "Discounter retailer Poundstretcher on brink of administration",
+      "summary": "The firm now has 10 business days of breathing room from its creditors as efforts continue to find a new owner.",
+      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "publishedAt": "2026-12-29T11:59:19.000Z",
+      "tags": []
+    },
+    {
+      "expected": "general",
+      "id": "91d78a3d502dff53",
+      "title": "Cuesta de enero 2027: cómo sobrevivirla sin endeudarte, según Profeco y Condusef - La Jornada Hidalgo",
+      "summary": "Cuesta de enero 2027: cómo sobrevivirla sin endeudarte, según Profeco y Condusef La Jornada Hidalgo",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZ1dFY3FNcFU0TTFfMkZIajRxUjk1TmoxTkZ1a21ERjJtMWZpTDQ0bjdia3I2RXNPU05TUG5mY2xDNVo2WHNlVzg3NFI2dlN4bWF5Rkh2aFdJRlViQlM2clkwMkE5UFNQaFd5NmhXenhmakV0OGV4X3NzOWRhbkpmdVZ1TTlMR29wMWJ1dnQ3S3g2Yi1paXc?oc=5",
+      "source": "Google News",
+      "publishedAt": "2026-12-26T22:30:00.000Z",
+      "tags": [],
+      "publisher": "La Jornada Hidalgo",
+      "publisherUrl": "https://lajornadahidalgo.com"
+    }
+  ]
+}
