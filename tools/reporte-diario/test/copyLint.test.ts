@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { lintReport, lintText } from "../src/copyLint.js";
+import {
+  lintReport,
+  lintText,
+  newsItemHasBannedCopy,
+} from "../src/copyLint.js";
 
 const cleanStories = [
   {
@@ -8,12 +12,12 @@ const cleanStories = [
     sourceLine: "Bitso · 28 dic",
   },
   {
-    text: "Banxico mantiene tasa; mercado ajusta expectativas del peso.",
-    sourceLine: "Banxico · 27 dic",
+    text: "USD/MXN se estabiliza; operadores revisan spreads del día.",
+    sourceLine: "Example Wire · 27 dic",
   },
   {
-    text: "CNBV actualiza criterios para fondos de pago electrónico.",
-    sourceLine: "CNBV · 27 dic",
+    text: "Checklist de supervisión para fondos de pago electrónico.",
+    sourceLine: "Example Wire · 27 dic",
   },
 ] as const;
 
@@ -25,6 +29,19 @@ describe("copyLint forbidden tokens", () => {
     for (const bad of ["es gratis", "totally free", "sin costo hoy", "spread 0%"]) {
       const f = lintText(bad);
       assert.ok(f.length >= 1, `debería fallar: ${bad}`);
+    }
+  });
+
+  it("0% solo matchea literal standalone (no 2.0%, 10%, 20%, 0.5%)", () => {
+    for (const bad of ["0%", "spread 0%", "comisión (0%)", "comisión: 0%.", "comisión 0 %", "de 2.0% a 0%"]) {
+      assert.ok(
+        lintText(bad).some((f) => f.rule === "no-cero-porciento"),
+        `debería marcar 0%: ${bad}`
+      );
+    }
+    for (const ok of ["sube 2.0%", "sube 2,0%", "inflación 10%", "baja 20%", "margen 0.5%", "cambio +1.0%", "100%", "0.0%"]) {
+      const f = lintText(ok).filter((x) => x.rule === "no-cero-porciento");
+      assert.equal(f.length, 0, `no debería marcar 0%: ${ok}`);
     }
   });
 
@@ -87,5 +104,34 @@ describe("copyLint forbidden tokens", () => {
       xPost: "x".repeat(281),
     });
     assert.ok(result.findings.some((f) => f.rule === "x-max-280"));
+  });
+});
+
+describe("newsItemHasBannedCopy", () => {
+  it("marca titulares con piloto/gratis/cupos/0%", () => {
+    assert.equal(
+      newsItemHasBannedCopy({ title: "Lanzan piloto de pagos", summary: "" }),
+      true
+    );
+    assert.equal(newsItemHasBannedCopy({ title: "Cuenta gratis para fintechs", summary: "" }), true);
+    assert.equal(newsItemHasBannedCopy({ title: "3 cupos abiertos", summary: "" }), true);
+    assert.equal(newsItemHasBannedCopy({ title: "Spread 0% promocional", summary: "" }), true);
+  });
+
+  it("deja pasar titulares con 2.0% / 10% / sin tokens prohibidos", () => {
+    assert.equal(
+      newsItemHasBannedCopy({
+        title: "Inflación sube 2.0%; peso ajusta frente al dólar",
+        summary: "Mercado revisa 10% de probabilidad de recorte",
+      }),
+      false
+    );
+    assert.equal(
+      newsItemHasBannedCopy({
+        title: "USD/MXN cierra en 19.89 tras datos de EE. UU.",
+        summary: "Operadores revisan spreads",
+      }),
+      false
+    );
   });
 });

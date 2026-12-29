@@ -1,6 +1,9 @@
-# Reporte diario 2026-12-28
+# Reporte diario 2026-12-29
 
-Borradores generados automáticamente (America/Mexico_City).
+Ejemplo generado con datos reales capturados el 2026-12-29: tipo de cambio de Bitso y
+titulares de RSS públicos con sus enlaces originales. La entrada es
+`fixtures/live-snapshot-2026-12-29.json`, un subconjunto de las noticias de ese día.
+Para regenerarlo: `npm run sample`.
 
 | Archivo | Uso |
 |---------|-----|

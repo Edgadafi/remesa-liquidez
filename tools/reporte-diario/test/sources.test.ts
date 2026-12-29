@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { parseRss } from "../src/sources.js";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { collectFromFixture, collectLive, parseRss } from "../src/sources.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 describe("parseRss", () => {
   it("parsea RSS 2.0 mínimo", () => {
@@ -23,5 +29,55 @@ describe("parseRss", () => {
     assert.equal(items[0]!.title.includes("Mexico"), true);
     assert.equal(items[0]!.url, "https://example.com/a");
     assert.ok(items[0]!.publishedAt.startsWith("2026-12-27"));
+  });
+});
+
+describe("filtro de tokens prohibidos al recolectar", () => {
+  it("conserva todos los ítems del snapshot real", async () => {
+    const result = await collectFromFixture(
+      path.join(__dirname, "../fixtures/live-snapshot-2026-12-29.json")
+    );
+    assert.equal(result.items.length, 5);
+    assert.equal(result.fx?.source, "Bitso");
+  });
+
+  it("omite ítems prohibidos de un fixture", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "tia-fixture-"));
+    try {
+      const file = path.join(dir, "f.json");
+      const base = { url: "https://example.com/a", source: "Fuente de prueba" };
+      await writeFile(
+        file,
+        JSON.stringify({
+          fx: null,
+          items: [
+            { ...base, id: "bad", title: "Titular de prueba", summary: "con piloto" },
+            { ...base, id: "ok", title: "Titular de prueba", summary: "" },
+          ],
+        })
+      );
+      const result = await collectFromFixture(file);
+      assert.deepEqual(result.items.map((i) => i.id), ["ok"]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("descarta antes de recortar a 12 candidatos en collectLive", async (t) => {
+    const now = new Date().toUTCString();
+    const entry = (title: string, slug: string) =>
+      `<item><title>${title}</title><link>https://example.com/${slug}</link><pubDate>${now}</pubDate></item>`;
+    const xml =
+      "<rss><channel>" +
+      Array.from({ length: 12 }, (_, i) => entry(`MXN piloto ${i}`, `bad-${i}`)).join("") +
+      entry("MXN titular de prueba", "ok") +
+      "</channel></rss>";
+    t.mock.method(globalThis, "fetch", async (url: string) =>
+      String(url).includes("bitso")
+        ? new Response("{}", { status: 503 })
+        : new Response(xml, { status: 200 })
+    );
+    const result = await collectLive(24);
+    assert.deepEqual(result.items.map((i) => i.url), ["https://example.com/ok"]);
   });
 });

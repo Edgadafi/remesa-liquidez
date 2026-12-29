@@ -7,5 +7,6 @@ Documentación completa: [`docs/reporte-diario/README.md`](../../docs/reporte-di
 ```bash
 npm install
 npm test
-npm run generate -- --fixture fixtures/sample-items.json --out sample --date 2026-12-28 --force-template
+npm run generate -- --out ../../reporte-diario   # en vivo
+npm run sample   # sin red, usa fixtures/live-snapshot-2026-12-29.json
 ```

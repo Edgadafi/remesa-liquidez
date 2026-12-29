@@ -20,7 +20,8 @@ export const FORBIDDEN_PATTERNS: Array<{ rule: string; pattern: RegExp }> = [
   { rule: "no-gratis", pattern: /\bgratis\b/i },
   { rule: "no-free", pattern: /\bfree\b/i },
   { rule: "no-sin-costo", pattern: /\bsin\s+costo\b/i },
-  { rule: "no-cero-porciento", pattern: /\b0\s*%/ },
+  // Solo "0%" aislado: no coincide dentro de 2.0%, 2,0%, 10%, 20% ni 0.5%.
+  { rule: "no-cero-porciento", pattern: /(?<![\p{L}\p{N}_])(?<!\d[.,])0\s*%/u },
   { rule: "no-piloto", pattern: /\bpiloto(?:s)?\b/i },
   { rule: "no-piloto-calibracion", pattern: /piloto\s+de\s+calibraci[oó]n/i },
   { rule: "no-cupos", pattern: /\bcupos?\b/i },
@@ -47,6 +48,24 @@ export const FORBIDDEN_OPENERS: Array<{ rule: string; pattern: RegExp }> = [
 
 const MARKET_SIZE_IN_BODY =
   /\b(?:US\$|USD)\s*\d+(?:[.,]\d+)?\s*(?:B|billones|mil\s+millones)\b.{0,40}(?:corredor|remesas)/i;
+
+/**
+ * True si algún campo de una noticia rompería el copy lint. La URL y el medio
+ * también se revisan porque la plantilla los copia al borrador.
+ */
+export function newsItemHasBannedCopy(item: {
+  title: string;
+  summary?: string;
+  url?: string;
+  source?: string;
+}): boolean {
+  return [item.title, item.summary, item.url, item.source].some(
+    (field) =>
+      !!field &&
+      (MARKET_SIZE_IN_BODY.test(field) ||
+        FORBIDDEN_PATTERNS.some(({ pattern }) => pattern.test(field)))
+  );
+}
 
 export function lintText(
   text: string,

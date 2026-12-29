@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Reporte diario:** descarta al seleccionar las noticias con términos prohibidos (`piloto`, `gratis`, `0%`, `cupos`, …) para que la corrida diaria siga generando borrador; el copy lint final se mantiene. La regla `0%` ya no marca `2.0%`, `10%` ni `0.5%`. El ejemplo y el fixture usan datos reales capturados el 2026-12-29.
+
 ### Added
 
 - **Reporte diario fintech USD→MXN** (`tools/reporte-diario/`): CLI + GitHub Actions (weekdays 18:00 UTC) que genera borradores (LinkedIn, Telegram, 3 Stories PNG, X ≤280, prospecto, tiktok.mp4) a partir de Bitso + RSS públicos. LLM opcional (`OPENAI_API_KEY`); sin secreto → plantilla. Copy lint obligatorio. **No publica a redes.** Docs: `docs/reporte-diario/README.md`.
