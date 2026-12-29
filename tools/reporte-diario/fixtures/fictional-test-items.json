@@ -1,0 +1,70 @@
+{
+  "_comment": "FICTIONAL TEST DATA ONLY — not a real news digest. Sources are synthetic (Example Wire). Do not attribute these headlines to Banxico, CNBV, the Fed, or any real institution.",
+  "fx": {
+    "pair": "USD/MXN",
+    "last": 19.894,
+    "bid": 19.894,
+    "ask": 19.895,
+    "change24": 0.033,
+    "source": "Bitso",
+    "sourceUrl": "https://api.bitso.com/v3/ticker/?book=usd_mxn",
+    "fetchedAt": "2026-12-28T18:00:00.000Z",
+    "isLive": false
+  },
+  "items": [
+    {
+      "id": "fix1",
+      "title": "USD/MXN se estabiliza tras datos de empleo en EE. UU.; operadores revisan spreads",
+      "summary": "Nota ficticia de prueba sobre movimiento del peso frente al dólar.",
+      "url": "https://example.com/fictional/usd-mxn-spreads",
+      "source": "Example Wire",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "tags": ["fx", "test"]
+    },
+    {
+      "id": "fix2",
+      "title": "Supervisión de fondos de pago electrónico: checklist para fintechs del corredor",
+      "summary": "Nota ficticia de prueba sobre regulación de rieles SPEI (datos de test).",
+      "url": "https://example.com/fictional/spei-checklist",
+      "source": "Example Wire",
+      "publishedAt": "2026-12-27T12:00:00.000Z",
+      "tags": ["regulacion", "test"]
+    },
+    {
+      "id": "fix3",
+      "title": "Stellar network notes on cross-border payment corridors and stablecoin settlement",
+      "summary": "Fictional test blurb about payment corridors (not a real Stellar post).",
+      "url": "https://example.com/fictional/stellar-corridors",
+      "source": "Example Wire",
+      "publishedAt": "2026-12-26T20:00:00.000Z",
+      "tags": ["stellar", "test"]
+    },
+    {
+      "id": "fix4",
+      "title": "Expectativas de tasas en EE. UU. mantienen al dólar firme frente a FX emergentes",
+      "summary": "Nota ficticia de prueba sobre macro y USD/MXN.",
+      "url": "https://example.com/fictional/usd-emerging-fx",
+      "source": "Example Wire",
+      "publishedAt": "2026-12-26T15:00:00.000Z",
+      "tags": ["macro", "test"]
+    },
+    {
+      "id": "fix5",
+      "title": "USDC on/off-ramps: tooling de cumplimiento para corredores México",
+      "summary": "Nota ficticia de prueba sobre infraestructura stablecoin LATAM.",
+      "url": "https://example.com/fictional/usdc-mexico-ramps",
+      "source": "Example Wire",
+      "publishedAt": "2026-12-28T10:00:00.000Z",
+      "tags": ["stablecoins", "test"]
+    },
+    {
+      "id": "fix-banned-piloto",
+      "title": "Banxico lanza piloto de SPEI para fintechs",
+      "summary": "Ítem de prueba que DEBE descartarse por contener 'piloto'.",
+      "url": "https://example.com/fictional/banned-piloto",
+      "source": "Example Wire",
+      "publishedAt": "2026-12-28T11:00:00.000Z",
+      "tags": ["test", "banned"]
+    }
+  ]
+}

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Reporte diario:** filtra en selección los ítems cuyo titular/snippet contiene tokens prohibidos (`piloto`, `gratis`, `0%`, `cupos`, …) para que la corrida diaria no falle; copy lint final se mantiene. Regla `0%` solo matchea literal standalone (no `2.0%` / `10%` / `0.5%`). Sample `tools/reporte-diario/sample/` regenerado con Bitso + RSS reales; fixture de tests renombrado a `fictional-test-items.json` (Example Wire).
+
 ### Added
 
 - **Reporte diario fintech USD→MXN** (`tools/reporte-diario/`): CLI + GitHub Actions (weekdays 18:00 UTC) que genera borradores (LinkedIn, Telegram, 3 Stories PNG, X ≤280, prospecto, tiktok.mp4) a partir de Bitso + RSS públicos. LLM opcional (`OPENAI_API_KEY`); sin secreto → plantilla. Copy lint obligatorio. **No publica a redes.** Docs: `docs/reporte-diario/README.md`.

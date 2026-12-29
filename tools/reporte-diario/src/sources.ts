@@ -6,6 +6,7 @@
 import { XMLParser } from "fast-xml-parser";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { newsItemHasBannedCopy } from "./copyLint.js";
 import type { FxSnapshot, NewsItem } from "./types.js";
 
 const BITSO_URL = "https://api.bitso.com/v3/ticker/?book=usd_mxn";
@@ -87,6 +88,7 @@ export async function collectLive(lookbackHours: number): Promise<CollectResult>
       const ts = Date.parse(item.publishedAt);
       if (!Number.isFinite(ts) || ts < cutoff) continue;
       if (!feed.alwaysInclude && !isRelevant(item)) continue;
+      if (newsItemHasBannedCopy(item)) continue;
       items.push(item);
     }
   }
@@ -100,7 +102,9 @@ export async function collectFromFixture(path: string): Promise<CollectResult> {
     items: NewsItem[];
     fx: FxSnapshot | null;
   };
-  return { items: raw.items ?? [], fx: raw.fx ?? null, errors: [] };
+  // Mismo filtro que live: ítems con tokens prohibidos no llegan al draft.
+  const items = (raw.items ?? []).filter((it) => !newsItemHasBannedCopy(it));
+  return { items, fx: raw.fx ?? null, errors: [] };
 }
 
 export async function fetchFxBitso(): Promise<FxSnapshot> {

@@ -35,15 +35,16 @@ Ventana de noticias: **24 h** (días laborables) / **72 h** los **lunes**.
 cd tools/reporte-diario
 npm install
 npm test
-# Fixture (sin red):
+# Live (Bitso + RSS públicos) — preferido para sample/:
+npx tsx src/cli.ts generate --out sample --force-template
+# Fixture sintético (solo tests; Example Wire, no atribuir a instituciones reales):
 npx tsx src/cli.ts generate \
-  --fixture fixtures/sample-items.json \
-  --out sample \
+  --fixture fixtures/fictional-test-items.json \
+  --out /tmp/reporte-diario-fixture \
   --date 2026-12-28 \
   --force-template
-# Live (Bitso + RSS públicos):
-npx tsx src/cli.ts generate --out ../../reporte-diario
 ```
+
 
 Requisitos: Node ≥20, `ffmpeg`, fuente DejaVu Sans (o Arial fallback en SVG).
 
@@ -76,15 +77,18 @@ El job sube un **artifact** `reporte-diario-<run_id>` (retención 30 días).
 
 Enforzadas en `src/copyLint.ts` y tests:
 
-- Prohibido: `gratis`, `free`, `sin costo`, `0%`, `piloto`, `piloto de calibración`, `cupos`, `founder slots`.
+- Prohibido: `gratis`, `free`, `sin costo`, `0%` (solo literal standalone; no `2.0%`/`10%`/`0.5%`), `piloto`, `piloto de calibración`, `cupos`, `founder slots`.
+- **Selección:** ítems cuyo titular/snippet contienen esos tokens se descartan antes de redactar; el lint final queda como red de seguridad.
 - No abrir con tamaño de mercado del corredor.
 - No afirmar clientes, pilotos firmados ni adopción.
 - TIA = **prototipo en testnet** (compara/cotiza; no ejecuta ni custodia).
 - Prospecto abre con el problema (p. ej. evidencia ante un auditor de por qué se eligió una ruta USD→MXN).
 - Stories ≤25 palabras; X ≤280 caracteres.
 
+Sample versionado: `tools/reporte-diario/sample/` (corrida live). Tests offline: `fixtures/fictional-test-items.json` (Example Wire).
+
 ```bash
-npx tsx src/cli.ts lint-copy --dir sample/2026-12-28
+npx tsx src/cli.ts lint-copy --dir sample/YYYY-MM-DD
 ```
 
 ---

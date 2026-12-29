@@ -3,7 +3,7 @@
  * LLM opcional vía OPENAI_API_KEY; si falta o falla → plantilla determinista.
  */
 
-import { assertCopyClean, countWords } from "./copyLint.js";
+import { assertCopyClean, countWords, newsItemHasBannedCopy } from "./copyLint.js";
 import { formatMxDate } from "./dates.js";
 import type { FxSnapshot, NewsItem, ReportDraft, StoryCard } from "./types.js";
 
@@ -278,8 +278,20 @@ function ensureStorySources(
   })) as [StoryCard, StoryCard, StoryCard];
 }
 
-function pickItems(items: NewsItem[], n: number): NewsItem[] {
-  return items.slice(0, n);
+/**
+ * Selecciona hasta `n` ítems, descartando titulares/snippets con tokens
+ * prohibidos (piloto, gratis, 0%, cupos, …) para que la corrida diaria
+ * siga produciendo borrador. El copy lint final sigue como safety net.
+ */
+export function pickItems(items: NewsItem[], n: number): NewsItem[] {
+  const clean = items.filter((it) => !newsItemHasBannedCopy(it));
+  const dropped = items.length - clean.length;
+  if (dropped > 0) {
+    console.warn(
+      `[reporte-diario] descartados ${dropped} ítem(s) por tokens prohibidos en titular/snippet`
+    );
+  }
+  return clean.slice(0, n);
 }
 
 function formatFx(fx: FxSnapshot | null): string | null {

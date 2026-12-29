@@ -51,7 +51,8 @@ cargo test
 
 ```bash
 cd tools/reporte-diario && npm install && npm test
-npx tsx src/cli.ts generate --fixture fixtures/sample-items.json --out sample --date 2026-12-28 --force-template
+npx tsx src/cli.ts generate --out sample --force-template   # live Bitso + RSS
+# tests: fixtures/fictional-test-items.json (synthetic Example Wire only)
 ```
 
 Docs: [docs/reporte-diario/README.md](docs/reporte-diario/README.md). Schedule: `.github/workflows/reporte-diario.yml` (weekdays 18:00 UTC).

@@ -15,16 +15,26 @@ export interface CopyLintResult {
   findings: CopyLintFinding[];
 }
 
-/** Frases / tokens prohibidos en cualquier superficie del reporte. */
-export const FORBIDDEN_PATTERNS: Array<{ rule: string; pattern: RegExp }> = [
+/**
+ * Tokens que, en un titular/snippet de noticia, hacen que el ítem se
+ * descarte en la selección (para que la corrida diaria no caiga en copy lint).
+ * El lint final del borrador sigue siendo la red de seguridad.
+ */
+export const NEWS_BANNED_PATTERNS: Array<{ rule: string; pattern: RegExp }> = [
   { rule: "no-gratis", pattern: /\bgratis\b/i },
   { rule: "no-free", pattern: /\bfree\b/i },
   { rule: "no-sin-costo", pattern: /\bsin\s+costo\b/i },
-  { rule: "no-cero-porciento", pattern: /\b0\s*%/ },
+  // Solo "0%" literal (no 2.0%, 10%, 20%, 0.5%).
+  { rule: "no-cero-porciento", pattern: /(?<![\d.])0\s*%/ },
   { rule: "no-piloto", pattern: /\bpiloto(?:s)?\b/i },
   { rule: "no-piloto-calibracion", pattern: /piloto\s+de\s+calibraci[oó]n/i },
   { rule: "no-cupos", pattern: /\bcupos?\b/i },
   { rule: "no-founder-slots", pattern: /\bfounder\s+slots?\b/i },
+];
+
+/** Frases / tokens prohibidos en cualquier superficie del reporte. */
+export const FORBIDDEN_PATTERNS: Array<{ rule: string; pattern: RegExp }> = [
+  ...NEWS_BANNED_PATTERNS,
   {
     rule: "no-clientes-claim",
     pattern:
@@ -35,6 +45,15 @@ export const FORBIDDEN_PATTERNS: Array<{ rule: string; pattern: RegExp }> = [
     pattern: /\b(?:en\s+producci[oó]n\s+con\s+clientes|adopci[oó]n\s+masiva|miles\s+de\s+fintechs)\b/i,
   },
 ];
+
+/** True si título o resumen de una noticia contienen tokens prohibidos. */
+export function newsItemHasBannedCopy(item: {
+  title: string;
+  summary?: string;
+}): boolean {
+  const blob = `${item.title}\n${item.summary ?? ""}`;
+  return NEWS_BANNED_PATTERNS.some(({ pattern }) => pattern.test(blob));
+}
 
 /** Aperturas que no deben iniciar el prospect line ni el LinkedIn. */
 export const FORBIDDEN_OPENERS: Array<{ rule: string; pattern: RegExp }> = [

@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { parseRss } from "../src/sources.js";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { collectFromFixture, parseRss } from "../src/sources.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 describe("parseRss", () => {
   it("parsea RSS 2.0 mínimo", () => {
@@ -23,5 +27,16 @@ describe("parseRss", () => {
     assert.equal(items[0]!.title.includes("Mexico"), true);
     assert.equal(items[0]!.url, "https://example.com/a");
     assert.ok(items[0]!.publishedAt.startsWith("2026-12-27"));
+  });
+});
+
+describe("collectFromFixture banned filter", () => {
+  it("omite el ítem con 'piloto' del fixture ficticio", async () => {
+    const result = await collectFromFixture(
+      path.join(__dirname, "../fixtures/fictional-test-items.json")
+    );
+    assert.ok(result.items.every((it) => !/piloto/i.test(it.title)));
+    assert.ok(result.items.some((it) => it.id === "fix1"));
+    assert.ok(!result.items.some((it) => it.id === "fix-banned-piloto"));
   });
 });

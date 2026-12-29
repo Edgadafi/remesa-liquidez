@@ -1,1 +1,0 @@
-USD/MXN Bitso 19.894 · Δ24h +0.033 (bid 19.894 / ask 19.895). Digest 28 dic 2026: Banxico mantiene tasa de referencia; mercado ajusta expectativas USD/MXN. Prototipo TIA (testnet): compara rutas, no ejecuta. holatia.app
