@@ -42,3 +42,15 @@ services:
         value: "0.02"
       - key: NIRIUM_X402_FX_PRICE
         value: "0.01"
+      # Recibos automáticos de cada paso de la remesa (PR #50), encendidos en testnet.
+      # Firma TIA con TIA_RECEIPT_SECRET; a Nirium solo le llega el hash. Mainnet sigue cerrado.
+      - key: REMITTANCE_RECEIPTS
+        value: "true"
+      - key: REMITTANCE_RECEIPTS_PUBLIC
+        value: "false"
+      - key: REMITTANCE_RECEIPTS_ALLOW_MAINNET
+        value: "false"
+      - key: NIRIUM_NETWORK
+        value: testnet
+      - key: TIA_RECEIPT_SECRET
+        sync: false
